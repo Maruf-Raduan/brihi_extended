@@ -1,0 +1,354 @@
+pattern_id,pattern,aez,book_page,season,crop,yield_goal_t_ha,N_kg_ha,P_kg_ha,K_kg_ha,S_kg_ha,Mg_kg_ha,Zn_kg_ha,B_kg_ha,of_t_ha_pattern,ocr_crosscheck
+ch8-aez1-p160-001,Boro - Fallow - T. Aman,1,160,Rabi,Boro,7.5,174.0,12.0,120.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez1-p160-001,Boro - Fallow - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez1-p160-002,Maize - Fallow - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,53.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez1-p160-003,Potato - Maize - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,53.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez1-p160-004,Mustard - Boro - Fallow - T. Aman,1,160,Rabi,Boro,6.0,138.0,6.0,77.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez1-p160-004,Mustard - Boro - Fallow - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez1-p160-005,Wheat - T. Aus - T. Aman,1,160,Kharif-1,T. Aus,5.0,72.0,5.0,53.0,5.0,0.0,0.0,0.0,2,ocr_match
+ch8-aez1-p160-005,Wheat - T. Aus - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez1-p160-006,Wheat - Jute (O) - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez1-p160-007,Potato - Boro - Fallow - T. Aman,1,160,Rabi,Boro,6.0,138.0,6.0,62.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez1-p160-007,Potato - Boro - Fallow - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,53.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez1-p160-008,Wheat - Maize - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez1-p160-009,Chilli - Fallow - T. Aman,1,160,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez1-p161-010,Groundnut - Fallow - T. Aman,1,161,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,0,visual_verified
+ch8-aez1-p161-011,Wheat - Mungbean - T. Aman,1,161,Kharif-2,T. Aman,6.0,90.0,6.0,65.0,7.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez1-p161-012,Potato - T. Aus - T. Aman,1,161,Kharif-1,T. Aus,5.0,72.0,5.0,43.0,5.0,0.0,0.0,0.0,3,ocr_match
+ch8-aez1-p161-012,Potato - T. Aus - T. Aman,1,161,Kharif-2,T. Aman,6.0,90.0,6.0,53.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez2-p162-013,Boro - Fallow - T. Aman,2,162,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez2-p162-013,Boro - Fallow - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez2-p162-014,Maize - Fallow - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez2-p162-015,Potato - Boro - Fallow - T. Aman,2,162,Rabi,Boro,6.0,138.0,9.0,42.0,9.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez2-p162-015,Potato - Boro - Fallow - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez2-p162-016,Mustard - Boro - T. Aus - T. Aman,2,162,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez2-p162-016,Mustard - Boro - T. Aus - T. Aman,2,162,Kharif-1,T. Aus,4.0,63.0,5.0,30.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez2-p162-016,Mustard - Boro - T. Aus - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez2-p162-017,Potato - Maize - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez2-p162-018,Boro - T. Aus - T. Aman,2,162,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez2-p162-018,Boro - T. Aus - T. Aman,2,162,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez2-p162-018,Boro - T. Aus - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez2-p162-019,Wheat - Jute (O) - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez2-p162-020,Potato - T. Aus - T. Aman,2,162,Rabi,T. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez2-p162-020,Potato - T. Aus - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez2-p162-021,Maize - Jute - T. Aman,2,162,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p163-022,Boro - Fallow - T. Aman,3,163,Rabi,Boro,7.5,174.0,12.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez3-p163-022,Boro - Fallow - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez3-p163-023,Potato - Boro - Fallow - T. Aman,3,163,Rabi,Boro,6.0,138.0,6.0,42.0,9.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez3-p163-023,Potato - Boro - Fallow - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p163-024,Mustard - Boro - Fallow - T. Aman,3,163,Rabi,Boro,6.0,138.0,6.0,51.0,9.0,0.0,2.0,0.0,3,visual_verified
+ch8-aez3-p163-024,Mustard - Boro - Fallow - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p163-025,Boro - T. Aus - T. Aman,3,163,Rabi,Boro,7.5,174.0,12.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez3-p163-025,Boro - T. Aus - T. Aman,3,163,Kharif-1,T. Aus,5.0,72.0,5.0,35.0,5.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez3-p163-025,Boro - T. Aus - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez3-p163-026,Maize - Fallow - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,6.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez3-p163-027,Potato - Maize - T. Aman,3,163,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p164-028,Wheat - Jute (O) - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez3-p164-029,Potato - T. Aus - T. Aman,3,164,Rabi,T. Aus,5.0,72.0,5.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p164-029,Potato - T. Aus - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez3-p164-030,Maize - Jute (O) - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p164-031,Potato - Jute (O) - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez3-p164-032,Maize - T. Aus - T. Aman,3,164,Kharif-1,T. Aus,5.0,72.0,5.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p164-032,Maize - T. Aus - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez3-p164-033,Onion - Okra - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,35.0,6.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez3-p164-034,Garlic - T. Aus - T. Aman,3,164,Kharif-1,T. Aus,5.0,72.0,5.0,35.0,5.0,0.0,1.5,0.0,5,ocr_match
+ch8-aez3-p164-034,Garlic - T. Aus - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,6.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez3-p164-035,Garlic - Jute (O) - T. Aman,3,164,Kharif-2,T. Aman,6.0,90.0,6.0,43.0,6.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez7-p169-036,Boro - Fallow - T. Aman,7,169,Rabi,Boro,7.5,174.0,18.0,120.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez7-p169-036,Boro - Fallow - T. Aman,7,169,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez7-p169-037,Wheat - Jute (O) - T. Aman,7,169,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez7-p169-038,Mustard - Boro - Fallow - T. Aman,7,169,Rabi,Boro,6.0,138.0,9.0,77.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez7-p169-038,Mustard - Boro - Fallow - T. Aman,7,169,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez7-p169-039,Boro - B. Aman,7,169,Rabi,Boro,6.0,138.0,15.0,96.0,15.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez7-p169-039,Boro - B. Aman,7,169,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,6.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez7-p169-040,Maize - Fallow - T. Aman,7,169,Kharif-2,T. Aman,6.0,90.0,9.0,53.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez7-p169-041,Boro - T. Aus - T. Aman,7,169,Rabi,Boro,7.5,174.0,18.0,120.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez7-p169-041,Boro - T. Aus - T. Aman,7,169,Kharif-1,T. Aus,5.0,72.0,7.0,53.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez7-p169-041,Boro - T. Aus - T. Aman,7,169,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez7-p169-042,Blackgram - Boro - B. Aman,7,169,Rabi,Boro,7.5,174.0,11.0,96.0,14.0,0.0,2.5,0.0,,ocr_match
+ch8-aez7-p169-042,Blackgram - Boro - B. Aman,7,169,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,6.0,0.0,1.0,0.0,,ocr_match
+ch8-aez8-p170-043,Boro - Fallow - T. Aman,8,170,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,visual_verified
+ch8-aez8-p170-043,Boro - Fallow - T. Aman,8,170,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez8-p170-044,Boro - Jute - T. Aman,8,170,Rabi,Boro,6.0,138.0,15.0,64.0,15.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez8-p170-044,Boro - Jute - T. Aman,8,170,Kharif-2,T. Aman,5.0,72.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez8-p170-045,Mustard - Boro - Fallow - T. Aman,8,170,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez8-p170-045,Mustard - Boro - Fallow - T. Aman,8,170,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez8-p171-046,Mustard - Boro - B. Aman,8,171,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez8-p171-046,Mustard - Boro - B. Aman,8,171,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,4.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez8-p171-047,Boro - T. Aus - T. Aman,8,171,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,visual_verified
+ch8-aez8-p171-047,Boro - T. Aus - T. Aman,8,171,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez8-p171-047,Boro - T. Aus - T. Aman,8,171,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez8-p171-048,Mustard - Boro - T. Aus - T. Aman,8,171,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez8-p171-048,Mustard - Boro - T. Aus - T. Aman,8,171,Kharif-1,T. Aus,4.0,63.0,5.0,30.0,5.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez8-p171-048,Mustard - Boro - T. Aus - T. Aman,8,171,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez8-p171-049,Maize - Fallow - T. Aman,8,171,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,5.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez8-p171-050,Potato - B. Aman,8,171,Kharif-1/2,B. Aman,2.5,36.0,5.0,13.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez8-p171-051,Potato - Boro - B. Aman,8,171,Rabi,Boro,6.0,138.0,9.0,42.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez8-p171-051,Potato - Boro - B. Aman,8,171,Kharif-1/2,B. Aman,2.5,36.0,5.0,13.0,4.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez9-p172-052,Boro - Fallow - T. Aman,9,172,Rabi,Boro,7.5,174.0,18.0,120.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez9-p172-052,Boro - Fallow - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,64.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez9-p172-053,Mustard - Boro - Fallow - T. Aman,9,172,Rabi,Boro,6.0,138.0,9.0,77.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez9-p172-053,Mustard - Boro - Fallow - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,64.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez9-p172-054,Boro - T. Aus - T. Aman,9,172,Rabi,Boro,7.5,174.0,18.0,120.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez9-p172-054,Boro - T. Aus - T. Aman,9,172,Kharif-1,T. Aus,5.0,72.0,7.0,53.0,5.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez9-p172-054,Boro - T. Aus - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,64.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez9-p172-055,Boro - Jute - T. Aman,9,172,Rabi,Boro,6.0,138.0,15.0,96.0,15.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez9-p172-055,Boro - Jute - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,64.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez9-p172-056,Mustard - Boro - B. Aman,9,172,Rabi,Boro,6.0,138.0,9.0,77.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez9-p172-056,Mustard - Boro - B. Aman,9,172,Kharif-1/2,B. Aman,2.5,36.0,6.0,24.0,4.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez9-p172-057,Wheat - Jute - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,52.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez9-p172-058,Maize - Fallow - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,52.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez9-p172-059,Boro - B. Aman,9,172,Rabi,Boro,7.5,174.0,18.0,120.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez9-p172-059,Boro - B. Aman,9,172,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,4.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez9-p172-060,Maize - Jute - T. Aman,9,172,Kharif-2,T. Aman,6.0,90.0,9.0,52.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez10-p173-061,Boro - T. Aus - Blackgram,10,173,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez10-p173-061,Boro - T. Aus - Blackgram,10,173,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez10-p173-062,Boro - Fallow - T. Aman,10,173,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez10-p173-062,Boro - Fallow - T. Aman,10,173,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez10-p174-063,Mustard - Boro - Fallow - T. Aman,10,174,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,visual_verified
+ch8-aez10-p174-063,Mustard - Boro - Fallow - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez10-p174-064,Potato - Maize - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez10-p174-065,Maize - T. Aus - Blackgram,10,174,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.5,0.0,3,visual_verified
+ch8-aez10-p174-066,Mustard - Boro - B. Aman,10,174,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,visual_verified
+ch8-aez10-p174-066,Mustard - Boro - B. Aman,10,174,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,6.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez10-p174-067,Boro - T. Aus - T. Aman,10,174,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,visual_verified
+ch8-aez10-p174-067,Boro - T. Aus - T. Aman,10,174,Kharif-1/2,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez10-p174-067,Boro - T. Aus - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,visual_verified
+ch8-aez10-p174-068,Lentil - T. Aus - Fallow,10,174,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.5,0.0,,visual_verified
+ch8-aez10-p174-069,Maize - Jute (O) - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez10-p174-070,Wheat - Jute (O) - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez10-p174-071,Garlic - Jute (O) - T. Aman,10,174,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,5,visual_verified
+ch8-aez11-p175-072,Boro - Fallow - T. Aman,11,175,Rabi,Boro,7.5,175.0,18.0,80.0,18.0,0.0,2.5,0.0,2,visual_verified
+ch8-aez11-p175-072,Boro - Fallow - T. Aman,11,175,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez11-p175-073,Boro - T. Aus - T. Aman,11,175,Rabi,Boro,7.5,175.0,18.0,80.0,18.0,0.0,2.5,0.0,2,visual_verified
+ch8-aez11-p175-073,Boro - T. Aus - T. Aman,11,175,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,0.0,0.0,2,ocr_match
+ch8-aez11-p175-073,Boro - T. Aus - T. Aman,11,175,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez11-p175-074,Mustard - Boro - Fallow - T. Aman,11,175,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.5,0.0,3,ocr_match
+ch8-aez11-p175-074,Mustard - Boro - Fallow - T. Aman,11,175,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez11-p175-075,Boro - Jute (O) - T. Aman,11,175,Rabi,Boro,6.0,138.0,15.0,64.0,15.0,0.0,3.0,0.0,2,visual_verified
+ch8-aez11-p175-075,Boro - Jute (O) - T. Aman,11,175,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez11-p175-076,Wheat - Jute (O) - T. Aman,11,175,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez11-p176-077,Onion - Jute (O) - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez11-p176-078,Lentil - Jute (O) - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,,ocr_match
+ch8-aez11-p176-079,Maize - Jute (O) - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez11-p176-080,Maize - Fallow - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,,ocr_match
+ch8-aez11-p176-081,Lentil - T. Aus - T. Aman,11,176,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,0.0,0.0,,ocr_match
+ch8-aez11-p176-081,Lentil - T. Aus - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,,ocr_match
+ch8-aez11-p176-082,Wheat - T. Aus - T. Aman,11,176,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,0.0,0.0,2,ocr_match
+ch8-aez11-p176-082,Wheat - T. Aus - T. Aman,11,176,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez11-p176-083,Wheat - T. Aus - Blackgram,11,176,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,0.0,0.0,,ocr_match
+ch8-aez12-p177-084,Boro - Fallow - T. Aman,12,177,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.6,0.0,2,ocr_match
+ch8-aez12-p177-084,Boro - Fallow - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.8,0.0,2,ocr_match
+ch8-aez12-p177-085,Onion - Jute (O) - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.4,0.0,5,ocr_match
+ch8-aez12-p177-086,Wheat - Jute (O) - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.4,0.0,2,ocr_match
+ch8-aez12-p177-087,Lentil - Jute (O) - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.4,0.0,0,ocr_match
+ch8-aez12-p177-088,Boro - B. Aman,12,177,Rabi,Boro,7.5,174.0,15.0,64.0,15.0,0.0,2.6,0.0,2,ocr_match
+ch8-aez12-p177-088,Boro - B. Aman,12,177,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,4.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez12-p177-089,Mustard - Jute (O) - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.4,0.0,3,ocr_match
+ch8-aez12-p177-090,Mustard - Boro - B. Aman,12,177,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez12-p177-090,Mustard - Boro - B. Aman,12,177,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,4.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez12-p177-091,Grasspea - Jute (O) - T. Aman,12,177,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.4,0.0,0,ocr_match
+ch8-aez12-p177-092,Onion - B. Aman,12,177,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,4.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez12-p177-093,Lentil - B. Aman,12,177,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,4.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez12-p178-094,Garlic - Jute (O) - T. Aman,12,178,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,1.4,0.0,5,ocr_match
+ch8-aez12-p178-095,Coriander - Jute (O) - T. Aman,12,178,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,7.0,0.0,1.4,0.0,0,ocr_match
+ch8-aez13-p179-096,Fallow - Fallow - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,15.0,54.0,0.0,0.0,2.0,0.0,,ocr_match
+ch8-aez13-p179-097,Boro - Fallow - T. Aman,13,179,Rabi,Boro,7.5,174.0,18.0,80.0,0.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez13-p179-097,Boro - Fallow - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez13-p179-098,Mungbean - Fallow - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez13-p179-099,Mungbean - T. Aus - T. Aman,13,179,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,0.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez13-p179-099,Mungbean - T. Aus - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez13-p179-100,Grasspea - T. Aus - T. Aman,13,179,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,0.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez13-p179-100,Grasspea - T. Aus - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez13-p179-101,Fallow - T. Aus - T. Aman,13,179,Kharif-1,T. Aus,5.0,72.0,12.0,44.0,0.0,0.0,1.0,0.0,,ocr_match
+ch8-aez13-p179-101,Fallow - T. Aus - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,,ocr_match
+ch8-aez13-p179-102,Watermelon - T. Aus - T. Aman,13,179,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,0.0,0.0,1.0,0.0,7,ocr_match
+ch8-aez13-p179-102,Watermelon - T. Aus - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,0.0,0.0,1.0,0.0,7,ocr_match
+ch8-aez13-p179-103,Mustard - Boro - Fallow - T. Aman,13,179,Rabi,Boro,6.0,138.0,9.0,51.0,0.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez13-p179-103,Mustard - Boro - Fallow - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez13-p179-104,Boro - T. Aus - T. Aman,13,179,Rabi,Boro,7.5,174.0,18.0,80.0,0.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez13-p179-104,Boro - T. Aus - T. Aman,13,179,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,0.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez13-p179-104,Boro - T. Aus - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez13-p179-105,Chilli - Fallow - T. Aman,13,179,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez13-p180-106,Sweet gourd - T. Aus - T. Aman,13,180,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,0.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez13-p180-106,Sweet gourd - T. Aus - T. Aman,13,180,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,0.0,0.0,1.0,0.0,5,ocr_match
+ch8-aez13-p180-107,Sunflower - T. Aus - T. Aman,13,180,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,0.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez13-p180-107,Sunflower - T. Aus - T. Aman,13,180,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,0.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez13-p180-108,Maize - T. Aus - T. Aman,13,180,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,0.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez13-p180-108,Maize - T. Aus - T. Aman,13,180,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,0.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez14-p180-109,Boro - Fallow - T. Aman,14,180,Rabi,Boro,7.5,116.0,18.0,40.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez14-p180-109,Boro - Fallow - T. Aman,14,180,Kharif-2,T. Aman,6.0,60.0,9.0,22.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez14-p181-110,Boro - B. Aman,14,181,Rabi,Boro,7.5,116.0,18.0,40.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez14-p181-110,Boro - B. Aman,14,181,Kharif-1/2,B. Aman,2.5,24.0,5.0,8.0,2.0,0.0,1.0,,2,ocr_match
+ch8-aez14-p181-111,Mustard - Boro - Fallow,14,181,Rabi,Boro,6.0,92.0,9.0,26.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez14-p181-112,Fallow - Fallow - T. Aman,14,181,Kharif-2,T. Aman,6.0,60.0,15.0,27.0,8.0,0.0,1.0,0.0,-,ocr_match
+ch8-aez14-p181-113,Mustard - Jute (O) - T. Aman,14,181,Kharif-2,T. Aman,6.0,60.0,9.0,22.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez14-p181-114,Mustard - Boro - Fallow - T. Aman,14,181,Rabi,Boro,6.0,92.0,9.0,26.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez14-p181-114,Mustard - Boro - Fallow - T. Aman,14,181,Kharif-2,T. Aman,6.0,60.0,9.0,22.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez14-p181-115,Grasspea - Fallow - T. Aman,14,181,Kharif-2,T. Aman,6.0,60.0,9.0,22.0,8.0,0.0,1.0,0.0,,ocr_match
+ch8-aez14-p181-116,Mustard - Fallow - T. Aman,14,181,Kharif-2,T. Aman,6.0,60.0,9.0,22.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez18-p185-117,Boro - Fallow - T. Aman,18,185,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez18-p185-117,Boro - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez18-p185-118,Grasspea - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-119,Mungbean - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-120,Soybean - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-121,Groundnut - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-122,Soybean - T. Aus - T. Aman,18,185,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez18-p185-122,Soybean - T. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-123,Mungbean - T. Aus - T. Aman,18,185,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez18-p185-123,Mungbean - T. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez18-p185-124,Boro - T. Aus - T. Aman,18,185,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez18-p185-124,Boro - T. Aus - T. Aman,18,185,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez18-p185-124,Boro - T. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez18-p185-125,Chilli - T. Aus - T. Aman,18,185,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez18-p185-125,Chilli - T. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez18-p185-126,Wheat - D. Aus - T. Aman,18,185,Kharif-1,D. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez18-p185-126,Wheat - D. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez18-p185-127,Potato - D. Aus - T. Aman,18,185,Kharif-1,D. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez18-p185-127,Potato - D. Aus - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez18-p185-128,Watermelon - Fallow - T. Aman,18,185,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,2.0,0.0,7,ocr_match
+ch8-aez19-p186-129,Boro - Fallow - Fallow,19,186,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez19-p186-130,Boro - Fallow - T. Aman,19,186,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez19-p186-130,Boro - Fallow - T. Aman,19,186,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez19-p186-131,Boro - T. Aus - T. Aman,19,186,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez19-p186-131,Boro - T. Aus - T. Aman,19,186,Kharif-1,T. Aus,5.0,72.0,7.0,53.0,4.0,0.0,0.0,0.0,2,ocr_match
+ch8-aez19-p186-131,Boro - T. Aus - T. Aman,19,186,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez19-p186-132,Boro - B. Aman,19,186,Rabi,Boro,6.0,138.0,15.0,96.0,10.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez19-p186-132,Boro - B. Aman,19,186,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,2.5,0.0,0.0,0.0,2,visual_verified
+ch8-aez19-p186-133,Potato - B. Aman,19,186,Kharif-1/2,B. Aman,2.5,36.0,5.0,20.0,2.5,0.0,0.0,0.0,3,visual_verified
+ch8-aez19-p186-134,Potato - Jute (O) - T. Aman,19,186,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez19-p186-135,Mustard - Jute (O) - T. Aman,19,186,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez19-p186-136,Coriander - Jute (O) - T. Aman,19,186,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,,ocr_match
+ch8-aez19-p186-137,Mustard - Boro - Fallow - Fallow,19,186,Rabi,Boro,6.0,138.0,9.0,77.0,5.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez19-p187-138,Potato - B. Aman,19,187,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,4.0,0.0,0.0,0.0,3,ocr_match
+ch8-aez19-p187-139,Grasspea - B. Aman,19,187,Kharif-1/2,B. Aman,2.5,36.0,5.0,24.0,4.0,0.0,1.0,0.0,0,visual_verified
+ch8-aez20-p188-140,Boro - Fallow - Fallow,20,188,Rabi,Boro,7.5,174.0,18.0,80.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez20-p188-141,Boro - Fallow - T. Aman,20,188,Rabi,Boro,7.5,174.0,18.0,80.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez20-p188-141,Boro - Fallow - T. Aman,20,188,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez20-p188-142,Fallow - T. Aus - T. Aman,20,188,Kharif-1,T. Aus,5.0,72.0,7.0,44.0,6.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez20-p188-142,Fallow - T. Aus - T. Aman,20,188,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez20-p188-143,Boro - T. Aus - T. Aman,20,188,Rabi,Boro,7.5,174.0,18.0,80.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez20-p188-143,Boro - T. Aus - T. Aman,20,188,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,4.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez20-p188-143,Boro - T. Aus - T. Aman,20,188,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez20-p188-144,Mustard - Fallow - T. Aman,20,188,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez21-p189-145,Boro - Fallow - Fallow,21,189,Rabi,Boro,7.5,74.0,18.0,80.0,6.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez21-p189-146,Boro - Fallow - T. Aman,21,189,Rabi,Boro,7.5,74.0,18.0,80.0,6.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez21-p189-146,Boro - Fallow - T. Aman,21,189,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,3.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez21-p189-147,Boro - B. Aman,21,189,Rabi,Boro,7.5,74.0,18.0,80.0,6.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez21-p189-147,Boro - B. Aman,21,189,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,2.0,0.0,1.0,0.0,2,visual_verified
+ch8-aez21-p189-148,Mustard - Boro - Fallow - Fallow,21,189,Rabi,Boro,6.0,138.0,9.0,51.0,3.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez21-p189-149,Coriander - B. Aman,21,189,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,2.0,0.0,1.0,0.0,0,visual_verified
+ch8-aez21-p189-150,Mustard - B. Aman,21,189,Kharif-1/2,B. Aman,2.5,36.0,5.0,16.0,2.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez21-p189-151,Fallow - T. Aus - T. Aman,21,189,Kharif-1,T. Aus,5.0,72.0,7.0,44.0,3.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez21-p189-151,Fallow - T. Aus - T. Aman,21,189,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,3.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez22-p190-152,Boro - Fallow - T. Aman,22,190,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez22-p190-152,Boro - Fallow - T. Aman,22,190,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez22-p190-153,Boro - Fallow - Fallow,22,190,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez22-p190-154,Fallow - T. Aus - T. Aman,22,190,Kharif-1,T. Aus,5.0,72.0,7.0,66.0,6.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez22-p190-154,Fallow - T. Aus - T. Aman,22,190,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez22-p190-155,Boro - T. Aus - T. Aman,22,190,Rabi,Boro,7.5,174.0,18.0,120.0,12.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez22-p190-155,Boro - T. Aus - T. Aman,22,190,Kharif-1,T. Aus,5.0,72.0,7.0,53.0,4.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez22-p190-155,Boro - T. Aus - T. Aman,22,190,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez22-p190-156,Mustard - Boro - Fallow - T. Aman,22,190,Rabi,Boro,6.0,138.0,9.0,77.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez22-p190-156,Mustard - Boro - Fallow - T. Aman,22,190,Kharif-2,T. Aman,6.0,90.0,9.0,65.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez22-p190-157,Mustard - Boro - Fallow - Fallow,22,190,Rabi,Boro,6.0,138.0,9.0,77.0,6.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez22-p190-158,T. Aman,22,190,Kharif-2,T. Aman,6.0,90.0,9.0,53.0,5.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez23-p191-159,Boro - Fallow - T. Aman,23,191,Rabi,Boro,7.5,174.0,18.0,80.0,12.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez23-p191-159,Boro - Fallow - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez23-p191-160,Boro - T. Aus - T. Aman,23,191,Rabi,Boro,7.5,174.0,18.0,80.0,12.0,0.0,3.0,0.0,2,ocr_match
+ch8-aez23-p191-160,Boro - T. Aus - T. Aman,23,191,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,4.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez23-p191-160,Boro - T. Aus - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez23-p191-161,Cowpea - Fallow - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez23-p191-162,Cowpea - T. Aus - T. Aman,23,191,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,4.0,0.0,1.5,0.0,0,visual_verified
+ch8-aez23-p191-162,Cowpea - T. Aus - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,0,ocr_match
+ch8-aez23-p191-163,Potato - Fallow - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,5.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez23-p191-164,Mungbean - T. Aus - T. Aman,23,191,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,4.0,0.0,1.0,0.0,0,ocr_match
+ch8-aez23-p191-164,Mungbean - T. Aus - T. Aman,23,191,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez23-p192-165,Chilli - Fallow - T. Aman,23,192,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez23-p192-166,Grasspea - Fallow - T. Aman,23,192,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,2.0,0.0,0,ocr_match
+ch8-aez23-p192-167,Fallow - T. Aus - T. Aman,23,192,Kharif-1,T. Aus,5.0,72.0,7.0,44.0,4.0,0.0,1.5,0.0,-,ocr_match
+ch8-aez23-p192-167,Fallow - T. Aus - T. Aman,23,192,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,2.0,0.0,-,ocr_match
+ch8-aez23-p192-168,Watermelon - Fallow - T. Aman,23,192,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,5.0,0.0,2.0,0.0,7,ocr_match
+ch8-aez23-p192-169,Cabbage - Fallow - T. Aman,23,192,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,5.0,0.0,2.0,0.0,5,ocr_match
+ch8-aez24-p193-170,Fallow - Fallow - T. Aman,24,193,Kharif-2,T. Aman,6.0,90.0,9.0,54.0,8.0,0.0,2.0,0.0,-,visual_verified
+ch8-aez24-p193-171,Watermelon - Fallow - T. Aman,24,193,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,5.0,0.0,2.0,0.0,7,visual_verified
+ch8-aez24-p193-172,Onion - Fallow - T. Aman,24,193,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,5,ocr_match
+ch8-aez24-p193-173,Vegetables - Fallow - T. Aman,24,193,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,5.0,0.0,1.5,0.0,,ocr_match
+ch8-aez25-p194-174,Boro - Fallow - T. Aman,25,194,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.0,0.0,2,visual_verified
+ch8-aez25-p194-174,Boro - Fallow - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez25-p194-175,Potato - Boro - Fallow - T. Aman,25,194,Rabi,Boro,6.0,138.0,9.0,42.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez25-p194-175,Potato - Boro - Fallow - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-176,Boro - T. Aus - T. Aman,25,194,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.0,0.0,2,visual_verified
+ch8-aez25-p194-176,Boro - T. Aus - T. Aman,25,194,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-176,Boro - T. Aus - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez25-p194-177,Mustard - Boro - Fallow - T. Aman,25,194,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez25-p194-177,Mustard - Boro - Fallow - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-178,Maize - Fallow - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-179,Wheat - Fallow - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-180,Potato - Maize - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-181,Potato - T. Aus - T. Aman,25,194,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-181,Potato - T. Aus - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p194-182,Wheat - T. Aus - T. Aman,25,194,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-182,Wheat - T. Aus - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-183,Boro - Jute (O) - T. Aman,25,194,Rabi,Boro,6.0,138.0,15.0,64.0,15.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-183,Boro - Jute (O) - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p194-184,Wheat - Jute (O) - T. Aman,25,194,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez25-p195-185,Lentil - Jute (O) - T. Aman,25,195,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,,ocr_match
+ch8-aez25-p195-186,Maize - T. Aus - T. Aman,25,195,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez25-p195-186,Maize - T. Aus - T. Aman,25,195,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez26-p195-187,Fallow - Fallow - T. Aman,26,195,Kharif-2,T. Aman,6.0,90.0,9.0,54.0,12.0,0.0,2.0,0.0,,ocr_match
+ch8-aez26-p195-188,Wheat - Fallow - T. Aman,26,195,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez26-p195-189,Boro - Fallow - T. Aman,26,195,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez26-p195-189,Boro - Fallow - T. Aman,26,195,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.5,0.0,2,ocr_match
+ch8-aez26-p196-190,Mustard - Fallow - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.5,0.0,3,ocr_match
+ch8-aez26-p196-191,Mustard - Boro - Fallow - T. Aman,26,196,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez26-p196-191,Mustard - Boro - Fallow - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez26-p196-192,Wheat - T. Aus - T. Aman,26,196,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez26-p196-192,Wheat - T. Aus - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez26-p196-193,Fallow - T. Aus - T. Aman,26,196,Kharif-1,T. Aus,5.0,72.0,7.0,44.0,9.0,0.0,1.5,0.0,,ocr_match
+ch8-aez26-p196-193,Fallow - T. Aus - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.5,0.0,,ocr_match
+ch8-aez26-p196-194,Boro - T. Aus - T. Aman,26,196,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez26-p196-194,Boro - T. Aus - T. Aman,26,196,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez26-p196-194,Boro - T. Aus - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez26-p196-195,Lentil - T. Aus - T. Aman,26,196,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,,ocr_match
+ch8-aez26-p196-195,Lentil - T. Aus - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,,ocr_match
+ch8-aez26-p196-196,Mustard - T. Aus - T. Aman,26,196,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez26-p196-196,Mustard - T. Aus - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez26-p196-197,Chickpea - Fallow - T. Aman,26,196,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,,ocr_match
+ch8-aez27-p197-198,Boro - Fallow - T. Aman,27,197,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez27-p197-198,Boro - Fallow - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez27-p197-199,Mustard - Boro - Fallow - T. Aman,27,197,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez27-p197-199,Mustard - Boro - Fallow - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-200,Potato - Boro - Fallow - T. Aman,27,197,Rabi,Boro,6.0,138.0,9.0,42.0,9.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez27-p197-200,Potato - Boro - Fallow - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-201,Mustard - Boro - T. Aus - T. Aman,27,197,Rabi,Boro,6.0,138.0,9.0,51.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez27-p197-201,Mustard - Boro - T. Aus - T. Aman,27,197,Kharif-1,T. Aus,4.0,63.0,5.0,30.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-201,Mustard - Boro - T. Aus - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-202,Potato - Maize - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-203,Boro - T. Aus - T. Aman,27,197,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez27-p197-203,Boro - T. Aus - T. Aman,27,197,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez27-p197-203,Boro - T. Aus - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez27-p197-204,Maize - Fallow - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-205,Potato - T. Aus - T. Aman,27,197,Kharif-1,T. Aus,5.0,72.0,7.0,29.0,5.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez27-p197-205,Potato - T. Aus - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez27-p197-206,Wheat - Jute (O) - T. Aman,27,197,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez28-p198-207,Boro - Fallow - T. Aman,28,198,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez28-p198-207,Boro - Fallow - T. Aman,28,198,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez28-p198-208,Potato - Boro - Fallow - T. Aman,28,198,Rabi,Boro,6.0,138.0,9.0,42.0,9.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez28-p198-208,Potato - Boro - Fallow - T. Aman,28,198,Kharif-2,T. Aman,6.0,90.0,9.0,35.0,7.0,0.0,1.0,0.0,3,ocr_match
+ch8-aez28-p198-209,Boro - T. Aus - T. Aman,28,198,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez28-p198-209,Boro - T. Aus - T. Aman,28,198,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez28-p198-209,Boro - T. Aus - T. Aman,28,198,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez29-p199-210,Boro - Fallow - T. Aman,29,199,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez29-p199-210,Boro - Fallow - T. Aman,29,199,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez29-p199-211,Fallow - Fallow - T. Aman,29,199,Kharif-2,T. Aman,6.0,90.0,9.0,54.0,12.0,0.0,2.0,0.0,,ocr_match
+ch8-aez29-p199-212,Boro - T. Aus - T. Aman,29,199,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.5,0.0,2,ocr_match
+ch8-aez29-p199-212,Boro - T. Aus - T. Aman,29,199,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez29-p199-212,Boro - T. Aus - T. Aman,29,199,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez29-p199-213,Cowpea - Fallow - T. Aman,29,199,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,,ocr_match
+ch8-aez29-p200-214,Chilli - T. Aus - T. Aman,29,200,Kharif-1,T. Aus,5.0,72.0,7.0,35.0,5.0,0.0,1.0,0.0,3,visual_verified
+ch8-aez29-p200-214,Chilli - T. Aus - T. Aman,29,200,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez30-p201-215,Boro - Fallow - T. Aman,30,201,Rabi,Boro,7.5,174.0,18.0,80.0,18.0,0.0,2.0,0.0,2,ocr_match
+ch8-aez30-p201-215,Boro - Fallow - T. Aman,30,201,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,2,ocr_match
+ch8-aez30-p201-216,Mustard - Boro - Fallow - T. Aman,30,201,Rabi,Boro,6.0,138.0,9.0,51.0,7.0,0.0,2.0,0.0,3,ocr_match
+ch8-aez30-p201-216,Mustard - Boro - Fallow - T. Aman,30,201,Kharif-2,T. Aman,6.0,90.0,9.0,43.0,7.0,0.0,1.0,0.0,3,ocr_match

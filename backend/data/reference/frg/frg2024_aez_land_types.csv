@@ -1,0 +1,141 @@
+aez_no,aez_name,land_type,extent_pct,source_book_page
+1,Old Himalayan Piedmont Plain,HL,58,13-18
+1,Old Himalayan Piedmont Plain,MHL,34,13-18
+1,Old Himalayan Piedmont Plain,MLL,1,13-18
+1,Old Himalayan Piedmont Plain,HS+WB,7,13-18
+2,Active Tista Floodplain,HL,2,13-18
+2,Active Tista Floodplain,MHL,72,13-18
+2,Active Tista Floodplain,HS+WB,26,13-18
+3,Tista Meander Floodplain,HL,35,13-18
+3,Tista Meander Floodplain,MHL,51,13-18
+3,Tista Meander Floodplain,MLL,4,13-18
+3,Tista Meander Floodplain,LL,1,13-18
+3,Tista Meander Floodplain,HS+WB,9,13-18
+4,Karatoya-Bangali Floodplain,HL,23,13-18
+4,Karatoya-Bangali Floodplain,MHL,44,13-18
+4,Karatoya-Bangali Floodplain,MLL,14,13-18
+4,Karatoya-Bangali Floodplain,LL,4,13-18
+4,Karatoya-Bangali Floodplain,VLL,1,13-18
+4,Karatoya-Bangali Floodplain,HS+WB,14,13-18
+5,Lower Atrai Basin,HL,2,13-18
+5,Lower Atrai Basin,MHL,8,13-18
+5,Lower Atrai Basin,MLL,21,13-18
+5,Lower Atrai Basin,LL,65,13-18
+5,Lower Atrai Basin,HS+WB,4,13-18
+6,Lower Punarbhaba Floodplain,MLL,10,13-18
+6,Lower Punarbhaba Floodplain,LL,60,13-18
+6,Lower Punarbhaba Floodplain,HS+WB,30,13-18
+7,Active Brahmaputra-Jamuna Floodplain,HL,5,13-18
+7,Active Brahmaputra-Jamuna Floodplain,MHL,37,13-18
+7,Active Brahmaputra-Jamuna Floodplain,MLL,20,13-18
+7,Active Brahmaputra-Jamuna Floodplain,LL,8,13-18
+7,Active Brahmaputra-Jamuna Floodplain,HS+WB,30,13-18
+8,Young Brahmaputra and Jamuna Floodplain,HL,18,13-18
+8,Young Brahmaputra and Jamuna Floodplain,MHL,42,13-18
+8,Young Brahmaputra and Jamuna Floodplain,MLL,19,13-18
+8,Young Brahmaputra and Jamuna Floodplain,LL,9,13-18
+8,Young Brahmaputra and Jamuna Floodplain,HS+WB,12,13-18
+9,Old Brahmaputra Floodplain,HL,28,13-18
+9,Old Brahmaputra Floodplain,MHL,35,13-18
+9,Old Brahmaputra Floodplain,MLL,20,13-18
+9,Old Brahmaputra Floodplain,LL,7,13-18
+9,Old Brahmaputra Floodplain,HS+WB,10,13-18
+10,Active Ganges Floodplain,HL,12,13-18
+10,Active Ganges Floodplain,MHL,33,13-18
+10,Active Ganges Floodplain,MLL,18,13-18
+10,Active Ganges Floodplain,LL,4,13-18
+10,Active Ganges Floodplain,HS+WB,33,13-18
+11,High Ganges River Floodplain,HL,43,13-18
+11,High Ganges River Floodplain,MHL,32,13-18
+11,High Ganges River Floodplain,MLL,12,13-18
+11,High Ganges River Floodplain,LL,2,13-18
+11,High Ganges River Floodplain,HS+WB,11,13-18
+12,Low Ganges River Floodplain,HL,13,13-18
+12,Low Ganges River Floodplain,MHL,29,13-18
+12,Low Ganges River Floodplain,MLL,31,13-18
+12,Low Ganges River Floodplain,LL,14,13-18
+12,Low Ganges River Floodplain,VLL,2,13-18
+12,Low Ganges River Floodplain,HS+WB,11,13-18
+13,Ganges Tidal Floodplain,HL,2,13-18
+13,Ganges Tidal Floodplain,MHL,78,13-18
+13,Ganges Tidal Floodplain,MLL,2,13-18
+13,Ganges Tidal Floodplain,HS+WB,18,13-18
+14,Gopalganj-Khulna Bils,HL,3,13-18
+14,Gopalganj-Khulna Bils,MHL,13,13-18
+14,Gopalganj-Khulna Bils,MLL,41,13-18
+14,Gopalganj-Khulna Bils,LL,28,13-18
+14,Gopalganj-Khulna Bils,VLL,11,13-18
+14,Gopalganj-Khulna Bils,HS+WB,4,13-18
+15,Arial Bil,MLL,13,13-18
+15,Arial Bil,LL,73,13-18
+15,Arial Bil,HS+WB,14,13-18
+16,Middle Meghna River Floodplain,MHL,8,13-18
+16,Middle Meghna River Floodplain,MLL,29,13-18
+16,Middle Meghna River Floodplain,LL,25,13-18
+16,Middle Meghna River Floodplain,VLL,11,13-18
+16,Middle Meghna River Floodplain,HS+WB,27,13-18
+17,Lower Meghna River Floodplain,HL,14,13-18
+17,Lower Meghna River Floodplain,MHL,28,13-18
+17,Lower Meghna River Floodplain,MLL,31,13-18
+17,Lower Meghna River Floodplain,HS+WB,27,13-18
+18,Young Meghna Estuarine Floodplain,HL,1,13-18
+18,Young Meghna Estuarine Floodplain,MHL,45,13-18
+18,Young Meghna Estuarine Floodplain,MLL,7,13-18
+18,Young Meghna Estuarine Floodplain,HS+WB,47,13-18
+19,Old Meghna Estuarine Floodplain,HL,2,13-18
+19,Old Meghna Estuarine Floodplain,MHL,24,13-18
+19,Old Meghna Estuarine Floodplain,MLL,33,13-18
+19,Old Meghna Estuarine Floodplain,LL,21,13-18
+19,Old Meghna Estuarine Floodplain,VLL,3,13-18
+19,Old Meghna Estuarine Floodplain,HS+WB,17,13-18
+20,Eastern Surma-Kushiyara Floodplain,HL,5,13-18
+20,Eastern Surma-Kushiyara Floodplain,MHL,25,13-18
+20,Eastern Surma-Kushiyara Floodplain,MLL,20,13-18
+20,Eastern Surma-Kushiyara Floodplain,LL,36,13-18
+20,Eastern Surma-Kushiyara Floodplain,HS+WB,14,13-18
+21,Sylhet Basin,MHL,4,13-18
+21,Sylhet Basin,MLL,19,13-18
+21,Sylhet Basin,LL,43,13-18
+21,Sylhet Basin,VLL,23,13-18
+21,Sylhet Basin,HS+WB,11,13-18
+22,Northern and Eastern Piedmont Plains,HL,33,13-18
+22,Northern and Eastern Piedmont Plains,MHL,31,13-18
+22,Northern and Eastern Piedmont Plains,MLL,16,13-18
+22,Northern and Eastern Piedmont Plains,LL,9,13-18
+22,Northern and Eastern Piedmont Plains,VLL,1,13-18
+22,Northern and Eastern Piedmont Plains,HS+WB,10,13-18
+23,Chittagong Coastal Plain,HL,17,13-18
+23,Chittagong Coastal Plain,MHL,43,13-18
+23,Chittagong Coastal Plain,MLL,13,13-18
+23,Chittagong Coastal Plain,HS+WB,27,13-18
+24,St. Martin's Coral Island,HL,33,13-18
+24,St. Martin's Coral Island,MHL,63,13-18
+24,St. Martin's Coral Island,MLL,2,13-18
+24,St. Martin's Coral Island,HS+WB,2,13-18
+25,Level Barind Tract,HL,30,13-18
+25,Level Barind Tract,MHL,55,13-18
+25,Level Barind Tract,MLL,4,13-18
+25,Level Barind Tract,LL,2,13-18
+25,Level Barind Tract,HS+WB,9,13-18
+26,High Barind Tract,HL,93,13-18
+26,High Barind Tract,MHL,1,13-18
+26,High Barind Tract,HS+WB,6,13-18
+27,North Eastern Barind Tract,HL,36,13-18
+27,North Eastern Barind Tract,MHL,56,13-18
+27,North Eastern Barind Tract,MLL,1,13-18
+27,North Eastern Barind Tract,HS+WB,7,13-18
+28,Madhupur Tract,HL,56,13-18
+28,Madhupur Tract,MHL,18,13-18
+28,Madhupur Tract,MLL,7,13-18
+28,Madhupur Tract,LL,9,13-18
+28,Madhupur Tract,HS+WB,10,13-18
+29,Northern and Eastern Hills,HL,92,13-18
+29,Northern and Eastern Hills,MHL,2,13-18
+29,Northern and Eastern Hills,MLL,1,13-18
+29,Northern and Eastern Hills,HS+WB,5,13-18
+30,Akhaura Terrace,HL,55,13-18
+30,Akhaura Terrace,MHL,11,13-18
+30,Akhaura Terrace,MLL,10,13-18
+30,Akhaura Terrace,LL,15,13-18
+30,Akhaura Terrace,VLL,3,13-18
+30,Akhaura Terrace,HS+WB,6,13-18

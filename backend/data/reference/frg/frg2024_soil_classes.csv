@@ -1,0 +1,7 @@
+soil_test_class,percent_of_critical_limit,expected_crop_response,source_book_page
+Very low,<= 75,25-50% of maximum expected yield without fertilization. High rate of fertilization is required.,11
+Low,75.1-150,50-75% of maximum expected yield without fertilization. Modest to high rate of fertilization may be needed.,11
+Medium,150.1-225,75-100% of maximum expected yield without fertilization. Low to medium rate of fertilization may be needed.,11
+Optimum,225.1-300,Crop response to fertilization less expected.,11
+High,300.1-375,Crop response to fertilization not expected.,11
+Very high,> 375,"Crop response to fertilization not expected, rather crop may be adversely affected by fertilization.",11

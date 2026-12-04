@@ -1,0 +1,202 @@
+district,aez_no,aez_name,listed_area_00ha,share_of_district_listed_area_pct,rank_in_district,n_aez_in_district,source_book_page
+Bagerhat,13,Ganges Tidal Floodplain,3131,89.8,1,3,15
+Bagerhat,14,Gopalganj-Khulna Bils,208,6.0,2,3,16
+Bagerhat,12,Low Ganges River Floodplain,146,4.2,3,3,15
+Bandarban,29,Northern and Eastern Hills,4423,100.0,1,1,18
+Barguna,13,Ganges Tidal Floodplain,1496,100.0,1,1,15
+Barishal,13,Ganges Tidal Floodplain,2022,71.5,1,5,15
+Barishal,18,Young Meghna Estuarine Floodplain,376,13.3,2,5,16
+Barishal,19,Old Meghna Estuarine Floodplain,288,10.2,3,5,16
+Barishal,14,Gopalganj-Khulna Bils,80,2.8,4,5,16
+Barishal,12,Low Ganges River Floodplain,60,2.1,5,5,15
+Bhola,18,Young Meghna Estuarine Floodplain,3309,100.0,1,1,16
+Bogura,25,Level Barind Tract,1182,40.2,1,5,17
+Bogura,4,Karatoya-Bangali Floodplain,998,34.0,2,5,13
+Bogura,7,Active Brahmaputra-Jamuna Floodplain,297,10.1,3,5,14
+Bogura,3,Tista Meander Floodplain,290,9.9,4,5,13
+Bogura,27,North Eastern Barind Tract,171,5.8,5,5,18
+Brahmanbaria,19,Old Meghna Estuarine Floodplain,1168,63.6,1,5,16
+Brahmanbaria,16,Middle Meghna River Floodplain,278,15.1,2,5,16
+Brahmanbaria,21,Sylhet Basin,145,7.9,3,5,17
+Brahmanbaria,22,Northern and Eastern Piedmont Plains,133,7.2,4,5,17
+Brahmanbaria,30,Akhaura Terrace,113,6.2,5,5,18
+Chandpur,19,Old Meghna Estuarine Floodplain,720,43.3,1,4,16
+Chandpur,17,Lower Meghna River Floodplain,552,33.2,2,4,16
+Chandpur,16,Middle Meghna River Floodplain,233,14.0,3,4,16
+Chandpur,10,Active Ganges Floodplain,159,9.6,4,4,14
+Chapai Nawabganj,11,High Ganges River Floodplain,669,38.7,1,5,15
+Chapai Nawabganj,26,High Barind Tract,502,29.1,2,5,18
+Chapai Nawabganj,10,Active Ganges Floodplain,450,26.0,3,5,14
+Chapai Nawabganj,6,Lower Punarbhaba Floodplain,57,3.3,4,5,13
+Chapai Nawabganj,25,Level Barind Tract,50,2.9,5,5,18
+Chattogram,23,Chittagong Coastal Plain,2646,49.3,1,3,17
+Chattogram,29,Northern and Eastern Hills,2328,43.4,2,3,18
+Chattogram,18,Young Meghna Estuarine Floodplain,393,7.3,3,3,16
+Chuadanga,11,High Ganges River Floodplain,551,100.0,1,1,15
+Cox's Bazar,29,Northern and Eastern Hills,1335,67.0,1,2,18
+Cox's Bazar,23,Chittagong Coastal Plain,658,33.0,2,2,17
+Cumilla,19,Old Meghna Estuarine Floodplain,2251,73.5,1,4,16
+Cumilla,22,Northern and Eastern Piedmont Plains,374,12.2,2,4,17
+Cumilla,16,Middle Meghna River Floodplain,331,10.8,3,4,16
+Cumilla,29,Northern and Eastern Hills,108,3.5,4,4,18
+Dhaka,28,Madhupur Tract,462,60.6,1,4,18
+Dhaka,10,Active Ganges Floodplain,134,17.6,2,4,14
+Dhaka,12,Low Ganges River Floodplain,126,16.5,3,4,15
+Dhaka,15,Arial Bil,41,5.4,4,4,16
+Dinajpur,3,Tista Meander Floodplain,1127,32.2,1,4,13
+Dinajpur,25,Level Barind Tract,1040,29.7,2,4,17
+Dinajpur,1,Old Himalayan Piedmont Plain,958,27.4,3,4,13
+Dinajpur,27,North Eastern Barind Tract,374,10.7,4,4,18
+Faridpur,12,Low Ganges River Floodplain,1534,79.2,1,2,15
+Faridpur,10,Active Ganges Floodplain,402,20.8,2,2,14
+Feni,23,Chittagong Coastal Plain,411,43.1,1,4,17
+Feni,19,Old Meghna Estuarine Floodplain,307,32.2,2,4,16
+Feni,18,Young Meghna Estuarine Floodplain,175,18.4,3,4,16
+Feni,29,Northern and Eastern Hills,60,6.3,4,4,18
+Gaibandha,3,Tista Meander Floodplain,1439,66.8,1,5,13
+Gaibandha,7,Active Brahmaputra-Jamuna Floodplain,499,23.2,2,5,14
+Gaibandha,25,Level Barind Tract,94,4.4,3,5,18
+Gaibandha,27,North Eastern Barind Tract,72,3.3,4,5,18
+Gaibandha,2,Active Tista Floodplain,51,2.4,5,5,13
+Gazipur,28,Madhupur Tract,1598,90.4,1,2,18
+Gazipur,9,Old Brahmaputra Floodplain,170,9.6,2,2,14
+Gopalganj,14,Gopalganj-Khulna Bils,802,54.0,1,3,16
+Gopalganj,12,Low Ganges River Floodplain,535,36.1,2,3,15
+Gopalganj,19,Old Meghna Estuarine Floodplain,147,9.9,3,3,17
+Habiganj,19,Old Meghna Estuarine Floodplain,817,31.8,1,5,16
+Habiganj,22,Northern and Eastern Piedmont Plains,495,19.2,2,5,17
+Habiganj,29,Northern and Eastern Hills,495,19.2,3,5,18
+Habiganj,20,Eastern Surma-Kushiyara Floodplain,398,15.5,4,5,17
+Habiganj,21,Sylhet Basin,367,14.3,5,5,17
+Jamalpur,8,Young Brahmaputra and Jamuna Floodplain,943,46.8,1,4,14
+Jamalpur,9,Old Brahmaputra Floodplain,671,33.3,2,4,14
+Jamalpur,7,Active Brahmaputra-Jamuna Floodplain,338,16.8,3,4,14
+Jamalpur,28,Madhupur Tract,65,3.2,4,4,18
+Jashore,11,High Ganges River Floodplain,2281,87.1,1,2,15
+Jashore,14,Gopalganj-Khulna Bils,339,12.9,2,2,16
+Jhalakati,13,Ganges Tidal Floodplain,850,100.0,1,1,15
+Jhenaidah,11,High Ganges River Floodplain,1970,100.0,1,1,15
+Joypurhat,25,Level Barind Tract,729,74.2,1,2,17
+Joypurhat,3,Tista Meander Floodplain,254,25.8,2,2,13
+Khagrachhari,29,Northern and Eastern Hills,3167,100.0,1,1,18
+Khulna,13,Ganges Tidal Floodplain,3436,83.6,1,4,15
+Khulna,14,Gopalganj-Khulna Bils,375,9.1,2,4,16
+Khulna,11,High Ganges River Floodplain,232,5.6,3,4,15
+Khulna,12,Low Ganges River Floodplain,68,1.7,4,4,15
+Kishoreganj,21,Sylhet Basin,823,31.5,1,5,17
+Kishoreganj,8,Young Brahmaputra and Jamuna Floodplain,776,29.7,2,5,14
+Kishoreganj,9,Old Brahmaputra Floodplain,439,16.8,3,5,14
+Kishoreganj,19,Old Meghna Estuarine Floodplain,434,16.6,4,5,16
+Kishoreganj,16,Middle Meghna River Floodplain,141,5.4,5,5,16
+Kurigram,3,Tista Meander Floodplain,957,45.0,1,3,13
+Kurigram,7,Active Brahmaputra-Jamuna Floodplain,843,39.6,2,3,14
+Kurigram,2,Active Tista Floodplain,329,15.5,3,3,13
+Kushtia,11,High Ganges River Floodplain,1285,75.2,1,3,15
+Kushtia,10,Active Ganges Floodplain,247,14.5,2,3,14
+Kushtia,12,Low Ganges River Floodplain,176,10.3,3,3,15
+Lakshmipur,18,Young Meghna Estuarine Floodplain,1376,74.3,1,3,16
+Lakshmipur,17,Lower Meghna River Floodplain,275,14.8,2,3,16
+Lakshmipur,19,Old Meghna Estuarine Floodplain,201,10.9,3,3,17
+Lalmonirhat,3,Tista Meander Floodplain,935,86.3,1,2,13
+Lalmonirhat,2,Active Tista Floodplain,148,13.7,2,2,13
+Madaripur,12,Low Ganges River Floodplain,818,74.1,1,4,15
+Madaripur,14,Gopalganj-Khulna Bils,163,14.8,2,4,16
+Madaripur,19,Old Meghna Estuarine Floodplain,71,6.4,3,4,17
+Madaripur,10,Active Ganges Floodplain,52,4.7,4,4,14
+Magura,11,High Ganges River Floodplain,857,100.0,1,1,15
+Manikganj,8,Young Brahmaputra and Jamuna Floodplain,710,50.1,1,4,14
+Manikganj,12,Low Ganges River Floodplain,413,29.1,2,4,15
+Manikganj,10,Active Ganges Floodplain,180,12.7,3,4,14
+Manikganj,7,Active Brahmaputra-Jamuna Floodplain,114,8.0,4,4,14
+Meherpur,11,High Ganges River Floodplain,705,100.0,1,1,15
+Moulvibazar,29,Northern and Eastern Hills,1292,47.3,1,3,18
+Moulvibazar,20,Eastern Surma-Kushiyara Floodplain,1003,36.7,2,3,17
+Moulvibazar,22,Northern and Eastern Piedmont Plains,438,16.0,3,3,17
+Munshiganj,19,Old Meghna Estuarine Floodplain,275,28.4,1,6,16
+Munshiganj,10,Active Ganges Floodplain,206,21.3,2,6,14
+Munshiganj,16,Middle Meghna River Floodplain,152,15.7,3,6,16
+Munshiganj,8,Young Brahmaputra and Jamuna Floodplain,134,13.9,4,6,14
+Munshiganj,15,Arial Bil,103,10.7,5,6,16
+Munshiganj,12,Low Ganges River Floodplain,97,10.0,6,6,15
+Mymensingh,9,Old Brahmaputra Floodplain,2270,52.0,1,4,14
+Mymensingh,8,Young Brahmaputra and Jamuna Floodplain,861,19.7,2,4,14
+Mymensingh,28,Madhupur Tract,795,18.2,3,4,18
+Mymensingh,22,Northern and Eastern Piedmont Plains,441,10.1,4,4,17
+Naogaon,25,Level Barind Tract,1408,39.8,1,6,17
+Naogaon,3,Tista Meander Floodplain,948,26.8,2,6,13
+Naogaon,26,High Barind Tract,623,17.6,3,6,18
+Naogaon,5,Lower Atrai Basin,374,10.6,4,6,13
+Naogaon,11,High Ganges River Floodplain,117,3.3,5,6,15
+Naogaon,6,Lower Punarbhaba Floodplain,72,2.0,6,6,13
+Narail,12,Low Ganges River Floodplain,714,78.3,1,2,15
+Narail,14,Gopalganj-Khulna Bils,198,21.7,2,2,16
+Narayanganj,9,Old Brahmaputra Floodplain,286,37.0,1,5,14
+Narayanganj,19,Old Meghna Estuarine Floodplain,170,22.0,2,5,17
+Narayanganj,28,Madhupur Tract,133,17.2,3,5,18
+Narayanganj,16,Middle Meghna River Floodplain,128,16.6,4,5,16
+Narayanganj,8,Young Brahmaputra and Jamuna Floodplain,56,7.2,5,5,14
+Narsingdi,9,Old Brahmaputra Floodplain,590,52.2,1,4,14
+Narsingdi,16,Middle Meghna River Floodplain,293,25.9,2,4,16
+Narsingdi,28,Madhupur Tract,155,13.7,3,4,18
+Narsingdi,8,Young Brahmaputra and Jamuna Floodplain,93,8.2,4,4,14
+Natore,11,High Ganges River Floodplain,952,44.2,1,5,15
+Natore,12,Low Ganges River Floodplain,581,27.0,2,5,15
+Natore,5,Lower Atrai Basin,354,16.4,3,5,13
+Natore,25,Level Barind Tract,186,8.6,4,5,17
+Natore,10,Active Ganges Floodplain,82,3.8,5,5,14
+Netrokona,9,Old Brahmaputra Floodplain,1568,52.7,1,3,14
+Netrokona,21,Sylhet Basin,792,26.6,2,3,17
+Netrokona,22,Northern and Eastern Piedmont Plains,614,20.6,3,3,17
+Nilphamari,3,Tista Meander Floodplain,1489,91.3,1,2,13
+Nilphamari,2,Active Tista Floodplain,142,8.7,2,2,13
+Noakhali,18,Young Meghna Estuarine Floodplain,2695,79.1,1,3,16
+Noakhali,19,Old Meghna Estuarine Floodplain,627,18.4,2,3,16
+Noakhali,17,Lower Meghna River Floodplain,83,2.4,3,3,16
+Pabna,12,Low Ganges River Floodplain,1219,51.0,1,5,15
+Pabna,11,High Ganges River Floodplain,543,22.7,2,5,15
+Pabna,10,Active Ganges Floodplain,476,19.9,3,5,14
+Pabna,4,Karatoya-Bangali Floodplain,78,3.3,4,5,13
+Pabna,7,Active Brahmaputra-Jamuna Floodplain,75,3.1,5,5,14
+Panchagar,1,Old Himalayan Piedmont Plain,1121,78.9,1,2,13
+Panchagar,3,Tista Meander Floodplain,300,21.1,2,2,13
+Patuakhali,13,Ganges Tidal Floodplain,1790,67.7,1,2,15
+Patuakhali,18,Young Meghna Estuarine Floodplain,855,32.3,2,2,16
+Pirojpur,13,Ganges Tidal Floodplain,1228,94.1,1,2,15
+Pirojpur,14,Gopalganj-Khulna Bils,77,5.9,2,2,16
+Rajbari,12,Low Ganges River Floodplain,975,81.9,1,3,15
+Rajbari,10,Active Ganges Floodplain,161,13.5,2,3,14
+Rajbari,11,High Ganges River Floodplain,54,4.5,3,3,15
+Rajshahi,11,High Ganges River Floodplain,1472,61.9,1,4,15
+Rajshahi,26,High Barind Tract,475,20.0,2,4,18
+Rajshahi,10,Active Ganges Floodplain,274,11.5,3,4,14
+Rajshahi,25,Level Barind Tract,158,6.6,4,4,17
+Rangamati,29,Northern and Eastern Hills,4565,100.0,1,1,18
+Rangpur,3,Tista Meander Floodplain,1719,74.7,1,3,13
+Rangpur,27,North Eastern Barind Tract,466,20.3,2,3,18
+Rangpur,2,Active Tista Floodplain,116,5.0,3,3,13
+Satkhira,13,Ganges Tidal Floodplain,3024,82.6,1,2,15
+Satkhira,11,High Ganges River Floodplain,638,17.4,2,2,15
+Shariatpur,10,Active Ganges Floodplain,509,41.8,1,5,14
+Shariatpur,12,Low Ganges River Floodplain,370,30.4,2,5,15
+Shariatpur,19,Old Meghna Estuarine Floodplain,221,18.2,3,5,17
+Shariatpur,13,Ganges Tidal Floodplain,67,5.5,4,5,15
+Shariatpur,18,Young Meghna Estuarine Floodplain,50,4.1,5,5,16
+Sherpur,9,Old Brahmaputra Floodplain,630,44.3,1,4,14
+Sherpur,22,Northern and Eastern Piedmont Plains,536,37.7,2,4,17
+Sherpur,8,Young Brahmaputra and Jamuna Floodplain,174,12.2,3,4,14
+Sherpur,29,Northern and Eastern Hills,82,5.8,4,4,18
+Sirajganj,4,Karatoya-Bangali Floodplain,1494,59.2,1,5,13
+Sirajganj,7,Active Brahmaputra-Jamuna Floodplain,687,27.2,2,5,14
+Sirajganj,25,Level Barind Tract,193,7.6,3,5,17
+Sirajganj,12,Low Ganges River Floodplain,79,3.1,4,5,15
+Sirajganj,5,Lower Atrai Basin,72,2.9,5,5,13
+Sunamganj,21,Sylhet Basin,2445,70.1,1,3,17
+Sunamganj,22,Northern and Eastern Piedmont Plains,569,16.3,2,3,17
+Sunamganj,20,Eastern Surma-Kushiyara Floodplain,473,13.6,3,3,17
+Sylhet,20,Eastern Surma-Kushiyara Floodplain,2748,79.6,1,3,17
+Sylhet,22,Northern and Eastern Piedmont Plains,433,12.5,2,3,17
+Sylhet,29,Northern and Eastern Hills,270,7.8,3,3,18
+Tangail,28,Madhupur Tract,1033,52.7,1,3,18
+Tangail,9,Old Brahmaputra Floodplain,592,30.2,2,3,14
+Tangail,7,Active Brahmaputra-Jamuna Floodplain,337,17.2,3,3,14
+Thakurgaon,1,Old Himalayan Piedmont Plain,1903,100.0,1,1,13

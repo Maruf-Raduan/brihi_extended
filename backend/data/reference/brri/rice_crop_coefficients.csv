@@ -1,0 +1,397 @@
+﻿variety_id,variety_name,stage,kc_value,stage_length_days,source_url,source_type
+BRRI_100,BRRI dhan100 (Bangabandhu dhan100),initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/107,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_100,BRRI dhan100 (Bangabandhu dhan100),development,1.15,37,https://riceprofile.brri.gov.bd/varieties/107,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_100,BRRI dhan100 (Bangabandhu dhan100),mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/107,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_100,BRRI dhan100 (Bangabandhu dhan100),late,0.9,29,https://riceprofile.brri.gov.bd/varieties/107,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_099,BRRI dhan99,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/106,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_099,BRRI dhan99,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/106,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_099,BRRI dhan99,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/106,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_099,BRRI dhan99,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/106,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_097,BRRI dhan97,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/105,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_097,BRRI dhan97,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/105,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_097,BRRI dhan97,mid,1.2,53,https://riceprofile.brri.gov.bd/varieties/105,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_097,BRRI dhan97,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/105,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_096,BRRI dhan96,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/104,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_096,BRRI dhan96,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/104,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_096,BRRI dhan96,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/104,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_096,BRRI dhan96,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/104,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_095,BRRI dhan95,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/103,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_095,BRRI dhan95,development,1.15,31,https://riceprofile.brri.gov.bd/varieties/103,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_095,BRRI dhan95,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/103,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_095,BRRI dhan95,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/103,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_094,BRRI dhan94,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/102,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_094,BRRI dhan94,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/102,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_094,BRRI dhan94,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/102,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_094,BRRI dhan94,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/102,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_093,BRRI dhan93,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/101,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_093,BRRI dhan93,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/101,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_093,BRRI dhan93,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/101,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_093,BRRI dhan93,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/101,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_092,BRRI dhan92,initial,1.05,32,https://riceprofile.brri.gov.bd/varieties/100,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_092,BRRI dhan92,development,1.15,40,https://riceprofile.brri.gov.bd/varieties/100,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_092,BRRI dhan92,mid,1.2,56,https://riceprofile.brri.gov.bd/varieties/100,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_092,BRRI dhan92,late,0.9,32,https://riceprofile.brri.gov.bd/varieties/100,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_091,BRRI dhan91,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/99,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_091,BRRI dhan91,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/99,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_091,BRRI dhan91,mid,1.2,55,https://riceprofile.brri.gov.bd/varieties/99,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_091,BRRI dhan91,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/99,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_090,BRRI dhan90,initial,1.05,24,https://riceprofile.brri.gov.bd/varieties/98,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_090,BRRI dhan90,development,1.15,30,https://riceprofile.brri.gov.bd/varieties/98,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_090,BRRI dhan90,mid,1.2,43,https://riceprofile.brri.gov.bd/varieties/98,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_090,BRRI dhan90,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/98,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_088,BRRI dhan88,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/97,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_088,BRRI dhan88,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/97,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_088,BRRI dhan88,mid,1.2,50,https://riceprofile.brri.gov.bd/varieties/97,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_088,BRRI dhan88,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/97,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_086,BRRI dhan86,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/96,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_086,BRRI dhan86,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/96,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_086,BRRI dhan86,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/96,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_086,BRRI dhan86,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/96,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_085,BRRI dhan85,initial,1.05,21,https://riceprofile.brri.gov.bd/varieties/95,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_085,BRRI dhan85,development,1.15,27,https://riceprofile.brri.gov.bd/varieties/95,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_085,BRRI dhan85,mid,1.2,37,https://riceprofile.brri.gov.bd/varieties/95,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_085,BRRI dhan85,late,0.9,22,https://riceprofile.brri.gov.bd/varieties/95,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_084,BRRI dhan84,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/94,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_084,BRRI dhan84,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/94,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_084,BRRI dhan84,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/94,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_084,BRRI dhan84,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/94,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_083,BRRI dhan83,initial,1.05,21,https://riceprofile.brri.gov.bd/varieties/93,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_083,BRRI dhan83,development,1.15,26,https://riceprofile.brri.gov.bd/varieties/93,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_083,BRRI dhan83,mid,1.2,36,https://riceprofile.brri.gov.bd/varieties/93,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_083,BRRI dhan83,late,0.9,20,https://riceprofile.brri.gov.bd/varieties/93,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_082,BRRI dhan82,initial,1.05,20,https://riceprofile.brri.gov.bd/varieties/92,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_082,BRRI dhan82,development,1.15,26,https://riceprofile.brri.gov.bd/varieties/92,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_082,BRRI dhan82,mid,1.2,36,https://riceprofile.brri.gov.bd/varieties/92,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_082,BRRI dhan82,late,0.9,20,https://riceprofile.brri.gov.bd/varieties/92,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_081,BRRI dhan81,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/91,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_081,BRRI dhan81,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/91,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_081,BRRI dhan81,mid,1.2,50,https://riceprofile.brri.gov.bd/varieties/91,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_081,BRRI dhan81,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/91,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_080,BRRI dhan80,initial,1.05,26,https://riceprofile.brri.gov.bd/varieties/90,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_080,BRRI dhan80,development,1.15,32,https://riceprofile.brri.gov.bd/varieties/90,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_080,BRRI dhan80,mid,1.2,46,https://riceprofile.brri.gov.bd/varieties/90,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_080,BRRI dhan80,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/90,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_079,BRRI dhan79,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/89,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_079,BRRI dhan79,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/89,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_079,BRRI dhan79,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/89,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_079,BRRI dhan79,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/89,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_078,BRRI dhan78,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/88,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_078,BRRI dhan78,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/88,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_078,BRRI dhan78,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/88,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_078,BRRI dhan78,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/88,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_077,BRRI dhan77,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/87,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_077,BRRI dhan77,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/87,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_077,BRRI dhan77,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/87,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_077,BRRI dhan77,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/87,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_076,BRRI dhan76,initial,1.05,33,https://riceprofile.brri.gov.bd/varieties/86,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_076,BRRI dhan76,development,1.15,41,https://riceprofile.brri.gov.bd/varieties/86,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_076,BRRI dhan76,mid,1.2,57,https://riceprofile.brri.gov.bd/varieties/86,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_076,BRRI dhan76,late,0.9,32,https://riceprofile.brri.gov.bd/varieties/86,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_075,BRRI dhan75,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/84,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_075,BRRI dhan75,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/84,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_075,BRRI dhan75,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/84,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_075,BRRI dhan75,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/84,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_074,BRRI dhan74,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/83,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_074,BRRI dhan74,development,1.15,37,https://riceprofile.brri.gov.bd/varieties/83,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_074,BRRI dhan74,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/83,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_074,BRRI dhan74,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/83,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_073,BRRI dhan73,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/82,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_073,BRRI dhan73,development,1.15,31,https://riceprofile.brri.gov.bd/varieties/82,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_073,BRRI dhan73,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/82,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_073,BRRI dhan73,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/82,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_072,BRRI dhan72,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/81,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_072,BRRI dhan72,development,1.15,31,https://riceprofile.brri.gov.bd/varieties/81,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_072,BRRI dhan72,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/81,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_072,BRRI dhan72,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/81,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_071,BRRI dhan71,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/80,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_071,BRRI dhan71,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/80,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_071,BRRI dhan71,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/80,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_071,BRRI dhan71,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/80,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_070,BRRI dhan70,initial,1.05,26,https://riceprofile.brri.gov.bd/varieties/79,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_070,BRRI dhan70,development,1.15,32,https://riceprofile.brri.gov.bd/varieties/79,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_070,BRRI dhan70,mid,1.2,46,https://riceprofile.brri.gov.bd/varieties/79,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_070,BRRI dhan70,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/79,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_069,BRRI dhan69,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/78,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_069,BRRI dhan69,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/78,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_069,BRRI dhan69,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/78,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_069,BRRI dhan69,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/78,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_068,BRRI dhan68,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/77,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_068,BRRI dhan68,development,1.15,37,https://riceprofile.brri.gov.bd/varieties/77,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_068,BRRI dhan68,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/77,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_068,BRRI dhan68,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/77,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_067,BRRI dhan67,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/76,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_067,BRRI dhan67,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/76,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_067,BRRI dhan67,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/76,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_067,BRRI dhan67,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/76,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_066,BRRI dhan66,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/75,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_066,BRRI dhan66,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/75,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_066,BRRI dhan66,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/75,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_066,BRRI dhan66,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/75,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_065,BRRI dhan65,initial,1.05,20,https://riceprofile.brri.gov.bd/varieties/74,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_065,BRRI dhan65,development,1.15,25,https://riceprofile.brri.gov.bd/varieties/74,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_065,BRRI dhan65,mid,1.2,35,https://riceprofile.brri.gov.bd/varieties/74,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_065,BRRI dhan65,late,0.9,19,https://riceprofile.brri.gov.bd/varieties/74,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_064,BRRI dhan64,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/73,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_064,BRRI dhan64,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/73,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_064,BRRI dhan64,mid,1.2,53,https://riceprofile.brri.gov.bd/varieties/73,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_064,BRRI dhan64,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/73,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_063,BRRI dhan63,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/72,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_063,BRRI dhan63,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/72,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_063,BRRI dhan63,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/72,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_063,BRRI dhan63,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/72,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_062,BRRI dhan62,initial,1.05,20,https://riceprofile.brri.gov.bd/varieties/71,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_062,BRRI dhan62,development,1.15,25,https://riceprofile.brri.gov.bd/varieties/71,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_062,BRRI dhan62,mid,1.2,35,https://riceprofile.brri.gov.bd/varieties/71,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_062,BRRI dhan62,late,0.9,20,https://riceprofile.brri.gov.bd/varieties/71,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_061,BRRI dhan61,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/70,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_061,BRRI dhan61,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/70,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_061,BRRI dhan61,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/70,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_061,BRRI dhan61,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/70,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_060,BRRI dhan60,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/69,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_060,BRRI dhan60,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/69,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_060,BRRI dhan60,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/69,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_060,BRRI dhan60,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/69,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_059,BRRI dhan59,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/68,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_059,BRRI dhan59,development,1.15,37,https://riceprofile.brri.gov.bd/varieties/68,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_059,BRRI dhan59,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/68,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_059,BRRI dhan59,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/68,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_058,BRRI dhan58,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/67,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_058,BRRI dhan58,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/67,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_058,BRRI dhan58,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/67,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_058,BRRI dhan58,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/67,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_057,BRRI dhan57,initial,1.05,21,https://riceprofile.brri.gov.bd/varieties/66,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_057,BRRI dhan57,development,1.15,26,https://riceprofile.brri.gov.bd/varieties/66,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_057,BRRI dhan57,mid,1.2,37,https://riceprofile.brri.gov.bd/varieties/66,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_057,BRRI dhan57,late,0.9,21,https://riceprofile.brri.gov.bd/varieties/66,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_056,BRRI dhan56,initial,1.05,22,https://riceprofile.brri.gov.bd/varieties/65,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_056,BRRI dhan56,development,1.15,28,https://riceprofile.brri.gov.bd/varieties/65,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_056,BRRI dhan56,mid,1.2,38,https://riceprofile.brri.gov.bd/varieties/65,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_056,BRRI dhan56,late,0.9,22,https://riceprofile.brri.gov.bd/varieties/65,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_055,BRRI dhan55,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/64,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_055,BRRI dhan55,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/64,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_055,BRRI dhan55,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/64,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_055,BRRI dhan55,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/64,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_054,BRRI dhan54,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/63,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_054,BRRI dhan54,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/63,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_054,BRRI dhan54,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/63,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_054,BRRI dhan54,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/63,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_053,BRRI dhan53,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/62,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_053,BRRI dhan53,development,1.15,31,https://riceprofile.brri.gov.bd/varieties/62,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_053,BRRI dhan53,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/62,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_053,BRRI dhan53,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/62,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_052,BRRI dhan52,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/61,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_052,BRRI dhan52,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/61,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_052,BRRI dhan52,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/61,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_052,BRRI dhan52,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/61,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_051,BRRI dhan51,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/60,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_051,BRRI dhan51,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/60,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_051,BRRI dhan51,mid,1.2,50,https://riceprofile.brri.gov.bd/varieties/60,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_051,BRRI dhan51,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/60,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_050,BRRI dhan50,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/59,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_050,BRRI dhan50,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/59,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_050,BRRI dhan50,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/59,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_050,BRRI dhan50,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/59,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_047,BRRI dhan47,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/58,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_047,BRRI dhan47,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/58,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_047,BRRI dhan47,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/58,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_047,BRRI dhan47,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/58,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_046,BRRI dhan46,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/57,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_046,BRRI dhan46,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/57,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_046,BRRI dhan46,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/57,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_046,BRRI dhan46,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/57,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_045,BRRI dhan45,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/56,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_045,BRRI dhan45,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/56,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_045,BRRI dhan45,mid,1.2,48,https://riceprofile.brri.gov.bd/varieties/56,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_045,BRRI dhan45,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/56,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_044,BRRI dhan44,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/55,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_044,BRRI dhan44,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/55,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_044,BRRI dhan44,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/55,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_044,BRRI dhan44,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/55,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_043,BRRI dhan43,initial,1.05,20,https://riceprofile.brri.gov.bd/varieties/54,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_043,BRRI dhan43,development,1.15,25,https://riceprofile.brri.gov.bd/varieties/54,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_043,BRRI dhan43,mid,1.2,35,https://riceprofile.brri.gov.bd/varieties/54,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_043,BRRI dhan43,late,0.9,20,https://riceprofile.brri.gov.bd/varieties/54,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_042,BRRI dhan42,initial,1.05,20,https://riceprofile.brri.gov.bd/varieties/53,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_042,BRRI dhan42,development,1.15,25,https://riceprofile.brri.gov.bd/varieties/53,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_042,BRRI dhan42,mid,1.2,35,https://riceprofile.brri.gov.bd/varieties/53,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_042,BRRI dhan42,late,0.9,20,https://riceprofile.brri.gov.bd/varieties/53,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_041,BRRI dhan41,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/52,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_041,BRRI dhan41,development,1.15,37,https://riceprofile.brri.gov.bd/varieties/52,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_041,BRRI dhan41,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/52,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_041,BRRI dhan41,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/52,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_040,BRRI dhan40,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/51,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_040,BRRI dhan40,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/51,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_040,BRRI dhan40,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/51,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_040,BRRI dhan40,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/51,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_039,BRRI dhan39,initial,1.05,24,https://riceprofile.brri.gov.bd/varieties/50,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_039,BRRI dhan39,development,1.15,30,https://riceprofile.brri.gov.bd/varieties/50,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_039,BRRI dhan39,mid,1.2,43,https://riceprofile.brri.gov.bd/varieties/50,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_039,BRRI dhan39,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/50,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_038,BRRI dhan38,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/49,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_038,BRRI dhan38,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/49,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_038,BRRI dhan38,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/49,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_038,BRRI dhan38,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/49,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_037,BRRI dhan37,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/48,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_037,BRRI dhan37,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/48,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_037,BRRI dhan37,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/48,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_037,BRRI dhan37,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/48,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_036,BRRI dhan36,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/47,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_036,BRRI dhan36,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/47,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_036,BRRI dhan36,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/47,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_036,BRRI dhan36,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/47,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_035,BRRI dhan35,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/46,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_035,BRRI dhan35,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/46,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_035,BRRI dhan35,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/46,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_035,BRRI dhan35,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/46,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_034,BRRI dhan34,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/45,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_034,BRRI dhan34,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/45,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_034,BRRI dhan34,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/45,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_034,BRRI dhan34,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/45,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_033,BRRI dhan33,initial,1.05,24,https://riceprofile.brri.gov.bd/varieties/44,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_033,BRRI dhan33,development,1.15,30,https://riceprofile.brri.gov.bd/varieties/44,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_033,BRRI dhan33,mid,1.2,41,https://riceprofile.brri.gov.bd/varieties/44,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_033,BRRI dhan33,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/44,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_032,BRRI dhan32,initial,1.05,26,https://riceprofile.brri.gov.bd/varieties/43,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_032,BRRI dhan32,development,1.15,32,https://riceprofile.brri.gov.bd/varieties/43,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_032,BRRI dhan32,mid,1.2,46,https://riceprofile.brri.gov.bd/varieties/43,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_032,BRRI dhan32,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/43,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_031,BRRI dhan31,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/42,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_031,BRRI dhan31,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/42,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_031,BRRI dhan31,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/42,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_031,BRRI dhan31,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/42,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_030,BRRI dhan30,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/41,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_030,BRRI dhan30,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/41,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_030,BRRI dhan30,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/41,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_030,BRRI dhan30,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/41,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_029,BRRI dhan29,initial,1.05,32,https://riceprofile.brri.gov.bd/varieties/40,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_029,BRRI dhan29,development,1.15,40,https://riceprofile.brri.gov.bd/varieties/40,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_029,BRRI dhan29,mid,1.2,56,https://riceprofile.brri.gov.bd/varieties/40,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_029,BRRI dhan29,late,0.9,32,https://riceprofile.brri.gov.bd/varieties/40,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_027,BRRI dhan27,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/39,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_027,BRRI dhan27,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/39,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_027,BRRI dhan27,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/39,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_027,BRRI dhan27,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/39,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_26,BR26,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/38,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_26,BR26,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/38,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_26,BR26,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/38,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_26,BR26,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/38,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_25,BR25,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/37,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_25,BR25,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/37,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_25,BR25,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/37,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_25,BR25,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/37,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_24,BR24,initial,1.05,21,https://riceprofile.brri.gov.bd/varieties/36,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_24,BR24,development,1.15,26,https://riceprofile.brri.gov.bd/varieties/36,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_24,BR24,mid,1.2,37,https://riceprofile.brri.gov.bd/varieties/36,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_24,BR24,late,0.9,21,https://riceprofile.brri.gov.bd/varieties/36,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_23,BR23,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/35,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_23,BR23,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/35,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_23,BR23,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/35,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_23,BR23,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/35,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_22,BR22,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/33,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_22,BR22,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/33,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_22,BR22,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/33,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_22,BR22,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/33,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_21,BR21,initial,1.05,22,https://riceprofile.brri.gov.bd/varieties/32,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_21,BR21,development,1.15,28,https://riceprofile.brri.gov.bd/varieties/32,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_21,BR21,mid,1.2,38,https://riceprofile.brri.gov.bd/varieties/32,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_21,BR21,late,0.9,22,https://riceprofile.brri.gov.bd/varieties/32,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_20,BR20,initial,1.05,23,https://riceprofile.brri.gov.bd/varieties/31,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_20,BR20,development,1.15,29,https://riceprofile.brri.gov.bd/varieties/31,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_20,BR20,mid,1.2,40,https://riceprofile.brri.gov.bd/varieties/31,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_20,BR20,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/31,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_19,BR19,initial,1.05,34,https://riceprofile.brri.gov.bd/varieties/30,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_19,BR19,development,1.15,42,https://riceprofile.brri.gov.bd/varieties/30,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_19,BR19,mid,1.2,59,https://riceprofile.brri.gov.bd/varieties/30,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_19,BR19,late,0.9,35,https://riceprofile.brri.gov.bd/varieties/30,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_18,BR18,initial,1.05,34,https://riceprofile.brri.gov.bd/varieties/29,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_18,BR18,development,1.15,42,https://riceprofile.brri.gov.bd/varieties/29,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_18,BR18,mid,1.2,59,https://riceprofile.brri.gov.bd/varieties/29,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_18,BR18,late,0.9,35,https://riceprofile.brri.gov.bd/varieties/29,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_17,BR17,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/28,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_17,BR17,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/28,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_17,BR17,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/28,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_17,BR17,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/28,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_16,BR16,initial,1.05,33,https://riceprofile.brri.gov.bd/varieties/27,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_16,BR16,development,1.15,41,https://riceprofile.brri.gov.bd/varieties/27,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_16,BR16,mid,1.2,58,https://riceprofile.brri.gov.bd/varieties/27,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_16,BR16,late,0.9,33,https://riceprofile.brri.gov.bd/varieties/27,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_15,BR15,initial,1.05,33,https://riceprofile.brri.gov.bd/varieties/26,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_15,BR15,development,1.15,41,https://riceprofile.brri.gov.bd/varieties/26,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_15,BR15,mid,1.2,58,https://riceprofile.brri.gov.bd/varieties/26,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_15,BR15,late,0.9,33,https://riceprofile.brri.gov.bd/varieties/26,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_14,BR14,initial,1.05,32,https://riceprofile.brri.gov.bd/varieties/25,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_14,BR14,development,1.15,40,https://riceprofile.brri.gov.bd/varieties/25,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_14,BR14,mid,1.2,56,https://riceprofile.brri.gov.bd/varieties/25,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_14,BR14,late,0.9,32,https://riceprofile.brri.gov.bd/varieties/25,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_12,BR12,initial,1.05,34,https://riceprofile.brri.gov.bd/varieties/24,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_12,BR12,development,1.15,42,https://riceprofile.brri.gov.bd/varieties/24,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_12,BR12,mid,1.2,59,https://riceprofile.brri.gov.bd/varieties/24,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_12,BR12,late,0.9,35,https://riceprofile.brri.gov.bd/varieties/24,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_11,BR11,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/23,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_11,BR11,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/23,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_11,BR11,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/23,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_11,BR11,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/23,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_10,BR10,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/21,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_10,BR10,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/21,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_10,BR10,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/21,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_10,BR10,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/21,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_09,BR9,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/20,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_09,BR9,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/20,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_09,BR9,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/20,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_09,BR9,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/20,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_08,BR8,initial,1.05,32,https://riceprofile.brri.gov.bd/varieties/19,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_08,BR8,development,1.15,40,https://riceprofile.brri.gov.bd/varieties/19,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_08,BR8,mid,1.2,56,https://riceprofile.brri.gov.bd/varieties/19,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_08,BR8,late,0.9,32,https://riceprofile.brri.gov.bd/varieties/19,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_07,BR7,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/18,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_07,BR7,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/18,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_07,BR7,mid,1.2,54,https://riceprofile.brri.gov.bd/varieties/18,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_07,BR7,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/18,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_06,BR6,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/17,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_06,BR6,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/17,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_06,BR6,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/17,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_06,BR6,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/17,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_05,BR5,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/16,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_05,BR5,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/16,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_05,BR5,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/16,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_05,BR5,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/16,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_04,BR4,initial,1.05,29,https://riceprofile.brri.gov.bd/varieties/15,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_04,BR4,development,1.15,36,https://riceprofile.brri.gov.bd/varieties/15,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_04,BR4,mid,1.2,51,https://riceprofile.brri.gov.bd/varieties/15,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_04,BR4,late,0.9,29,https://riceprofile.brri.gov.bd/varieties/15,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_03,BR3,initial,1.05,34,https://riceprofile.brri.gov.bd/varieties/14,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_03,BR3,development,1.15,42,https://riceprofile.brri.gov.bd/varieties/14,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_03,BR3,mid,1.2,59,https://riceprofile.brri.gov.bd/varieties/14,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_03,BR3,late,0.9,35,https://riceprofile.brri.gov.bd/varieties/14,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_02,BR2,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/10,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_02,BR2,development,1.15,31,https://riceprofile.brri.gov.bd/varieties/10,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_02,BR2,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/10,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_02,BR2,late,0.9,25,https://riceprofile.brri.gov.bd/varieties/10,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_01,BR1,initial,1.05,30,https://riceprofile.brri.gov.bd/varieties/7,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_01,BR1,development,1.15,38,https://riceprofile.brri.gov.bd/varieties/7,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_01,BR1,mid,1.2,52,https://riceprofile.brri.gov.bd/varieties/7,FAO-56 Paper Table 12 & BRRI Official Profile
+BR_01,BR1,late,0.9,30,https://riceprofile.brri.gov.bd/varieties/7,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_098,BRRI dhan98,initial,1.05,22,https://riceprofile.brri.gov.bd/varieties/6,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_098,BRRI dhan98,development,1.15,28,https://riceprofile.brri.gov.bd/varieties/6,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_098,BRRI dhan98,mid,1.2,39,https://riceprofile.brri.gov.bd/varieties/6,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_098,BRRI dhan98,late,0.9,23,https://riceprofile.brri.gov.bd/varieties/6,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_089,BRRI dhan89,initial,1.05,31,https://riceprofile.brri.gov.bd/varieties/5,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_089,BRRI dhan89,development,1.15,39,https://riceprofile.brri.gov.bd/varieties/5,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_089,BRRI dhan89,mid,1.2,55,https://riceprofile.brri.gov.bd/varieties/5,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_089,BRRI dhan89,late,0.9,31,https://riceprofile.brri.gov.bd/varieties/5,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_087,BRRI dhan87,initial,1.05,25,https://riceprofile.brri.gov.bd/varieties/4,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_087,BRRI dhan87,development,1.15,32,https://riceprofile.brri.gov.bd/varieties/4,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_087,BRRI dhan87,mid,1.2,44,https://riceprofile.brri.gov.bd/varieties/4,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_087,BRRI dhan87,late,0.9,26,https://riceprofile.brri.gov.bd/varieties/4,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_049,BRRI dhan49,initial,1.05,27,https://riceprofile.brri.gov.bd/varieties/3,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_049,BRRI dhan49,development,1.15,34,https://riceprofile.brri.gov.bd/varieties/3,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_049,BRRI dhan49,mid,1.2,47,https://riceprofile.brri.gov.bd/varieties/3,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_049,BRRI dhan49,late,0.9,27,https://riceprofile.brri.gov.bd/varieties/3,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_048,BRRI dhan48,initial,1.05,22,https://riceprofile.brri.gov.bd/varieties/2,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_048,BRRI dhan48,development,1.15,28,https://riceprofile.brri.gov.bd/varieties/2,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_048,BRRI dhan48,mid,1.2,38,https://riceprofile.brri.gov.bd/varieties/2,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_048,BRRI dhan48,late,0.9,22,https://riceprofile.brri.gov.bd/varieties/2,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_028,BRRI dhan28,initial,1.05,28,https://riceprofile.brri.gov.bd/varieties/1,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_028,BRRI dhan28,development,1.15,35,https://riceprofile.brri.gov.bd/varieties/1,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_028,BRRI dhan28,mid,1.2,49,https://riceprofile.brri.gov.bd/varieties/1,FAO-56 Paper Table 12 & BRRI Official Profile
+BRRI_028,BRRI dhan28,late,0.9,28,https://riceprofile.brri.gov.bd/varieties/1,FAO-56 Paper Table 12 & BRRI Official Profile

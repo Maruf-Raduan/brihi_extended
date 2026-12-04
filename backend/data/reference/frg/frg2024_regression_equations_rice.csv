@@ -1,0 +1,16 @@
+crop,nutrient,intercept_a,slope_b,equation_as_printed,source_book_page,note
+Boro rice,N,232.2,642.3,232.2-642.3x,219,
+Boro rice,P,24.0,0.79,24-0.79x,219,
+Boro rice,K,160.13,442.9,160.13-442.9x,219,
+Boro rice,S,23.99,0.553,23.99-0.553x,219,
+Boro rice,Zn,3.89,2.385,3.89-2.385x,219,
+T. Aus rice,N,96.0,265.8,96-265.8x,219,
+T. Aus rice,P,16.0,0.53,16-0.53x,219,
+T. Aus rice,K,88.07,243.6,88.07-243.6x,219,
+T. Aus rice,S,11.99,0.277,11.99-0.277x,219,
+T. Aus rice,Zn,2.09,1.284,2.09-1.284x,219,
+T. Aman rice,N,120.1,332.2,120.1-332.2x,219,
+T. Aman rice,P,20.0,0.66,20-0.66x,219,
+T. Aman rice,K,108.0,299.0,108-299x,219,printed '299.ox'; read as 299.0 (consistent with 108.0/0.36)
+T. Aman rice,S,15.99,0.369,15.99-0.369x,219,
+T. Aman rice,Zn,2.69,1.651,2.69-1.651x,219,

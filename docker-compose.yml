@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agri}
+      POSTGRES_DB: agri
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agri -d agri"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    # CI/CD publishes these images to GHCR; locally `docker compose up --build` builds them from source
+    image: ${IMAGE_REGISTRY:-agri}/brihi-exp-api:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://agri:${POSTGRES_PASSWORD:-agri}@db:5432/agri
+      CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - chroma:/app/var/chroma
+    restart: unless-stopped
+
+  web:
+    image: ${IMAGE_REGISTRY:-agri}/brihi-exp-web:${IMAGE_TAG:-latest}
+    build:
+      context: ./web_frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: /api
+        NEXT_PUBLIC_SHOW_DEMO_LOGIN: 1
+    expose:
+      - "3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  chroma:
+  caddy_data:
+  caddy_config:

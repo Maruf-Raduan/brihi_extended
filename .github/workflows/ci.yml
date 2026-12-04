@@ -1,0 +1,126 @@
+name: CI
+
+# Not triggered on its own: the Deploy workflow (push to main) calls it. Run it by hand from the Actions tab if needed.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: agri
+          POSTGRES_PASSWORD: test_password
+          # the test fixtures drop the schema, so they insist on a database whose name contains "test"
+          POSTGRES_DB: agri_test
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agri -d agri_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install dependencies
+        working-directory: backend
+        run: uv sync --frozen --dev
+
+      - name: Run tests
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql://agri:test_password@localhost:5432/agri_test
+          EMBEDDING_PROVIDER: hash
+        run: uv run pytest -ra
+
+  web:
+    name: Web lint and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web_frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web_frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: /api
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  mobile:
+    name: Android app analyze and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  stack:
+    name: Docker stack smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # offline embeddings: the stack must come up without any external API key
+      - name: Configure the API
+        run: |
+          printf 'EMBEDDING_PROVIDER=hash\nJWT_SECRET=ci-only-secret-%s\nWEATHER_SOURCE=stored\n' "$(openssl rand -hex 24)" > backend/.env
+
+      - name: Build and start db, api, web
+        run: docker compose up -d --build db api web
+
+      - name: Wait for the API (migrations, seeding, knowledge base)
+        run: |
+          for i in $(seq 1 60); do
+            if docker compose exec -T api python -c "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3)"; then
+              echo "api healthy after ${i} attempts"; exit 0
+            fi
+            sleep 5
+          done
+          echo "api did not become healthy"; docker compose logs api | tail -80; exit 1
+
+      - name: Check the web container
+        run: |
+          for i in $(seq 1 30); do
+            if docker compose exec -T web wget -q --spider http://localhost:3000/login; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs web | tail -50; exit 1
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs --no-color | tail -200
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v

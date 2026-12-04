@@ -1,0 +1,73 @@
+aez_no,land_type,extent_pct,soil_ph_range,OM,N,P,K,S,Ca,Mg,Zn,B,source_book_page,note,aez_name,extent_check
+1,HL,58,4.3-5.6,L-M,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,VL-L,20,,Old Himalayan Piedmont Plain,matches Table 3
+1,MHL,34,4.5-6.1,L-M,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,VL-L,20,,Old Himalayan Piedmont Plain,matches Table 3
+2,MHL,72,4.4-6.3,VL-L,VL-L,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,21,,Active Tista Floodplain,matches Table 3
+3,HL,35,3.6-6.6,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,,Tista Meander Floodplain,matches Table 3
+3,MHL,51,4.1-6.8,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,,Tista Meander Floodplain,matches Table 3
+4,HL,23,4.1-6.5,L-M,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,VL-L,22,,Karatoya-Bangali Floodplain,matches Table 3
+4,MHL,44,4.4-6.5,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,22,,Karatoya-Bangali Floodplain,matches Table 3
+4,MLL,14,4.3-6.5,L-M,VL-L,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,22,,Karatoya-Bangali Floodplain,matches Table 3
+5,MLL,21,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,,Lower Atrai Basin,matches Table 3
+5,LL,65,4.5-6.7,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,,Lower Atrai Basin,matches Table 3
+6,LL,60,4.8-7.8,L-M,VL-L,VL-L,L-M,L-M,Opt,Opt,L-M,L-M,22,,Lower Punarbhaba Floodplain,matches Table 3
+7,MHL,37,4.4-8.4,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,,Active Brahmaputra-Jamuna Floodplain,matches Table 3
+7,MLL,20,4.8-8.3,VL-L,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,,Active Brahmaputra-Jamuna Floodplain,matches Table 3
+8,HL,18,4.3-7.2,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,VL-L,VL-L,23,,Young Brahmaputra and Jamuna Floodplain,matches Table 3
+8,MHL,42,4.5-7.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,23,,Young Brahmaputra and Jamuna Floodplain,matches Table 3
+8,MLL,19,4.6-7.6,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,23,,Young Brahmaputra and Jamuna Floodplain,matches Table 3
+9,HL,28,4.0-7.3,L-M,VL-L,VL-L,VL-L,VL-L,L-M,L-M,L-M,VL-L,23,,Old Brahmaputra Floodplain,matches Table 3
+9,MHL,35,4.3-7.5,L-M,VL-L,VL-L,VL-L,VL-L,L-M,M-Opt,VL-L,VL-L,23,,Old Brahmaputra Floodplain,matches Table 3
+9,MLL,20,4.4-7.6,L-M,VL-L,VL-L,VL-L,VL-L,L-M,M-Opt,VL-L,VL-L,23,,Old Brahmaputra Floodplain,matches Table 3
+10,HL,12,6.5-8.3,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,,Active Ganges Floodplain,matches Table 3
+10,MHL,33,5.9-8.3,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,,Active Ganges Floodplain,matches Table 3
+10,MLL,18,5.8-8.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,,Active Ganges Floodplain,matches Table 3
+11,HL,43,4.6-8.8,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,,High Ganges River Floodplain,matches Table 3
+11,MHL,32,4.8-8.9,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,,High Ganges River Floodplain,matches Table 3
+11,MLL,12,5.8-8.7,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,Zn printed as 'VL--L' in the guide; read as VL-L,High Ganges River Floodplain,matches Table 3
+12,HL,13,6.3-8.7,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,25,,Low Ganges River Floodplain,matches Table 3
+12,MHL,29,5.5-8.5,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,25,,Low Ganges River Floodplain,matches Table 3
+12,MLL,31,5.6-8.4,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,L-M,25,,Low Ganges River Floodplain,matches Table 3
+12,LL,14,5.8-8.0,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,L-M,25,,Low Ganges River Floodplain,matches Table 3
+13,MHL,78,5.1-7.9,L-M,VL-L,VL-L,L-M,Opt-H,Opt-H,Opt-H,VL-L,M-Opt,25,,Ganges Tidal Floodplain,matches Table 3
+14,MHL,13,4.6-7.6,Opt-H,L-M,VL-L,M-Opt,L-M,L-M,Opt,L-M,L-M,26,,Gopalganj-Khulna Bils,matches Table 3
+14,MLL,41,4.5-7.6,H-VH,L-M,VL-L,M-Opt,L-M,L-M,H,L-M,L-M,26,,Gopalganj-Khulna Bils,matches Table 3
+14,LL,28,4.4-7.2,H-VH,L-M,VL-L,M-Opt,L-M,M-Opt,H,L-M,L-M,26,,Gopalganj-Khulna Bils,matches Table 3
+14,VLL,11,4.3-6.8,H-VH,L-M,VL-L,L-M,L-M,L-M,Opt,L-M,L-M,26,,Gopalganj-Khulna Bils,matches Table 3
+15,MHL,13,5.6-7.3,H,L-M,L-M,L-M,M-Opt,Opt-H,Opt-H,M-Opt,M-Opt,26,,Arial Bil,"differs: Table 3 lists {'MLL': 13, 'LL': 73, 'HS+WB': 14}"
+15,LL,73,5.4-6.9,H,L-M,L-M,L-M,Opt,Opt-H,Opt-H,M-Opt,M-Opt,26,Guide labels this row 'Medium lowland (73%)' and the first row 'Medium highland (13%)'; Table 3 gives MLL 13 / LL 73,Arial Bil,matches Table 3
+16,MLL,29,4.4-6.6,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,M-Opt,L-M,L-M,26,,Middle Meghna River Floodplain,matches Table 3
+16,LL,25,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,26,,Middle Meghna River Floodplain,matches Table 3
+16,VLL,11,4.5-5.7,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,26,,Middle Meghna River Floodplain,matches Table 3
+17,HL,14,5.3-6.7,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,L,L-M,27,,Lower Meghna River Floodplain,matches Table 3
+17,MHL,28,4.3-7.7,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,VL-L,L-M,27,,Lower Meghna River Floodplain,matches Table 3
+17,MLL,31,4.6-7.3,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,VL-L,L-M,27,,Lower Meghna River Floodplain,matches Table 3
+18,MHL,45,4.6-8.2,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,27,,Young Meghna Estuarine Floodplain,matches Table 3
+19,MHL,24,4.2-7.6,L-M,VL-L,VL-L,VL-L,L-M,M-Opt,H-Opt,L-M,L-M,28,Table continues from the previous page without a title; assigned to AEZ 19 because land-type percentages match Table 3,Old Meghna Estuarine Floodplain,matches Table 3
+19,MLL,33,4.6-7.4,L-M,VL-L,VL-L,VL-L,L-M,M-Opt,H-Opt,L-M,L-M,28,Same note as above,Old Meghna Estuarine Floodplain,matches Table 3
+19,LL,21,4.6-6.5,M-Opt,L-M,VL-L,L-M,L-M,M-Opt,H-Opt,L-M,L-M,28,Same note as above,Old Meghna Estuarine Floodplain,matches Table 3
+20,MHL,25,3.5-6.6,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,,Eastern Surma-Kushiyara Floodplain,matches Table 3
+20,MLL,20,3.8-6.3,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,,Eastern Surma-Kushiyara Floodplain,matches Table 3
+20,LL,36,3.6-6.9,L-M,L-M,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,,Eastern Surma-Kushiyara Floodplain,matches Table 3
+21,MLL,19,4.5-6.0,L-M,VL-L,VL-L,L-M,M-Opt,L-M,M-Opt,L-M,L-M,28,,Sylhet Basin,matches Table 3
+21,LL,43,4.6-6.5,L-M,VL-L,VL-L,L-M,M-Opt,L-M,M-Opt,L-M,VL-L,28,,Sylhet Basin,matches Table 3
+21,VLL,32,4.6-6.6,L-M,VL-L,VL,L-M,L-M,L-M,M-Opt,L-M,VL-L,28,P printed as 'VL' in the guide; Table 3 gives VLL 23 (guide shows 32),Sylhet Basin,"differs: Table 3 lists {'MHL': 4, 'MLL': 19, 'LL': 43, 'VLL': 23, 'HS+WB': 11}"
+22,HL,33,3.9-6.5,L-M,VL-L,VL-L,VL-L,L-M,L-M,M-Opt,L-M,L-M,29,,Northern and Eastern Piedmont Plains,matches Table 3
+22,MHL,31,3.8-6.8,L-M,VL-L,VL-L,VL-L,L-M,L-M,M-Opt,L-M,L-M,29,,Northern and Eastern Piedmont Plains,matches Table 3
+22,MLL,16,3.8-6.4,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,29,,Northern and Eastern Piedmont Plains,matches Table 3
+23,HL,17,4.0-6.5,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,VL-L,L-M,29,,Chittagong Coastal Plain,matches Table 3
+23,MHL,43,4.2-6.4,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,29,,Chittagong Coastal Plain,matches Table 3
+23,MLL,13,4.4-6.5,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,29,,Chittagong Coastal Plain,matches Table 3
+24,HL,33,5.2-7.6,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,Opt-H,30,,St. Martin's Coral Island,matches Table 3
+24,MHL,63,5.3-7.7,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,Opt-H,30,,St. Martin's Coral Island,matches Table 3
+25,HL,30,4.1-6.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,30,,Level Barind Tract,matches Table 3
+25,MHL,55,4.2-6.8,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,VL-L,30,,Level Barind Tract,matches Table 3
+26,HL,93,4.3-7.1,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,30,,High Barind Tract,matches Table 3
+27,HL,36,4.0-6.6,L-M,VL-L,VL-L,L-M,VL-L,L-M,M-Opt,VL-L,VL-L,31,,North Eastern Barind Tract,matches Table 3
+27,MHL,56,4.3-6.9,L-M,VL-L,VL-L,L-M,VL-L,L-M,M-Opt,VL-L,VL-L,31,,North Eastern Barind Tract,matches Table 3
+28,HL,56,3.7-6.7,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,,Madhupur Tract,matches Table 3
+28,MHL,18,3.9-6.8,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,,Madhupur Tract,matches Table 3
+29,HL,92,3.5-7.1,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,VL-L,L-M,31,,Northern and Eastern Hills,matches Table 3
+30,HL,55,4.8-6.3,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,L-M,32,,Akhaura Terrace,matches Table 3
+30,MHL,11,5.1-6.5,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,,Akhaura Terrace,matches Table 3
+30,MLL,10,5.2-6.7,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,,Akhaura Terrace,matches Table 3
+30,LL,15,5.3-6.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,,Akhaura Terrace,matches Table 3

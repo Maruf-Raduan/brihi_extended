@@ -1,0 +1,15 @@
+material,N_kg_per_t,P_kg_per_t,K_kg_per_t,source_book_page
+Cowdung (decomposed),5.0,1.5,2.3,214
+Farmyard manure,3.0,0.7,2.5,214
+Poultry manure (decomposed),6.0,3.5,4.8,214
+Compost (rural),2.5,1.0,3.0,214
+Mustard oilcake,25.5,4.0,5.0,214
+Linseed oilcake,28.0,3.0,5.0,214
+Sesame oilcake,31.5,4.5,5.0,214
+Groundnut oilcake,36.0,3.5,5.5,214
+Bone meal,19.5,52.0,,214
+Dried blood,59.5,2.5,3.0,214
+Dhaincha (Sesbania),2.5,0.3,2.0,214
+Mungbean residues,4.5,0.5,4.5,214
+Rice straw,2.0,0.5,6.5,214
+Wheat straw,3.0,0.5,5.5,214

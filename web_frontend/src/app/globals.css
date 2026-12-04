@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brihi theme: deep rice-leaf green (logo), lime sprout, wheat gold and the warm cream of the banner. */
+:root {
+  --radius: 0.9rem;
+  --background: #fbf6e6;
+  --foreground: #1d2b17;
+  --card: #fffdf6;
+  --card-foreground: #1d2b17;
+  --popover: #fffdf6;
+  --popover-foreground: #1d2b17;
+  --primary: #1b5a24;
+  --primary-foreground: #fdf9ea;
+  --secondary: #efe3bf;
+  --secondary-foreground: #3b3a1c;
+  --muted: #f3ebd0;
+  --muted-foreground: #6b6a4c;
+  --accent: #e9f2c8;
+  --accent-foreground: #1b4a1f;
+  --destructive: #b3321f;
+  --border: #e4d9b4;
+  --input: #dccf9f;
+  --ring: #6ea531;
+  --lime: #9fca34;
+  --gold: #e3a13b;
+  --gold-soft: #f6e2ae;
+  --leaf-deep: #0f3a17;
+  --success: #2f7d32;
+  --warning: #b9791a;
+  --sidebar: #123f1b;
+  --sidebar-foreground: #eef4d6;
+  --chart-1: #1b5a24;
+  --chart-2: #9fca34;
+  --chart-3: #e3a13b;
+  --chart-4: #5b8f3a;
+  --chart-5: #b3321f;
+}
+
+.dark {
+  --background: #0e1f12;
+  --foreground: #eef2dc;
+  --card: #14291a;
+  --card-foreground: #eef2dc;
+  --popover: #14291a;
+  --popover-foreground: #eef2dc;
+  --primary: #9fca34;
+  --primary-foreground: #0f2a14;
+  --secondary: #1e3824;
+  --secondary-foreground: #eef2dc;
+  --muted: #1a3220;
+  --muted-foreground: #a7b392;
+  --accent: #23421f;
+  --accent-foreground: #e4f0b8;
+  --destructive: #e0614d;
+  --border: #29432d;
+  --input: #35523a;
+  --ring: #9fca34;
+  --lime: #9fca34;
+  --gold: #e8b04f;
+  --gold-soft: #3b3115;
+  --leaf-deep: #0a1a0e;
+  --success: #7cc380;
+  --warning: #e8b04f;
+  --sidebar: #0a1a0e;
+  --sidebar-foreground: #eef2dc;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lime: var(--lime);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern", "liga";
+    line-height: 1.6; /* Bangla glyphs need more leading than Latin */
+  }
+  /* soft golden "field" wash like the banner */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, color-mix(in oklab, var(--lime) 16%, transparent), transparent 60%);
+  }
+}
+
+@utility font-bn { font-family: "Noto Sans Bengali Variable", "Plus Jakarta Sans Variable", sans-serif; }

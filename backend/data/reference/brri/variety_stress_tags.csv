@@ -1,0 +1,100 @@
+﻿variety_id,variety_name,season,yield_t_ha,frg_dose_tier,suitable_area_bn,salinity_tolerant,drought_tolerant,flood_tolerant,tidal_suitable,cold_tolerant,haor_suitable,char_suitable,hill_suitable,general_all_region,northern_region,southern_region,eastern_region,not_saline,not_drought
+BRRI_100,BRRI dhan100 (Bangabandhu dhan100),Boro,7.7,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_099,BRRI dhan99,Boro,5.35,Boro_HYV_6.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_097,BRRI dhan97,Boro,4.94,Boro_HYV_6.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_096,BRRI dhan96,Boro,7.0,Boro_HYV_7.5t,বাংলাদেশের লবণাক্ত এলাকা ব্যতিত সকল অঞ্চল,True,False,False,False,False,False,False,False,True,False,False,False,True,False
+BRRI_095,BRRI dhan95,Aman,5.7,T_Aman_HYV_6.0t,"ঢাকা, ময়মনসিংহ, রংপুর অঞ্চলসহ বাংলাদেশের প্রায় সকল অঞ্চল",False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_094,BRRI dhan94,Aman,5.9,T_Aman_HYV_6.0t,"ঢাকা, ময়মনসিংহ, রংপুর অঞ্চলসহ বাংলাদেশের প্রায় সকল অঞ্চল",False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_093,BRRI dhan93,Aman,5.8,T_Aman_HYV_6.0t,"ঢাকা, ময়মনসিংহ, রংপুর অঞ্চলসহ বাংলাদেশের প্রায় সকল অঞ্চল",False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_092,BRRI dhan92,Boro,8.4,Boro_HYV_7.5t,—,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+BRRI_091,BRRI dhan91,Aman,3.75,T_Aman_HYV_5.0t,দেশব্যাপী বিস্তৃত স্বল্প গভীর বন্যাপ্রবণ অঞ্চলের জন্য উপযোগী,False,False,True,False,False,False,False,False,False,False,False,False,False,False
+BRRI_090,BRRI dhan90,Boro,5.0,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_088,BRRI dhan88,Boro,7.0,Boro_HYV_7.5t,লবণাক্ত এলাকা ব্যতিত বাংলাদেশের সকল অঞ্চল। সেচের পানির ঘাটতি এলাকায় উপযোগী,True,True,False,False,False,False,False,False,True,False,False,False,True,False
+BRRI_086,BRRI dhan86,Boro,6.5,Boro_HYV_6.0t,বাংলাদেশের লবণাক্ত এলাকা ব্যতিত সকল অঞ্চল,True,False,False,False,False,False,False,False,True,False,False,False,True,False
+BRRI_085,BRRI dhan85,Aus,5.0,Aus_HYV_5.0t,সাধারনত ক্ষরা প্রবণ এলাকা ব্যতিত বাংলাদেশের প্রায় সকল অঞ্চল। অপেক্ষাকৃত নিচু এলাকায় বিশেষ করে কুমিল্লাসহ দেশের পূর্বাঞ্চলে চাষাবাদের উপযোগী,False,True,False,False,False,False,False,False,True,False,False,True,False,True
+BRRI_084,BRRI dhan84,Boro,6.25,Boro_HYV_6.0t,লবণাক্ত এলাকা ব্যতিত বাংলাদেশের সকল অঞ্চল। সেচের পানির ঘাটতি এলাকায় উপযোগী,True,True,False,False,False,False,False,False,True,False,False,False,True,False
+BRRI_083,BRRI dhan83,Aus,4.65,Aus_HYV_5.0t,বৃষ্টিবহুল অঞ্চল এবং খরা প্রবণ অঞ্চল। নোয়াখালি ও ফেনীর চরাঞ্চলের জন্য বিশেষ উপযোগী,False,True,False,False,False,False,True,False,False,False,False,True,False,False
+BRRI_082,BRRI dhan82,Aus,4.7,Aus_HYV_5.0t,সাধারনত খরাপ্রবণ এলাকা ব্যতিত বাংলাদেশের সকল অঞ্চল,False,True,False,False,False,False,False,False,True,False,False,False,False,True
+BRRI_081,BRRI dhan81,Boro,6.5,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_080,BRRI dhan80,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_079,BRRI dhan79,Aman,4.25,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। মধ্যম উঁচু ধাপ-২ জমির জন্য অধিক উপযোগী।,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_078,BRRI dhan78,Aman,4.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_077,BRRI dhan77,Aman,4.75,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের অলবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_076,BRRI dhan76,Aman,5.0,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের অলবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_075,BRRI dhan75,Aman,5.5,T_Aman_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_074,BRRI dhan74,Boro,7.1,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। সেচের পানির ঘাটতি এলাকার জন্য উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_073,BRRI dhan73,Aman,3.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_072,BRRI dhan72,Aman,6.0,T_Aman_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_071,BRRI dhan71,Aman,4.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। খরা প্রবণ অঞ্চলের জন্য অধিক উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_070,BRRI dhan70,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_069,BRRI dhan69,Boro,7.3,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_068,BRRI dhan68,Boro,7.3,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_067,BRRI dhan67,Boro,6.0,Boro_HYV_6.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_066,BRRI dhan66,Aman,4.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। খরা প্রবণ অঞ্চলের জন্য অধিক উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_065,BRRI dhan65,Aus,3.5,Aus_HYV_5.0t,সাধারণত বৃষ্টিবহুল অঞ্চল,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+BRRI_064,BRRI dhan64,Boro,6.25,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_063,BRRI dhan63,Boro,6.75,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_062,BRRI dhan62,Aman,4.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_061,BRRI dhan61,Boro,5.6,Boro_HYV_6.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_060,BRRI dhan60,Boro,7.3,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_059,BRRI dhan59,Boro,7.1,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_058,BRRI dhan58,Boro,7.2,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_057,BRRI dhan57,Aman,4.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। খরা প্রবণ অঞ্চলের জন্য অধিক উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_056,BRRI dhan56,Aman,4.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। খরা প্রবণ অঞ্চলের জন্য অধিক উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_055,BRRI dhan55,—,7.0,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_054,BRRI dhan54,Aman,4.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_053,BRRI dhan53,Aman,4.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_052,BRRI dhan52,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। মধ্যম উঁচু ধাপ-২ জমির জন্য অধিক উপযোগী।,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_051,BRRI dhan51,Aman,4.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। বন্যা প্রবণ মধ্যম উঁচু ধাপ-২ জমির জন্য অধিক উপযোগী।,False,False,True,False,False,False,False,False,True,False,False,False,False,False
+BRRI_050,BRRI dhan50,Boro,6.0,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_047,BRRI dhan47,Boro,6.0,Boro_HYV_6.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_046,BRRI dhan46,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_045,BRRI dhan45,Boro,6.5,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_044,BRRI dhan44,Aman,5.5,T_Aman_HYV_6.0t,দেশের দক্ষিণাঞ্চলের অলবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_043,BRRI dhan43,Aus,3.5,Aus_HYV_5.0t,বৃষ্টিবহুল অঞ্চল এবং খরা প্রবণ অঞ্চল,False,True,False,False,False,False,False,False,False,False,False,False,False,False
+BRRI_042,BRRI dhan42,Aus,3.5,Aus_HYV_5.0t,বৃষ্টিবহুল অঞ্চল এবং খরা প্রবণ অঞ্চল,False,True,False,False,False,False,False,False,False,False,False,False,False,False
+BRRI_041,BRRI dhan41,Aman,4.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত জোয়ার-ভাটা অঞ্চলের জন্য উপযোগী,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+BRRI_040,BRRI dhan40,Aman,4.5,T_Aman_HYV_5.0t,দেশের দক্ষিণাঞ্চলের লবণাক্ত অঞ্চলের জন্য উপযোগী,True,False,False,False,False,False,False,False,False,False,True,False,False,False
+BRRI_039,BRRI dhan39,Aman,4.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_038,BRRI dhan38,Aman,3.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। দেশের উত্তরাঞ্চলে অধিকতর উপযোগী।,False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_037,BRRI dhan37,Aman,3.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। দেশের উত্তরাঞ্চলে অধিকতর উপযোগী।,False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_036,BRRI dhan36,Boro,5.0,Boro_HYV_6.0t,বাংলাদেশের প্রায় সকল অঞ্চল তবে ঠান্ডা সহিষ্ণু হওয়ায় ঠান্ডা প্রবণ অঞ্চলে ভাল হয়।,False,False,False,False,True,False,False,False,True,False,False,False,False,False
+BRRI_035,BRRI dhan35,Boro,5.0,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_034,BRRI dhan34,Aman,3.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। দেশের উত্তরাঞ্চলে অধিকতর উপযোগী।,False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_033,BRRI dhan33,Aman,4.5,T_Aman_HYV_5.0t,"বাংলাদেশের প্রায় সকল অঞ্চল, তবে রংপুর অঞ্চলের জন্য বেশি উপযোগী",False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_032,BRRI dhan32,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_031,BRRI dhan31,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_030,BRRI dhan30,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_029,BRRI dhan29,Boro,7.5,Boro_HYV_7.5t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_027,BRRI dhan27,Aus,4.0,Aus_HYV_5.0t,"বাংলাদেশের প্রায় সকল অঞ্চল, তবে বৃহত্তর বরিশাল",False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_26,BR26,—,4.0,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_25,BR25,Aman,4.5,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_24,BR24,Aus,3.5,Aus_HYV_5.0t,সাধারণত বৃষ্টিবহুল অঞ্চল,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+BR_23,BR23,Aman,5.5,T_Aman_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_22,BR22,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_21,BR21,Aus,3.0,Aus_HYV_5.0t,সাধারণত বৃষ্টিবহুল অঞ্চল,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+BR_20,BR20,Aus,3.5,Aus_HYV_5.0t,সাধারণত বৃষ্টিবহুল অঞ্চল,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+BR_19,BR19,Boro,6.0,Boro_HYV_6.0t,হাওর অঞ্চল,False,False,False,False,False,True,False,False,False,False,False,False,False,False
+BR_18,BR18,Boro,6.0,Boro_HYV_6.0t,হাওর অঞ্চল,False,False,False,False,False,True,False,False,False,False,False,False,False,False
+BR_17,BR17,Boro,6.0,Boro_HYV_6.0t,হাওর অঞ্চল,False,False,False,False,False,True,False,False,False,False,False,False,False,False
+BR_16,BR16,—,6.0,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_15,BR15,—,5.5,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_14,BR14,—,6.25,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_12,BR12,—,5.5,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_11,BR11,Aman,6.0,T_Aman_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_10,BR10,Aman,6.0,T_Aman_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_09,BR9,—,6.0,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_08,BR8,—,6.0,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_07,BR7,—,4.5,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_06,BR6,—,4.5,,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_05,BR5,Aman,3.0,T_Aman_HYV_5.0t,সাধারণত দক্ষিণাঞ্চল ব্যতীত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,True,False,False,False
+BR_04,BR4,Aman,5.0,T_Aman_HYV_5.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_03,BR3,Boro,6.5,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_02,BR2,Boro,4.0,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BR_01,BR1,Boro,5.5,Boro_HYV_6.0t,সাধারণত বাংলাদেশের প্রায় সকল অঞ্চল। সেচের পানির ঘাটতি এলাকার জন্য উপযোগী।,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_098,BRRI dhan98,Aus,5.1,Aus_HYV_5.0t,রাজশাহী অঞ্চলের ক্ষরা প্রবন এলাকা ব্যতিত বাংলাদেশের সকল প্রায় সকল অঞ্চল,False,True,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_089,BRRI dhan89,Boro,8.0,Boro_HYV_7.5t,লবনাক্ত ও পাহাড়ী এলাকা ব্যতিত বাংলাদেশের প্রায় সকল অঞ্চল,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+BRRI_087,BRRI dhan87,Aman,6.5,T_Aman_HYV_6.0t,"রাজশাহী, রংপুর, দিনাজপুর, ঢাকা, ময়মনসিংহ অঞ্চলসহ, জলাবদ্ধতা এলাকা ব্যতিত বাংলাদেশের সকল অঞ্চলে চাষ করা যায়।",False,False,True,False,False,False,False,False,True,True,False,False,False,False
+BRRI_049,BRRI dhan49,Aman,5.5,T_Aman_HYV_6.0t,"ঢাকা, ময়মনসিংহ, রংপুর অঞ্চলসহ বাংলাদেশের প্রায় সকল অঞ্চল",False,False,False,False,False,False,False,False,True,True,False,False,False,False
+BRRI_048,BRRI dhan48,Aus,5.5,Aus_HYV_5.0t,সাধারনত খরাপ্রবণ এলাকা ব্যতিত বাংলাদেশের সকল অঞ্চল,False,True,False,False,False,False,False,False,True,False,False,False,False,True
+BRRI_028,BRRI dhan28,Boro,6.0,Boro_HYV_6.0t,বাংলাদেশের লবণাক্ত এলাকা ব্যতিত সকল অঞ্চল,True,False,False,False,False,False,False,False,True,False,False,False,True,False

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+var/
+*.log
+
+# evaluation: generated results and the hidden audit answers
+eval/out/
+*.csv.key

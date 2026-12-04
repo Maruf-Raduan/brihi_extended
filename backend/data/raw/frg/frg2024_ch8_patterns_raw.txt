@@ -1,0 +1,247 @@
+# FRG-2024 Chapter 8: fertilizer recommendation for cropping patterns by AEZ (book p.160-185 covered here)
+# Hand-transcribed from page images. Only patterns that contain a rice crop are recorded.
+# Line format:  AEZ | book_page | OF_as_printed_on_first_row | rows
+# rows are separated by ';'. Rice row  = Season:Crop:YieldGoal:N,P,K,S,Mg,Zn,B   (a dash '-' = blank cell)
+#               non-rice crop row = Season:Crop   (doses not transcribed; name kept for pattern context)
+# Season labels as printed: Rabi, Kharif-1, Kharif-2, Kharif-1/2 (cell spanning both).
+# OF = organic fertilizer t/ha: value in the first row's cell; '-' printed dash; empty = blank/merged cell.
+# ---------------------------------------------------------------- AEZ 1 (p.160-161)
+1|160|2|Rabi:Boro:7.5:174,12,120,18,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|160|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,53,7,0,2,0
+1|160|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,6,53,7,0,1,0
+1|160|3|Rabi:Mustard;Rabi:Boro:6.0:138,6,77,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|160|2|Rabi:Wheat;Kharif-1:T. Aus:5.0:72,5,53,5,0,0,0;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|160|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|160|3|Rabi:Potato;Rabi:Boro:6.0:138,6,62,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,53,7,0,1,0
+1|160|2|Rabi:Wheat;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|160|3|Rabi:Chilli;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|161|0|Rabi:Groundnut;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|161|2|Rabi:Wheat;Kharif-1:Mungbean;Kharif-2:T. Aman:6.0:90,6,65,7,0,1,0
+1|161|3|Rabi:Potato;Kharif-1:T. Aus:5.0:72,5,43,5,0,0,0;Kharif-2:T. Aman:6.0:90,6,53,7,0,1,0
+# ---------------------------------------------------------------- AEZ 2 (p.162-163)
+2|162|2|Rabi:Boro:7.5:174,18,80,18,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+2|162|2|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+2|162|3|Rabi:Potato;Rabi:Boro:6.0:138,9,42,9,0,1.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+2|162|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,1.5,0;Kharif-1:T. Aus:4.0:63,5,30,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+2|162|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+2|162|2|Rabi:Boro:7.5:174,18,80,18,0,3,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1.5,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+2|162|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+2|162|3|Rabi:Potato;Rabi:T. Aus:5.0:72,7,29,5,0,1.5,0;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+2|162|3|Rabi:Maize;Kharif-1:Jute;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+# ---------------------------------------------------------------- AEZ 3 (p.163-164)
+3|163|2|Rabi:Boro:7.5:174,12,80,18,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,43,7,0,1,0
+3|163|3|Rabi:Potato;Rabi:Boro:6.0:138,6,42,9,0,1.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,35,7,0,1,0
+3|163|3|Rabi:Mustard;Rabi:Boro:6.0:138,6,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,43,7,0,1,0
+3|163|2|Rabi:Boro:7.5:174,12,80,18,0,3,0;Kharif-1:T. Aus:5.0:72,5,35,5,0,1.5,0;Kharif-2:T. Aman:6.0:90,6,43,7,0,1,0
+3|163|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,6,35,6,0,2,0
+3|163|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,6,35,7,0,1,0
+3|164|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,6,43,7,0,1,0
+3|164|3|Rabi:Potato;Rabi:T. Aus:5.0:72,5,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,6,35,7,0,1,0
+3|164|3|Rabi:Maize;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,6,35,6,0,1,0
+3|164|3|Rabi:Potato;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,6,35,7,0,1,0
+3|164|3|Rabi:Maize;Kharif-1:T. Aus:5.0:72,5,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,6,35,6,0,1,0
+3|164|5|Rabi:Onion;Kharif-1:Okra;Kharif-2:T. Aman:6.0:90,6,35,6,0,1,0
+3|164|5|Rabi:Garlic;Kharif-1:T. Aus:5.0:72,5,35,5,0,1.5,0;Kharif-2:T. Aman:6.0:90,6,43,6,0,1,0
+3|164|5|Rabi:Garlic;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,6,43,6,0,1,0
+# ---------------------------------------------------------------- AEZ 7 (p.169)
+7|169|2|Rabi:Boro:7.5:174,18,120,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,65,7,0,2,0
+7|169|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,7,0,1,0
+7|169|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,65,7,0,1,0
+7|169|2|Rabi:Boro:6.0:138,15,96,15,0,3,0;Kharif-1/2:B. Aman:2.5:36,5,24,6,0,1,0
+7|169|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,53,7,0,2,0
+7|169|2|Rabi:Boro:7.5:174,18,120,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,53,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,65,7,0,2,0
+7|169||Rabi:Blackgram;Rabi:Boro:7.5:174,11,96,14,0,2.5,0;Kharif-1/2:B. Aman:2.5:36,5,24,6,0,1,0
+# ---------------------------------------------------------------- AEZ 8 (p.170-171)
+8|170|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+8|170|2|Rabi:Boro:6.0:138,15,64,15,0,2.5,0;Kharif-1:Jute;Kharif-2:T. Aman:5.0:72,9,43,7,0,1,0
+8|170|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+8|171|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1/2:B. Aman:2.5:36,5,16,4,0,1,0
+8|171|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,2,0
+8|171|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:T. Aus:4.0:63,5,30,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,1,0
+8|171|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,5,0,2,0
+8|171|3|Rabi:Potato;Kharif-1/2:B. Aman:2.5:36,5,13,6,0,1,0
+8|171|3|Rabi:Potato;Rabi:Boro:6.0:138,9,42,9,0,2,0;Kharif-1/2:B. Aman:2.5:36,5,13,4,0,1,0
+# ---------------------------------------------------------------- AEZ 9 (p.172)
+9|172|2|Rabi:Boro:7.5:174,18,120,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,64,7,0,2,0
+9|172|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,64,7,0,1,0
+9|172|2|Rabi:Boro:7.5:174,18,120,18,0,3,0;Kharif-1:T. Aus:5.0:72,7,53,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,64,7,0,1,0
+9|172|2|Rabi:Boro:6.0:138,15,96,15,0,2,0;Kharif-1:Jute;Kharif-2:T. Aman:6.0:90,9,64,7,0,1,0
+9|172|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,9,0,2,0;Kharif-1/2:B. Aman:2.5:36,6,24,4,0,1,0
+9|172|2|Rabi:Wheat;Kharif-1:Jute;Kharif-2:T. Aman:6.0:90,9,52,7,0,2,0
+9|172|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,52,7,0,2,0
+9|172|2|Rabi:Boro:7.5:174,18,120,18,0,3,0;Kharif-1/2:B. Aman:2.5:36,5,24,4,0,1,0
+9|172|3|Rabi:Maize;Kharif-1:Jute;Kharif-2:T. Aman:6.0:90,9,52,7,0,2,0
+# ---------------------------------------------------------------- AEZ 10 (p.173-174)
+10|173|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1.5,0;Kharif-2:Blackgram
+10|173|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+10|174|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+10|174|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+10|174|3|Rabi:Maize;Kharif-1:T. Aus:5.0:72,7,29,5,0,1.5,0;Kharif-2:Blackgram
+10|174|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1/2:B. Aman:2.5:36,5,16,6,0,1,0
+10|174|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1/2:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+10|174||Rabi:Lentil;Kharif-1:T. Aus:5.0:72,7,35,5,0,1.5,0;Kharif-2:Fallow
+10|174|3|Rabi:Maize;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+10|174|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+10|174|5|Rabi:Garlic;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+# ---------------------------------------------------------------- AEZ 11 (p.175-176)
+11|175|2|Rabi:Boro:7.5:175,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|175|2|Rabi:Boro:7.5:175,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,0,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|175|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|175|2|Rabi:Boro:6.0:138,15,64,15,0,3,0;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|175|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|176|5|Rabi:Onion;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|176||Rabi:Lentil;Rabi:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|176|3|Rabi:Maize;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+11|176||Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+11|176||Rabi:Lentil;Kharif-1:T. Aus:5.0:72,7,35,5,0,0,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|176|2|Rabi:Wheat;Kharif-1:T. Aus:5.0:72,7,35,5,0,0,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+11|176||Rabi:Wheat;Kharif-1:T. Aus:5.0:72,7,35,5,0,0,0;Kharif-2:Blackgram
+# ---------------------------------------------------------------- AEZ 12 (p.177-178)
+12|177|2|Rabi:Boro:7.5:174,18,80,18,0,2.6,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1.8,0
+12|177|5|Rabi:Onion;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1.4,0
+12|177|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1.4,0
+12|177|0|Rabi:Lentil;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1.4,0
+12|177|2|Rabi:Boro:7.5:174,15,64,15,0,2.6,0;Kharif-1/2:B. Aman:2.5:36,5,16,4,0,1,0
+12|177|3|Rabi:Mustard;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1.4,0
+12|177|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1/2:B. Aman:2.5:36,5,16,4,0,1,0
+12|177|0|Rabi:Grasspea;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1.4,0
+12|177|5|Rabi:Onion;Kharif-1/2:B. Aman:2.5:36,5,16,4,0,1,0
+12|177|0|Rabi:Lentil;Kharif-1/2:B. Aman:2.5:36,5,16,4,0,1,0
+12|178|5|Rabi:Garlic;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,7,0,1.4,0
+12|178|0|Rabi:Coriander;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,7,0,1.4,0
+# ---------------------------------------------------------------- AEZ 13 (p.179-180)
+13|179||Rabi:Fallow;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,15,54,0,0,2,0
+13|179|2|Rabi:Boro:7.5:174,18,80,0,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179|0|Rabi:Mungbean;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179|0|Rabi:Mungbean;Kharif-1:T. Aus:5.0:72,7,35,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179|0|Rabi:Grasspea;Kharif-1:T. Aus:5.0:72,7,35,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179||Rabi:Fallow;Kharif-1:T. Aus:5.0:72,12,44,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179|7|Rabi:Watermelon;Kharif-1:T. Aus:5.0:72,7,29,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,0,0,1,0
+13|179|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,0,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|179|2|Rabi:Boro:7.5:174,18,80,0,0,3,0;Kharif-1:T. Aus:5.0:72,7,35,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,0,0,1,0
+13|179|3|Rabi:Chilli;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|180|5|Rabi:Sweet gourd;Kharif-1:T. Aus:5.0:72,7,29,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,0,0,1,0
+13|180|2|Rabi:Sunflower;Kharif-1:T. Aus:5.0:72,7,35,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,0,0,2,0
+13|180|3|Rabi:Maize;Kharif-1:T. Aus:5.0:72,7,29,0,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,0,0,1,0
+# ---------------------------------------------------------------- AEZ 14 (p.180-181)
+14|180|2|Rabi:Boro:7.5:116,18,40,12,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:60,9,22,5,0,1,0
+14|181|2|Rabi:Boro:7.5:116,18,40,12,0,2,0;Kharif-1/2:B. Aman:2.5:24,5,8,2,0,1,-
+14|181|3|Rabi:Mustard;Rabi:Boro:6.0:92,9,26,6,0,1,0;Kharif-1/2:Fallow
+14|181|-|Rabi:Fallow;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:60,15,27,8,0,1,0
+14|181|3|Rabi:Mustard;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:60,9,22,5,0,1,0
+14|181|3|Rabi:Mustard;Rabi:Boro:6.0:92,9,26,6,0,1,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:60,9,22,5,0,1,0
+14|181||Rabi:Grasspea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:60,9,22,8,0,1,0
+14|181|3|Rabi:Mustard;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:60,9,22,5,0,1,0
+# ---------------------------------------------------------------- AEZ 18 (p.185 only; continues in the next file)
+18|185|2|Rabi:Boro:7.5:174,18,80,18,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Grasspea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Mungbean;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Soybean;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Groundnut;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Soybean;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|0|Rabi:Mungbean;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|2|Rabi:Boro:7.5:174,18,80,18,0,3,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+18|185|3|Rabi:Chilli;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+18|185|2|Rabi:Wheat;Kharif-1:D. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+18|185|3|Rabi:Potato;Kharif-1:D. Aus:5.0:72,7,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+18|185|7|Rabi:Watermelon;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,2,0
+# ---------------------------------------------------------------- AEZ 19 (p.186-187)  [from pages 201-260 file]
+19|186|2|Rabi:Boro:7.5:174,18,120,12,0,3,0;Kharif-1:Fallow;Kharif-2:Fallow
+19|186|2|Rabi:Boro:7.5:174,18,120,12,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+19|186|2|Rabi:Boro:7.5:174,18,120,12,0,3,0;Kharif-1:T. Aus:5.0:72,7,53,4,0,0,0;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+19|186|2|Rabi:Boro:6.0:138,15,96,10,0,3,0;Kharif-1/2:B. Aman:2.5:36,5,24,2.5,0,0,0
+19|186|3|Rabi:Potato;Kharif-1/2:B. Aman:2.5:36,5,20,2.5,0,0,0
+19|186|3|Rabi:Potato;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+19|186|3|Rabi:Mustard;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+19|186||Rabi:Coriander;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+19|186|2|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,5,0,2,0;Kharif-1:Fallow;Kharif-2:Fallow
+19|187|3|Rabi:Potato;Kharif-1/2:B. Aman:2.5:36,5,24,4,0,0,0
+19|187|0|Rabi:Grasspea;Kharif-1/2:B. Aman:2.5:36,5,24,4,0,1,0
+# ---------------------------------------------------------------- AEZ 20 (p.188)
+20|188|2|Rabi:Boro:7.5:174,18,80,12,0,2,0;Kharif-1:Fallow;Kharif-2:Fallow
+20|188|2|Rabi:Boro:7.5:174,18,80,12,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1,0
+20|188|0|Rabi:Fallow;Kharif-1:T. Aus:5.0:72,7,44,6,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,1,0
+20|188|2|Rabi:Boro:7.5:174,18,80,12,0,2,0;Kharif-1:T. Aus:5.0:72,7,35,4,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,1,0
+20|188|3|Rabi:Mustard;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1,0
+# ---------------------------------------------------------------- AEZ 21 (p.189)  Boro N printed as 74 (174 in other zones)
+21|189|2|Rabi:Boro:7.5:74,18,80,6,0,2,0;Kharif-1:Fallow;Kharif-2:Fallow
+21|189|2|Rabi:Boro:7.5:74,18,80,6,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,3,0,1,0
+21|189|2|Rabi:Boro:7.5:74,18,80,6,0,2,0;Kharif-1/2:B. Aman:2.5:36,5,16,2,0,1,0
+21|189|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,3,0,1,0;Kharif-1:Fallow;Kharif-2:Fallow
+21|189|0|Rabi:Coriander;Kharif-1/2:B. Aman:2.5:36,5,16,2,0,1,0
+21|189|3|Rabi:Mustard;Kharif-1/2:B. Aman:2.5:36,5,16,2,0,1,0
+21|189|0|Rabi:Fallow;Kharif-1:T. Aus:5.0:72,7,44,3,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,3,0,1,0
+# ---------------------------------------------------------------- AEZ 22 (p.190)
+22|190|2|Rabi:Boro:7.5:174,18,120,12,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+22|190|2|Rabi:Boro:7.5:174,18,120,12,0,2,0;Kharif-1:Fallow;Kharif-2:Fallow
+22|190|0|Rabi:Fallow;Kharif-1:T. Aus:5.0:72,7,66,6,0,1,0;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+22|190|2|Rabi:Boro:7.5:174,18,120,12,0,2,0;Kharif-1:T. Aus:5.0:72,7,53,4,0,1,0;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+22|190|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,6,0,1,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,65,5,0,1,0
+22|190|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,77,6,0,1,0;Kharif-1:Fallow;Kharif-2:Fallow
+22|190|0|Kharif-2:T. Aman:6.0:90,9,53,5,0,1,0
+# ---------------------------------------------------------------- AEZ 23 (p.191-192)
+23|191|2|Rabi:Boro:7.5:174,18,80,12,0,3,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+23|191|2|Rabi:Boro:7.5:174,18,80,12,0,3,0;Kharif-1:T. Aus:5.0:72,7,35,4,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+23|191|0|Rabi:Cowpea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,2,0
+23|191|0|Rabi:Cowpea;Kharif-1:T. Aus:5.0:72,7,35,4,0,1.5,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+23|191|3|Rabi:Potato;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,5,0,1.5,0
+23|191|0|Rabi:Mungbean;Kharif-1:T. Aus:5.0:72,7,35,4,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,2,0
+23|192|3|Rabi:Chilli;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+23|192|0|Rabi:Grasspea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,2,0
+23|192|-|Rabi:Fallow;Kharif-1:T. Aus:5.0:72,7,44,4,0,1.5,0;Kharif-2:T. Aman:6.0:90,9,43,5,0,2,0
+23|192|7|Rabi:Watermelon;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,5,0,2,0
+23|192|5|Rabi:Cabbage;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,5,0,2,0
+# ---------------------------------------------------------------- AEZ 24 (p.193)  not a target zone; kept for completeness
+24|193|-|Rabi:Fallow;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,54,8,0,2,0
+24|193|7|Rabi:Watermelon;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,5,0,2,0
+24|193|5|Rabi:Onion;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+24|193||Rabi:Vegetables;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,5,0,1.5,0
+# ---------------------------------------------------------------- AEZ 25 (p.194-195)
+25|194|2|Rabi:Boro:7.5:174,18,80,18,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+25|194|3|Rabi:Potato;Rabi:Boro:6.0:138,9,42,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+25|194|2|Rabi:Boro:7.5:174,18,80,18,0,2,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+25|194|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|194|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+25|194|2|Rabi:Wheat;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|194|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+25|194|3|Rabi:Potato;Kharif-1:T. Aus:5.0:72,7,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+25|194|2|Rabi:Wheat;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|194|2|Rabi:Boro:6.0:138,15,64,15,0,1,0;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|194|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|195||Rabi:Lentil;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+25|195|3|Rabi:Maize;Kharif-1:T. Aus:5.0:72,7,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+# ---------------------------------------------------------------- AEZ 26 (p.195-196)  not a target zone; kept for completeness
+26|195||Rabi:Fallow;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,54,12,0,2,0
+26|195|2|Rabi:Wheat;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1.5,0
+26|195|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1.5,0
+26|196|3|Rabi:Mustard;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1.5,0
+26|196|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+26|196|2|Rabi:Wheat;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+26|196||Rabi:Fallow;Kharif-1:T. Aus:5.0:72,7,44,9,0,1.5,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1.5,0
+26|196|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+26|196||Rabi:Lentil;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+26|196|3|Rabi:Mustard;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+26|196||Rabi:Chickpea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+# ---------------------------------------------------------------- AEZ 27 (p.197)
+27|197|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+27|197|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+27|197|3|Rabi:Potato;Rabi:Boro:6.0:138,9,42,9,0,1,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+27|197|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,9,0,2,0;Kharif-1:T. Aus:4.0:63,5,30,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+27|197|3|Rabi:Potato;Kharif-1:Maize;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+27|197|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+27|197|3|Rabi:Maize;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+27|197|3|Rabi:Potato;Kharif-1:T. Aus:5.0:72,7,29,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,35,7,0,2,0
+27|197|2|Rabi:Wheat;Kharif-1:Jute (O);Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+# ---------------------------------------------------------------- AEZ 28 (p.198)
+28|198|2|Rabi:Boro:7.5:174,18,80,18,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+28|198|3|Rabi:Potato;Rabi:Boro:6.0:138,9,42,9,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,35,7,0,1,0
+28|198|2|Rabi:Boro:7.5:174,18,80,18,0,2,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+# ---------------------------------------------------------------- AEZ 29 (p.199-200)
+29|199|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+29|199||Rabi:Fallow;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,54,12,0,2,0
+29|199|2|Rabi:Boro:7.5:174,18,80,18,0,2.5,0;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+29|199||Rabi:Cowpea;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+29|200|3|Rabi:Chilli;Kharif-1:T. Aus:5.0:72,7,35,5,0,1,0;Kharif-2:T. Aman:6.0:90,9,43,7,0,2,0
+# ---------------------------------------------------------------- AEZ 30 (p.201)
+30|201|2|Rabi:Boro:7.5:174,18,80,18,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0
+30|201|3|Rabi:Mustard;Rabi:Boro:6.0:138,9,51,7,0,2,0;Kharif-1:Fallow;Kharif-2:T. Aman:6.0:90,9,43,7,0,1,0

@@ -1,0 +1,112 @@
+aez_no,aez_name,land_type,extent_pct,status_source,inferred_from,soil_ph_range,OM,N,P,K,S,Ca,Mg,Zn,B,source_book_page,caveat
+1,Old Himalayan Piedmont Plain,HL,58,guide,,4.3-5.6,L-M,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,VL-L,20,
+1,Old Himalayan Piedmont Plain,MHL,34,guide,,4.5-6.1,L-M,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,VL-L,20,
+1,Old Himalayan Piedmont Plain,MLL,1,inferred,MHL,4.5-6.1,L-M,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,VL-L,20,No guide row for MLL; copied from MHL (distance 1 step(s))
+2,Active Tista Floodplain,HL,2,inferred,MHL,4.4-6.3,VL-L,VL-L,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,21,No guide row for HL; copied from MHL (distance 1 step(s))
+2,Active Tista Floodplain,MHL,72,guide,,4.4-6.3,VL-L,VL-L,VL-L,L-M,VL-L,VL-L,VL-L,VL-L,VL-L,21,
+3,Tista Meander Floodplain,HL,35,guide,,3.6-6.6,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,
+3,Tista Meander Floodplain,MHL,51,guide,,4.1-6.8,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,
+3,Tista Meander Floodplain,MLL,4,inferred,MHL,4.1-6.8,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,No guide row for MLL; copied from MHL (distance 1 step(s))
+3,Tista Meander Floodplain,LL,1,inferred,MHL,4.1-6.8,L-M,VL-L,L-M,L-M,VL-L,L-M,L-M,VL-L,VL-L,21,No guide row for LL; copied from MHL (distance 2 step(s))
+4,Karatoya-Bangali Floodplain,HL,23,guide,,4.1-6.5,L-M,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,VL-L,22,
+4,Karatoya-Bangali Floodplain,MHL,44,guide,,4.4-6.5,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,22,
+4,Karatoya-Bangali Floodplain,MLL,14,guide,,4.3-6.5,L-M,VL-L,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,22,
+4,Karatoya-Bangali Floodplain,LL,4,inferred,MLL,4.3-6.5,L-M,VL-L,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,22,No guide row for LL; copied from MLL (distance 1 step(s))
+4,Karatoya-Bangali Floodplain,VLL,1,inferred,MLL,4.3-6.5,L-M,VL-L,VL-L,L-M,L-M,L-M,L-M,L-M,VL-L,22,No guide row for VLL; copied from MLL (distance 2 step(s))
+5,Lower Atrai Basin,HL,2,inferred,MLL,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,No guide row for HL; copied from MLL (distance 2 step(s))
+5,Lower Atrai Basin,MHL,8,inferred,MLL,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,No guide row for MHL; copied from MLL (distance 1 step(s))
+5,Lower Atrai Basin,MLL,21,guide,,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,
+5,Lower Atrai Basin,LL,65,guide,,4.5-6.7,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,22,
+6,Lower Punarbhaba Floodplain,MLL,10,inferred,LL,4.8-7.8,L-M,VL-L,VL-L,L-M,L-M,Opt,Opt,L-M,L-M,22,No guide row for MLL; copied from LL (distance 1 step(s))
+6,Lower Punarbhaba Floodplain,LL,60,guide,,4.8-7.8,L-M,VL-L,VL-L,L-M,L-M,Opt,Opt,L-M,L-M,22,
+7,Active Brahmaputra-Jamuna Floodplain,HL,5,inferred,MHL,4.4-8.4,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,No guide row for HL; copied from MHL (distance 1 step(s))
+7,Active Brahmaputra-Jamuna Floodplain,MHL,37,guide,,4.4-8.4,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,
+7,Active Brahmaputra-Jamuna Floodplain,MLL,20,guide,,4.8-8.3,VL-L,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,
+7,Active Brahmaputra-Jamuna Floodplain,LL,8,inferred,MLL,4.8-8.3,VL-L,VL-L,VL-L,VL-L,VL-L,M-Opt,L-M,VL-L,VL-L,23,No guide row for LL; copied from MLL (distance 1 step(s))
+8,Young Brahmaputra and Jamuna Floodplain,HL,18,guide,,4.3-7.2,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,VL-L,VL-L,23,
+8,Young Brahmaputra and Jamuna Floodplain,MHL,42,guide,,4.5-7.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,23,
+8,Young Brahmaputra and Jamuna Floodplain,MLL,19,guide,,4.6-7.6,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,23,
+8,Young Brahmaputra and Jamuna Floodplain,LL,9,inferred,MLL,4.6-7.6,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,23,No guide row for LL; copied from MLL (distance 1 step(s))
+9,Old Brahmaputra Floodplain,HL,28,guide,,4.0-7.3,L-M,VL-L,VL-L,VL-L,VL-L,L-M,L-M,L-M,VL-L,23,
+9,Old Brahmaputra Floodplain,MHL,35,guide,,4.3-7.5,L-M,VL-L,VL-L,VL-L,VL-L,L-M,M-Opt,VL-L,VL-L,23,
+9,Old Brahmaputra Floodplain,MLL,20,guide,,4.4-7.6,L-M,VL-L,VL-L,VL-L,VL-L,L-M,M-Opt,VL-L,VL-L,23,
+9,Old Brahmaputra Floodplain,LL,7,inferred,MLL,4.4-7.6,L-M,VL-L,VL-L,VL-L,VL-L,L-M,M-Opt,VL-L,VL-L,23,No guide row for LL; copied from MLL (distance 1 step(s))
+10,Active Ganges Floodplain,HL,12,guide,,6.5-8.3,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,
+10,Active Ganges Floodplain,MHL,33,guide,,5.9-8.3,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,
+10,Active Ganges Floodplain,MLL,18,guide,,5.8-8.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,
+10,Active Ganges Floodplain,LL,4,inferred,MLL,5.8-8.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,VL-L,VL-L,24,No guide row for LL; copied from MLL (distance 1 step(s))
+11,High Ganges River Floodplain,HL,43,guide,,4.6-8.8,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,
+11,High Ganges River Floodplain,MHL,32,guide,,4.8-8.9,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,
+11,High Ganges River Floodplain,MLL,12,guide,,5.8-8.7,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,Zn printed as 'VL--L' in the guide; read as VL-L
+11,High Ganges River Floodplain,LL,2,inferred,MLL,5.8-8.7,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,24,No guide row for LL; copied from MLL (distance 1 step(s))
+12,Low Ganges River Floodplain,HL,13,guide,,6.3-8.7,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,25,
+12,Low Ganges River Floodplain,MHL,29,guide,,5.5-8.5,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,25,
+12,Low Ganges River Floodplain,MLL,31,guide,,5.6-8.4,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,L-M,25,
+12,Low Ganges River Floodplain,LL,14,guide,,5.8-8.0,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,L-M,25,
+12,Low Ganges River Floodplain,VLL,2,inferred,LL,5.8-8.0,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,L-M,25,No guide row for VLL; copied from LL (distance 1 step(s))
+13,Ganges Tidal Floodplain,HL,2,inferred,MHL,5.1-7.9,L-M,VL-L,VL-L,L-M,Opt-H,Opt-H,Opt-H,VL-L,M-Opt,25,No guide row for HL; copied from MHL (distance 1 step(s))
+13,Ganges Tidal Floodplain,MHL,78,guide,,5.1-7.9,L-M,VL-L,VL-L,L-M,Opt-H,Opt-H,Opt-H,VL-L,M-Opt,25,
+13,Ganges Tidal Floodplain,MLL,2,inferred,MHL,5.1-7.9,L-M,VL-L,VL-L,L-M,Opt-H,Opt-H,Opt-H,VL-L,M-Opt,25,No guide row for MLL; copied from MHL (distance 1 step(s))
+14,Gopalganj-Khulna Bils,HL,3,inferred,MHL,4.6-7.6,Opt-H,L-M,VL-L,M-Opt,L-M,L-M,Opt,L-M,L-M,26,No guide row for HL; copied from MHL (distance 1 step(s))
+14,Gopalganj-Khulna Bils,MHL,13,guide,,4.6-7.6,Opt-H,L-M,VL-L,M-Opt,L-M,L-M,Opt,L-M,L-M,26,
+14,Gopalganj-Khulna Bils,MLL,41,guide,,4.5-7.6,H-VH,L-M,VL-L,M-Opt,L-M,L-M,H,L-M,L-M,26,
+14,Gopalganj-Khulna Bils,LL,28,guide,,4.4-7.2,H-VH,L-M,VL-L,M-Opt,L-M,M-Opt,H,L-M,L-M,26,
+14,Gopalganj-Khulna Bils,VLL,11,guide,,4.3-6.8,H-VH,L-M,VL-L,L-M,L-M,L-M,Opt,L-M,L-M,26,
+15,Arial Bil,MHL,13,guide,,5.6-7.3,H,L-M,L-M,L-M,M-Opt,Opt-H,Opt-H,M-Opt,M-Opt,26,
+15,Arial Bil,MLL,13,inferred,LL,5.4-6.9,H,L-M,L-M,L-M,Opt,Opt-H,Opt-H,M-Opt,M-Opt,26,No guide row for MLL; copied from LL (distance 1 step(s)); guide labels the 13% row MHL but Table 3 says MLL - likely the same land type
+15,Arial Bil,LL,73,guide,,5.4-6.9,H,L-M,L-M,L-M,Opt,Opt-H,Opt-H,M-Opt,M-Opt,26,Guide labels this row 'Medium lowland (73%)' and the first row 'Medium highland (13%)'; Table 3 gives MLL 13 / LL 73
+16,Middle Meghna River Floodplain,MHL,8,inferred,MLL,4.4-6.6,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,M-Opt,L-M,L-M,26,No guide row for MHL; copied from MLL (distance 1 step(s))
+16,Middle Meghna River Floodplain,MLL,29,guide,,4.4-6.6,L-M,VL-L,VL-L,VL-L,VL-L,M-Opt,M-Opt,L-M,L-M,26,
+16,Middle Meghna River Floodplain,LL,25,guide,,4.2-6.5,L-M,VL-L,VL-L,L-M,VL-L,M-Opt,M-Opt,L-M,L-M,26,
+16,Middle Meghna River Floodplain,VLL,11,guide,,4.5-5.7,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,26,
+17,Lower Meghna River Floodplain,HL,14,guide,,5.3-6.7,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,L,L-M,27,
+17,Lower Meghna River Floodplain,MHL,28,guide,,4.3-7.7,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,VL-L,L-M,27,
+17,Lower Meghna River Floodplain,MLL,31,guide,,4.6-7.3,L-M,L-M,L-M,L-M,L-M,M-Opt,Opt-H,VL-L,L-M,27,
+18,Young Meghna Estuarine Floodplain,HL,1,inferred,MHL,4.6-8.2,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,27,No guide row for HL; copied from MHL (distance 1 step(s))
+18,Young Meghna Estuarine Floodplain,MHL,45,guide,,4.6-8.2,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,27,
+18,Young Meghna Estuarine Floodplain,MLL,7,inferred,MHL,4.6-8.2,L-M,VL-L,VL-L,L-M,VL-L,Opt-H,Opt-H,VL-L,L-M,27,No guide row for MLL; copied from MHL (distance 1 step(s))
+19,Old Meghna Estuarine Floodplain,HL,2,inferred,MHL,4.2-7.6,L-M,VL-L,VL-L,VL-L,L-M,M-Opt,H-Opt,L-M,L-M,28,No guide row for HL; copied from MHL (distance 1 step(s))
+19,Old Meghna Estuarine Floodplain,MHL,24,guide,,4.2-7.6,L-M,VL-L,VL-L,VL-L,L-M,M-Opt,H-Opt,L-M,L-M,28,Table continues from the previous page without a title; assigned to AEZ 19 because land-type percentages match Table 3
+19,Old Meghna Estuarine Floodplain,MLL,33,guide,,4.6-7.4,L-M,VL-L,VL-L,VL-L,L-M,M-Opt,H-Opt,L-M,L-M,28,Same note as above
+19,Old Meghna Estuarine Floodplain,LL,21,guide,,4.6-6.5,M-Opt,L-M,VL-L,L-M,L-M,M-Opt,H-Opt,L-M,L-M,28,Same note as above
+19,Old Meghna Estuarine Floodplain,VLL,3,inferred,LL,4.6-6.5,M-Opt,L-M,VL-L,L-M,L-M,M-Opt,H-Opt,L-M,L-M,28,No guide row for VLL; copied from LL (distance 1 step(s))
+20,Eastern Surma-Kushiyara Floodplain,HL,5,inferred,MHL,3.5-6.6,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,No guide row for HL; copied from MHL (distance 1 step(s))
+20,Eastern Surma-Kushiyara Floodplain,MHL,25,guide,,3.5-6.6,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,
+20,Eastern Surma-Kushiyara Floodplain,MLL,20,guide,,3.8-6.3,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,
+20,Eastern Surma-Kushiyara Floodplain,LL,36,guide,,3.6-6.9,L-M,L-M,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,28,
+21,Sylhet Basin,MHL,4,inferred,MLL,4.5-6.0,L-M,VL-L,VL-L,L-M,M-Opt,L-M,M-Opt,L-M,L-M,28,No guide row for MHL; copied from MLL (distance 1 step(s))
+21,Sylhet Basin,MLL,19,guide,,4.5-6.0,L-M,VL-L,VL-L,L-M,M-Opt,L-M,M-Opt,L-M,L-M,28,
+21,Sylhet Basin,LL,43,guide,,4.6-6.5,L-M,VL-L,VL-L,L-M,M-Opt,L-M,M-Opt,L-M,VL-L,28,
+21,Sylhet Basin,VLL,32,guide,,4.6-6.6,L-M,VL-L,VL,L-M,L-M,L-M,M-Opt,L-M,VL-L,28,P printed as 'VL' in the guide; Table 3 gives VLL 23 (guide shows 32)
+22,Northern and Eastern Piedmont Plains,HL,33,guide,,3.9-6.5,L-M,VL-L,VL-L,VL-L,L-M,L-M,M-Opt,L-M,L-M,29,
+22,Northern and Eastern Piedmont Plains,MHL,31,guide,,3.8-6.8,L-M,VL-L,VL-L,VL-L,L-M,L-M,M-Opt,L-M,L-M,29,
+22,Northern and Eastern Piedmont Plains,MLL,16,guide,,3.8-6.4,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,29,
+22,Northern and Eastern Piedmont Plains,LL,9,inferred,MLL,3.8-6.4,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,29,No guide row for LL; copied from MLL (distance 1 step(s))
+22,Northern and Eastern Piedmont Plains,VLL,1,inferred,MLL,3.8-6.4,L-M,VL-L,VL-L,L-M,L-M,L-M,M-Opt,L-M,L-M,29,No guide row for VLL; copied from MLL (distance 2 step(s))
+23,Chittagong Coastal Plain,HL,17,guide,,4.0-6.5,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,VL-L,L-M,29,
+23,Chittagong Coastal Plain,MHL,43,guide,,4.2-6.4,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,29,
+23,Chittagong Coastal Plain,MLL,13,guide,,4.4-6.5,L-M,VL-L,VL-L,L-M,L-M,M-Opt,M-Opt,L-M,L-M,29,
+24,St. Martin's Coral Island,HL,33,guide,,5.2-7.6,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,Opt-H,30,
+24,St. Martin's Coral Island,MHL,63,guide,,5.3-7.7,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,Opt-H,30,
+24,St. Martin's Coral Island,MLL,2,inferred,MHL,5.3-7.7,L-M,VL-L,VL-L,L-M,L-M,Opt-H,Opt-H,VL-L,Opt-H,30,No guide row for MLL; copied from MHL (distance 1 step(s))
+25,Level Barind Tract,HL,30,guide,,4.1-6.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,30,
+25,Level Barind Tract,MHL,55,guide,,4.2-6.8,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,VL-L,30,
+25,Level Barind Tract,MLL,4,inferred,MHL,4.2-6.8,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,VL-L,30,No guide row for MLL; copied from MHL (distance 1 step(s))
+25,Level Barind Tract,LL,2,inferred,MHL,4.2-6.8,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,VL-L,30,No guide row for LL; copied from MHL (distance 2 step(s))
+26,High Barind Tract,HL,93,guide,,4.3-7.1,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,30,
+26,High Barind Tract,MHL,1,inferred,HL,4.3-7.1,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,VL-L,VL-L,30,No guide row for MHL; copied from HL (distance 1 step(s))
+27,North Eastern Barind Tract,HL,36,guide,,4.0-6.6,L-M,VL-L,VL-L,L-M,VL-L,L-M,M-Opt,VL-L,VL-L,31,
+27,North Eastern Barind Tract,MHL,56,guide,,4.3-6.9,L-M,VL-L,VL-L,L-M,VL-L,L-M,M-Opt,VL-L,VL-L,31,
+27,North Eastern Barind Tract,MLL,1,inferred,MHL,4.3-6.9,L-M,VL-L,VL-L,L-M,VL-L,L-M,M-Opt,VL-L,VL-L,31,No guide row for MLL; copied from MHL (distance 1 step(s))
+28,Madhupur Tract,HL,56,guide,,3.7-6.7,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,
+28,Madhupur Tract,MHL,18,guide,,3.9-6.8,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,
+28,Madhupur Tract,MLL,7,inferred,MHL,3.9-6.8,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,No guide row for MLL; copied from MHL (distance 1 step(s))
+28,Madhupur Tract,LL,9,inferred,MHL,3.9-6.8,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,VL-L,31,No guide row for LL; copied from MHL (distance 2 step(s))
+29,Northern and Eastern Hills,HL,92,guide,,3.5-7.1,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,VL-L,L-M,31,
+29,Northern and Eastern Hills,MHL,2,inferred,HL,3.5-7.1,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,VL-L,L-M,31,No guide row for MHL; copied from HL (distance 1 step(s))
+29,Northern and Eastern Hills,MLL,1,inferred,HL,3.5-7.1,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,VL-L,L-M,31,No guide row for MLL; copied from HL (distance 2 step(s))
+30,Akhaura Terrace,HL,55,guide,,4.8-6.3,L-M,VL-L,VL-L,L-M,VL-L,VL-L,L-M,L-M,L-M,32,
+30,Akhaura Terrace,MHL,11,guide,,5.1-6.5,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,
+30,Akhaura Terrace,MLL,10,guide,,5.2-6.7,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,
+30,Akhaura Terrace,LL,15,guide,,5.3-6.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,
+30,Akhaura Terrace,VLL,3,inferred,LL,5.3-6.4,L-M,VL-L,VL-L,L-M,VL-L,L-M,L-M,L-M,L-M,32,No guide row for VLL; copied from LL (distance 1 step(s))

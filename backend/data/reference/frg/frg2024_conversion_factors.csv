@@ -1,0 +1,13 @@
+nutrient,multiply_by,fertilizer,source_book_page,note
+N,2.17,Urea,220,
+P,5.0,TSP or DAP,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+K,2.0,MOP,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+Mg,10.5,MgSO4.H2O,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+S,5.6,Gypsum,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+Zn,4.76,ZnSO4.7H2O,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+Zn,2.78,ZnSO4.H2O,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+Zn,10.0,Chelated zinc,220,Appendix 10 factor; worked example in Appendix 9 prints 5.00/4.75/10.52/5.55 for some
+B,5.88,Boric acid,220,
+B,5.0,Solubor,220,
+B,6.1,Granubor (printed 'Granuor nature'),220,
+B,6.67,Fertibor,220,

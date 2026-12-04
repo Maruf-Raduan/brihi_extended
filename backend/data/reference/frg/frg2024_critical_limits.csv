@@ -1,0 +1,15 @@
+nutrient,unit,critical_limit,extraction_method,source_book_page
+N,%,0.12,Kjeldahl method,215
+Organic C,%,C:N=10:1,Wet oxidation method,215
+P (upland crops),ug/g,12,Olsen method,215
+P (wetland rice),ug/g,10,Olsen method,215
+S,ug/g,14.4,Calcium dihydrogen phosphate extraction,215
+K,meq/100g,0.12,N NH4OAc method,215
+Ca,meq/100g,2.0,N NH4OAc method,215
+Mg,meq/100g,0.55,N NH4OAc method,215
+Zn,ug/g,0.72,DTPA extraction,215
+Cu,ug/g,0.2,DTPA extraction,215
+Fe,ug/g,4.0,DTPA extraction,215
+Mn,ug/g,1.0,DTPA extraction,215
+B,ug/g,0.27,Calcium chloride extraction,215
+Mo,ug/g,0.1,NH4-oxalate extraction,215

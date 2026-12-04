@@ -1,0 +1,15 @@
+# Local configuration and secrets
+.env
+.env.local
+
+# Written on the server by the deploy workflow
+.deployed_tag
+
+# Local AI-assistant settings (contain local paths)
+.claude/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+

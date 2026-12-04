@@ -1,0 +1,79 @@
+nutrient,applies_to,unit,soil_class,lower,upper,as_printed,source_book_page,note
+N,all crops,%,Very low,,0.09,<0.09,215,open-ended: '<' upper bound exclusive
+N,all crops,%,Low,0.091,0.18,0.091-0.18,215,
+N,all crops,%,Medium,0.181,0.27,0.181-0.27,215,
+N,all crops,%,Optimum,0.271,0.36,0.271-0.36,215,
+N,all crops,%,High,0.361,0.45,0.361-0.45,215,
+N,all crops,%,Very high,0.45,,>0.45,215,open-ended: '>'
+P,upland crops,ug/g,Very low,,9.0,<9.0,215,open-ended: '<' upper bound exclusive
+P,upland crops,ug/g,Low,9.1,18.0,9.10-18.0,215,
+P,upland crops,ug/g,Medium,18.1,27.0,18.1-27.0,215,
+P,upland crops,ug/g,Optimum,27.1,36.0,27.1-36.0,215,
+P,upland crops,ug/g,High,36.1,45.0,36.1-45,215,
+P,upland crops,ug/g,Very high,45.0,,>45.0,215,open-ended: '>'
+P,wetland rice,ug/g,Very low,,7.5,<7.5,215,open-ended: '<' upper bound exclusive
+P,wetland rice,ug/g,Low,7.6,15.0,7.6-15.0,215,
+P,wetland rice,ug/g,Medium,15.1,22.5,15.1-22.5,215,
+P,wetland rice,ug/g,Optimum,22.6,30.0,22.6-30.0,215,
+P,wetland rice,ug/g,High,30.1,37.5,30.1-37.5,215,
+P,wetland rice,ug/g,Very high,37.5,,>37.5,215,open-ended: '>'
+K,all crops,meq/100g,Very low,,0.09,<0.09,215,open-ended: '<' upper bound exclusive
+K,all crops,meq/100g,Low,0.091,0.18,0.091-0.18,215,
+K,all crops,meq/100g,Medium,0.181,0.27,0.181-0.27,215,
+K,all crops,meq/100g,Optimum,0.271,0.36,0.271-0.36,215,
+K,all crops,meq/100g,High,0.361,0.45,0.361-0.45,215,
+K,all crops,meq/100g,Very high,0.45,,>0.45,215,open-ended: '>'
+Mg,all crops,meq/100g,Very low,,0.4,<0.40,215,open-ended: '<' upper bound exclusive
+Mg,all crops,meq/100g,Low,0.41,0.8,0.41-0.80,215,
+Mg,all crops,meq/100g,Medium,0.81,1.2,0.81-1.20,215,
+Mg,all crops,meq/100g,Optimum,1.21,1.6,1.21-1.60,215,
+Mg,all crops,meq/100g,High,1.61,2.0,1.61-2.00,215,
+Mg,all crops,meq/100g,Very high,2.0,,>2.00,215,open-ended: '>'
+S,all crops,ug/g,Very low,,10.8,<10.8,215,open-ended: '<' upper bound exclusive
+S,all crops,ug/g,Low,10.9,21.6,10.9-21.6,215,
+S,all crops,ug/g,Medium,21.7,32.4,21.7-32.4,215,
+S,all crops,ug/g,Optimum,32.5,43.2,32.5-43.2,215,
+S,all crops,ug/g,High,43.3,54.0,43.3-54.0,215,
+S,all crops,ug/g,Very high,54.0,,>54.0,215,open-ended: '>'
+Ca,all crops,meq/100g,Very low,,1.5,<1.5,215,open-ended: '<' upper bound exclusive
+Ca,all crops,meq/100g,Low,1.51,3.0,1.51-3.0,215,
+Ca,all crops,meq/100g,Medium,3.1,4.5,3.1-4.5,215,
+Ca,all crops,meq/100g,Optimum,4.51,6.0,4.51-6.0,215,
+Ca,all crops,meq/100g,High,6.1,7.5,6.1-7.5,215,
+Ca,all crops,meq/100g,Very high,7.5,,>7.5,215,open-ended: '>'
+Cu,all crops,ug/g,Very low,,0.15,<0.15,215,open-ended: '<' upper bound exclusive
+Cu,all crops,ug/g,Low,0.16,0.3,0.16-0.3,215,
+Cu,all crops,ug/g,Medium,0.31,0.45,0.31-0.45,215,
+Cu,all crops,ug/g,Optimum,0.46,0.6,0.46-0.6,215,
+Cu,all crops,ug/g,High,0.61,0.75,0.61-0.75,215,
+Cu,all crops,ug/g,Very high,0.75,,>0.75,215,open-ended: '>'
+Zn,all crops,ug/g,Very low,,0.54,<0.54,215,open-ended: '<' upper bound exclusive
+Zn,all crops,ug/g,Low,0.55,1.08,0.55-1.08,215,
+Zn,all crops,ug/g,Medium,1.09,1.62,1.09-1.62,215,
+Zn,all crops,ug/g,Optimum,1.63,2.16,1.63-2.16,215,
+Zn,all crops,ug/g,High,2.17,2.7,2.17-2.70,215,
+Zn,all crops,ug/g,Very high,2.7,,>2.70,215,open-ended: '>'
+Fe,all crops,ug/g,Very low,,3.0,<3.0,215,open-ended: '<' upper bound exclusive
+Fe,all crops,ug/g,Low,3.1,6.0,3.1-6.0,215,
+Fe,all crops,ug/g,Medium,6.1,9.0,6.1-9.0,215,
+Fe,all crops,ug/g,Optimum,9.1,12.0,9.1-12.0,215,
+Fe,all crops,ug/g,High,12.1,15.0,12.1-15.0,215,
+Fe,all crops,ug/g,Very high,15.0,,>15.0,215,open-ended: '>'
+Mn,all crops,ug/g,Very low,,0.75,<0.75,215,open-ended: '<' upper bound exclusive
+Mn,all crops,ug/g,Low,0.756,1.5,0.756-1.5,215,
+Mn,all crops,ug/g,Medium,1.51,2.25,1.51-2.25,215,
+Mn,all crops,ug/g,Optimum,2.256,3.0,2.256-3.0,215,
+Mn,all crops,ug/g,High,3.1,3.75,3.1-3.75,215,
+Mn,all crops,ug/g,Very high,3.75,,>3.75,215,open-ended: '>'
+B,all crops,ug/g,Very low,,0.203,<0.203,215,open-ended: '<' upper bound exclusive
+B,all crops,ug/g,Low,0.204,0.406,0.204-0.406,215,
+B,all crops,ug/g,Medium,0.407,0.609,0.407-0.609,215,
+B,all crops,ug/g,Optimum,0.61,0.812,0.610-0.812,215,
+B,all crops,ug/g,High,0.813,1.015,0.813-1.015,215,
+B,all crops,ug/g,Very high,1.015,,>1.015,215,open-ended: '>'
+Mo,all crops,ug/g,Very low,,0.075,<0.075,215,open-ended: '<' upper bound exclusive
+Mo,all crops,ug/g,Low,0.076,0.15,0.076-0.15,215,
+Mo,all crops,ug/g,Medium,0.151,0.225,0.151-0.225,215,
+Mo,all crops,ug/g,Optimum,0.226,0.3,0.226-0.30,215,
+Mo,all crops,ug/g,High,0.31,0.375,0.31-0.375,215,
+Mo,all crops,ug/g,Very high,0.375,,>0.375,215,open-ended: '>'
