@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agri import __version__
+from agri.api import live
 from agri.api.routers import router
 from agri.config import get_settings
 from agri.db.pool import close_pool, open_pool
@@ -22,6 +23,7 @@ def create_app() -> FastAPI:
     if origins:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
     app.include_router(router)
+    app.include_router(live.router)
 
     @app.get("/health", tags=["system"])
     def health():

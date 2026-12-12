@@ -79,3 +79,20 @@ export const diseaseFollowUps = () => private_api_call<T.DiseaseFollowUp[]>("/di
 export const chatSpeech = (text: string) => private_api_call<Blob>("/chat/speech", { method: "POST", body: { text }, blob: true });
 export const listChatSessions = () => private_api_call<T.ChatSession[]>("/chat/sessions");
 export const listChatMessages = (sessionId: string) => private_api_call<T.ChatMessage[]>(`/chat/sessions/${q(sessionId)}/messages`);
+
+// ---- farm money records -----------------------------------------------------------------------------------
+export const farmRecords = (landId: string) => private_api_call<{ entries: T.FarmEntry[]; seasons: T.FarmSeason[] }>(`/lands/${q(landId)}/farm`);
+export const addFarmEntries = (landId: string, b: { season: T.Season; year: number; source: "manual" | "memo"; entries: T.FarmRow[] }) =>
+  private_api_call<T.FarmEntry[]>(`/lands/${q(landId)}/farm/entries`, { method: "POST", body: b });
+export const deleteFarmEntry = (landId: string, id: string) => private_api_call<void>(`/lands/${q(landId)}/farm/entries/${q(id)}`, { method: "DELETE" });
+export const readMemo = (landId: string, b: { year: number; text: string; file: string | null; mime: string | null }) =>
+  private_api_call<{ rows: (T.FarmRow & { uncertain: boolean })[] }>(`/lands/${q(landId)}/farm/extract`, { method: "POST", body: b });
+export const farmForecast = (landId: string, season: T.Season, year: number) =>
+  private_api_call<T.FarmForecast>(`/lands/${q(landId)}/farm/forecast`, { query: { season, year } });
+
+// ---- selling paddy -----------------------------------------------------------------------------------------
+export const ricePrices = () => private_api_call<T.RicePrices>("/market/rice");
+export const sellOrKeep = (landId: string, query: { price: number; months: number; storage: number; loss: number; interest: number }) =>
+  private_api_call<T.SellAdvice>(`/lands/${q(landId)}/farm/sell`, { query });
+
+export const landWeather = (landId: string) => private_api_call<T.WeatherOutlook>(`/lands/${q(landId)}/weather`);

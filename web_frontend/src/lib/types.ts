@@ -456,3 +456,76 @@ export interface DiseaseFollowUp {
   disease: DiseaseKey;
   follow_up_on: string;
 }
+
+// ---- farm money records -----------------------------------------------------------------------------------
+export type FarmKind = "expense" | "income" | "harvest";
+export type FarmCategory = "seed" | "fertilizer" | "pesticide" | "irrigation" | "labor" | "land_prep" | "transport" | "other";
+
+export interface FarmRow {
+  kind: FarmKind;
+  category: FarmCategory | null;
+  item: string;
+  entry_date: string | null;
+  qty_kg: number | null;
+  amount_bdt: number | null;
+}
+
+export interface FarmEntry extends FarmRow {
+  id: string;
+  season: Season;
+  year: number;
+  source: "manual" | "memo";
+}
+
+export interface FarmSeason {
+  season: Season;
+  year: number;
+  cost: number | null;
+  by_category: Partial<Record<FarmCategory, number>>;
+  harvest_kg: number | null;
+  revenue: number | null;
+  profit: number | null;
+  cost_per_kg: number | null;
+  cost_per_decimal: number | null;
+}
+
+export interface ShapEffect {
+  factor: "usual" | "season" | "area" | "history_count" | "spending_level" | "own_trend" | "month" | "ahead";
+  pct: number;
+}
+
+export interface FarmForecast {
+  why: { start: number; start_is_own: boolean; effects: ShapEffect[] };
+  season: Season;
+  year: number;
+  total: { low: number; expected: number; high: number };
+  by_category: Record<FarmCategory, number>;
+  own_average: number | null;
+  seasons_used: number;
+  confidence: "medium" | "low";
+  synthetic: boolean;
+}
+
+// ---- selling paddy -----------------------------------------------------------------------------------------
+export interface RicePrices {
+  until: string; // YYYY-MM
+  history: { month: string; taka_per_kg: number }[];
+}
+
+export interface SellAdvice {
+  why: ShapEffect[] | null;
+  months: number;
+  needed: number;
+  later: { low: number; expected: number; high: number } | null;
+  verdict: "sell" | "keep" | "unsure" | "no_model";
+  cost_per_maund: number | null;
+  margin_now: number | null;
+}
+
+// ---- home screen weather -----------------------------------------------------------------------------------
+export type WeatherWarning = "storm" | "heavy_rain" | "strong_wind" | "heat" | "cold";
+
+export interface WeatherOutlook {
+  now: { temperature: number; humidity: number; rain_mm: number; wind_kmh: number; code: number };
+  days: { date: string; code: number; t_max: number; t_min: number; rain_mm: number; rain_chance: number; gust_kmh: number; warnings: WeatherWarning[] }[];
+}

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { Bot, Loader2, MessageSquarePlus, Mic, Send, Sparkles, Square, Volume2, Wrench } from "lucide-react";
+import { Bot, Loader2, MessageSquarePlus, Mic, Phone, Send, Sparkles, Square, Volume2, Wrench } from "lucide-react";
 
 import { PageHeader } from "@/components/app/page-header";
+import { CallView } from "@/components/chat/call-view";
 import { RichText } from "@/components/app/rich-text";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -60,6 +61,7 @@ export function ChatView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unavailable, setUnavailable] = useState(false);
+  const [calling, setCalling] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const dictation = useDictation(lang, setInput, () => setError(t("chat.voiceFailed")));
   const readAloud = useReadAloud(() => setError(t("chat.listenFailed")));
@@ -85,6 +87,13 @@ export function ChatView() {
     setSessionId(null);
     setBubbles([]);
     setError(null);
+  }
+
+  /** What was said on the call is ordinary chat history: show it. */
+  async function endCall() {
+    setCalling(false);
+    if (sessionId) await openSession(sessionId, landId === ANY ? null : landId);
+    void sessions.reload();
   }
 
   async function send(text: string) {
@@ -126,11 +135,18 @@ export function ChatView() {
         title={t("chat.title")}
         sub={t("chat.sub")}
         actions={
-          <Button variant="outline" onClick={newChat}>
-            <MessageSquarePlus /> {t("chat.new")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => setCalling(true)} disabled={busy}>
+              <Phone /> {t("call.start")}
+            </Button>
+            <Button variant="outline" onClick={newChat}>
+              <MessageSquarePlus /> {t("chat.new")}
+            </Button>
+          </div>
         }
       />
+
+      {calling ? <CallView landId={landId === ANY ? null : landId} sessionId={sessionId} onSession={setSessionId} onEnd={() => void endCall()} /> : null}
 
       <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
         <aside className="order-2 grid content-start gap-2 lg:order-1">

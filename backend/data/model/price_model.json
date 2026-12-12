@@ -1,0 +1,27 @@
+{
+  "rows": 9313,
+  "backtests": [
+    {
+      "from": "2023-07",
+      "rows": 1763,
+      "model_error_pct": 4.9,
+      "unchanged_error_pct": 4.73,
+      "inside_range": 0.81
+    },
+    {
+      "from": "2024-07",
+      "rows": 1360,
+      "model_error_pct": 2.82,
+      "unchanged_error_pct": 2.98,
+      "inside_range": 0.93
+    },
+    {
+      "from": "2025-07",
+      "rows": 643,
+      "model_error_pct": 3.05,
+      "unchanged_error_pct": 2.53,
+      "inside_range": 0.87
+    }
+  ],
+  "beats_unchanged": false
+}

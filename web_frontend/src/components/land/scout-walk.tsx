@@ -2,18 +2,22 @@
 
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { Camera, Loader2, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { ApiError } from "@/lib/api";
 import * as api from "@/lib/endpoints";
-import { errorText } from "@/lib/helpers";
+import { errorText, parseNum, todayISO } from "@/lib/helpers";
 import { useI18n } from "@/lib/i18n";
 import type { LeafSign, SpotLevel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const MAX_SIDE = 1280;
+const MAX_TUBE_CM = 60; // anything beyond is a typing slip
+const AWD_TRIGGER_MM = -150; // the irrigation advice's AWD rule
 const PLACES = [[14, 16], [86, 16], [50, 50], [14, 84], [86, 84]]; // corners and middle, in percent
 const COLOR: Record<SpotLevel, string> = { g: "#2e8b3d", y: "#e0a100", r: "#c8372d" };
 const LEVELS: SpotLevel[] = ["g", "y", "r"];
@@ -82,11 +86,17 @@ export function FieldMap({ spots, onPick, small }: { spots: (SpotLevel | null)[]
 export function ScoutWalk({ landId, parentId, onDone, onCancel }: { landId: string; parentId: string | null; onDone: () => Promise<void>; onCancel: () => void }) {
   const { lang, t, tx, n } = useI18n();
   const [spots, setSpots] = useState<(SpotLevel | null)[]>([null, null, null, null, null]);
-  const [step, setStep] = useState<"map" | "sign" | "photo">("map");
+  const [step, setStep] = useState<"map" | "tube" | "sign" | "photo">("map");
   const [at, setAt] = useState<number | null>(null);
   const [sign, setSign] = useState<LeafSign | null>(null);
+  const [depth, setDepth] = useState(""); // tube water level in cm, unsigned
+  const [below, setBelow] = useState(true);
+  const [tubeMm, setTubeMm] = useState<number | null>(null); // signed mm; null when there is no tube to read
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+
+  const cm = parseNum(depth);
+  const depthOk = cm !== null && !Number.isNaN(cm) && cm >= 0 && cm <= MAX_TUBE_CM;
 
   const worst = spots.includes("r") ? spots.indexOf("r") : spots.indexOf("y");
 
@@ -107,11 +117,29 @@ export function ScoutWalk({ landId, parentId, onDone, onCancel }: { landId: stri
     </div>
   );
 
-  async function send(image: string | null) {
+  /** The reading also feeds the irrigation water balance. A failure here must not lose the walk. */
+  async function saveTube(mm: number) {
+    try {
+      await api.addWaterObservation(landId, { observed_on: todayISO(), z_obs_mm: mm });
+      toast.success(t("irr.obs.saved"));
+      if (mm <= AWD_TRIGGER_MM) toast.warning(t("leaf.tube.low"), { duration: 10000 });
+    } catch (err) {
+      toast.error(`${t("leaf.tube.failed")} ${errorText(err, t("common.networkError"), t("common.somethingWrong"))}`);
+    }
+  }
+
+  function afterTube(mm: number | null) {
+    setTubeMm(mm);
+    if (spots.every((s) => s === "g")) void send(null, mm);
+    else setStep("sign");
+  }
+
+  async function send(image: string | null, mm: number | null) {
     setBusy(true);
     setProblem(null);
     try {
       await api.diagnose(landId, { spots: spots as SpotLevel[], sign, image, parent_id: parentId });
+      if (mm !== null) await saveTube(mm);
       await onDone();
     } catch (err) {
       const code = err instanceof ApiError || err instanceof Error ? err.message : "";
@@ -125,7 +153,7 @@ export function ScoutWalk({ landId, parentId, onDone, onCancel }: { landId: stri
     e.target.value = ""; // the same photo can be picked again after an error
     if (!file) return;
     const image = await toJpeg(file).catch(() => null);
-    if (image) await send(image);
+    if (image) await send(image, tubeMm);
     else setProblem(t("leaf.err.bad_image"));
   }
 
@@ -136,8 +164,8 @@ export function ScoutWalk({ landId, parentId, onDone, onCancel }: { landId: stri
           <>
             {guide(t("leaf.walk.title"), t("leaf.walk.text"))}
             <FieldMap spots={spots} onPick={setAt} />
-            <Button disabled={busy || spots.includes(null)} onClick={() => (spots.every((s) => s === "g") ? void send(null) : setStep("sign"))}>
-              {busy ? <Loader2 className="animate-spin" /> : null} {t("leaf.walk.done")}
+            <Button disabled={spots.includes(null)} onClick={() => setStep("tube")}>
+              {t("leaf.walk.done")}
             </Button>
           </>
         ) : null}
@@ -160,6 +188,31 @@ export function ScoutWalk({ landId, parentId, onDone, onCancel }: { landId: stri
                   {t(`leaf.level.${level}`)}
                 </Button>
               ))}
+            </div>
+          </>
+        ) : null}
+
+        {step === "tube" ? (
+          <>
+            {guide(t("leaf.tube.title"), t("leaf.tube.text"))}
+            <div className="grid w-full max-w-sm grid-cols-2 gap-2">
+              {[false, true].map((isBelow) => (
+                <Button key={String(isBelow)} type="button" variant={below === isBelow ? "default" : "outline"} aria-pressed={below === isBelow} onClick={() => setBelow(isBelow)}>
+                  {t(isBelow ? "leaf.tube.below" : "leaf.tube.above")}
+                </Button>
+              ))}
+            </div>
+            <label className="grid w-full max-w-sm gap-1 text-sm font-bold">
+              {t("leaf.tube.cm")}
+              <Input inputMode="decimal" value={depth} onChange={(e) => setDepth(e.target.value)} />
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <Button disabled={busy || !depthOk} onClick={() => afterTube((below ? -1 : 1) * Math.round(cm! * 10))}>
+                {busy ? <Loader2 className="animate-spin" /> : null} {t("leaf.walk.next")}
+              </Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => afterTube(null)}>
+                {t("leaf.tube.skip")}
+              </Button>
             </div>
           </>
         ) : null}

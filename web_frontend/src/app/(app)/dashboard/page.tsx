@@ -11,6 +11,7 @@ import { DiseaseDue } from "@/components/land/disease-due";
 import { FieldHealth } from "@/components/land/field-health";
 import { LandCard } from "@/components/land/land-card";
 import { LandFormDialog } from "@/components/land/land-form-dialog";
+import { WeatherCard } from "@/components/land/weather-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -80,6 +81,8 @@ export default function DashboardPage() {
         />
       ) : (
         <div className="grid gap-8">
+          <WeatherCard lands={items.map((x) => x.land)} />
+
           <div className="grid gap-4 sm:grid-cols-3">
             <Stat icon={<Sprout />} label={t("dash.lands")} value={n(items.length, 0)} />
             <Stat icon={<Wheat />} label={t("dash.activeCrops")} value={n(activeCount, 0)} />
