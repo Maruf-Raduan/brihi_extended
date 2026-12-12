@@ -59,6 +59,13 @@ def test_every_named_disease_has_advice_in_both_languages():
     assert all(len(a["bn"]) == len(a["en"]) > 0 and a["url"].startswith("https://") for a in advice.values())
 
 
+def test_the_walk_gives_spread_and_trend():
+    assert [disease.spread(["y"] * n + ["g"] * (5 - n)) for n in (0, 1, 3, 4)] == ["none", "one", "some", "most"]
+    assert disease.trend(["y", "g"], ["r", "g"]) == "worse"
+    assert disease.trend(["r", "g"], ["y", "y"]) == "same"
+    assert disease.trend(None, ["g"]) is None
+
+
 def test_the_model_reads_a_picture():
     if not disease.MODEL.exists():
         pytest.skip("model file not present")
@@ -89,7 +96,7 @@ def test_diagnose_then_follow_up(db_ready, monkeypatch):
 
     monkeypatch.setattr(disease, "ask", fake_ask)
     monkeypatch.setattr(disease, "classify", lambda photo: None)
-    body = {"image": base64.b64encode(JPEG).decode()}
+    body = {"image": base64.b64encode(JPEG).decode(), "spots": ["y", "g", "g", "g", "g"], "sign": "spot"}
     with TestClient(create_app()) as client:
         def signup(phone):
             token = client.post("/auth/register", json={"phone": phone, "full_name": "Leaf Farmer",
@@ -115,8 +122,16 @@ def test_diagnose_then_follow_up(db_ready, monkeypatch):
         due = client.get("/disease/follow-ups", headers=me).json()
         assert [(d["report_id"], d["land_name"]) for d in due] == [(first["id"], "Leaf plot")]
 
-        second = client.post(url, headers=me, json={**body, "parent_id": first["id"]}).json()
+        second = client.post(url, headers=me, json={**body, "spots": ["r", "y", "g", "g", "g"], "parent_id": first["id"]}).json()
         assert second["change"] == "worse" and second["action"] == "see_officer"
         assert seen_previous == [None, (JPEG, "image/jpeg")]
         assert client.get("/disease/follow-ups", headers=me).json() == []  # answered
         assert [r["id"] for r in client.get(url, headers=me).json()] == [second["id"], first["id"]]
+        assert second["spread"] == "some"
+
+        fine = {"spots": ["g"] * 5}
+        third = client.post(url, headers=me, json={**fine, "parent_id": second["id"]}).json()  # no photo needed
+        assert third["disease"] == "healthy" and third["change"] == "better" and third["action"] == "none"
+        assert third["image"] is None and third["follow_up_on"] is None
+        no_photo = client.post(url, headers=me, json={"spots": ["r", "g", "g", "g", "g"]})
+        assert no_photo.status_code == 422

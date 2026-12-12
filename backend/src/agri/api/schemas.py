@@ -126,8 +126,10 @@ class SpeechIn(BaseModel):
 
 
 class DiseaseIn(BaseModel):
-    image: str = Field(min_length=1, max_length=6_000_000)  # base64 of a JPEG, PNG or WEBP
-    parent_id: UUID | None = None  # the report this photo follows up
+    spots: list[Literal["g", "y", "r"]] = Field(min_length=5, max_length=5)  # fine, some plants, many plants
+    sign: Literal["spot", "burn", "yellow", "bug"] | None = None
+    image: str | None = Field(default=None, max_length=6_000_000)  # base64 JPEG/PNG/WEBP; needed when a spot is not fine
+    parent_id: UUID | None = None  # the report this walk follows up
 
 
 class ChatIn(BaseModel):

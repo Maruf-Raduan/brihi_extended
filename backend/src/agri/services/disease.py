@@ -29,7 +29,9 @@ HISTORY = 10
 MODEL = Path(__file__).resolve().parents[3] / "data" / "model" / "leaf_model.onnx"
 MODEL_USABLE, MODEL_SURE = 0.6, 0.85  # on the test images: 89% and 95% correct above these
 _MAGIC = {b"\xff\xd8\xff": "image/jpeg", b"\x89PNG": "image/png", b"RIFF": "image/webp"}
-_COLUMNS = "id, parent_id, disease, confidence, seen, change, action, follow_up_on, photo, photo_mime, created_at"
+_COLUMNS = ("id, parent_id, disease, confidence, seen, change, action, follow_up_on, spots, sign, "
+            "photo, photo_mime, created_at")
+SPOT_SCORE = {"g": 0, "y": 1, "r": 2}
 
 PROMPT = """You look at a photo from a rice field in Bangladesh.
 - is_rice: false if the photo does not show a rice plant.
@@ -149,31 +151,60 @@ def decide(reading: dict, follow_up: bool) -> dict:
             "change": change, "action": action}
 
 
+def spread(spots: list[str] | None) -> str | None:
+    if not spots:
+        return None
+    bad = sum(s != "g" for s in spots)
+    return "none" if bad == 0 else "one" if bad == 1 else "some" if bad <= 3 else "most"
+
+
+def trend(before: list[str] | None, after: list[str]) -> str | None:
+    """Better or worse from the two walks. Counted, not asked from a model."""
+    if not before:
+        return None
+    a, b = (sum(SPOT_SCORE[s] for s in spots) for spots in (before, after))
+    return "same" if a == b else "worse" if b > a else "better"
+
+
 def _public(row: dict) -> dict:
     out = dict(row)
     photo, mime = out.pop("photo"), out.pop("photo_mime")
-    out["image"] = f"data:{mime};base64,{base64.b64encode(bytes(photo)).decode()}"
+    out["image"] = f"data:{mime};base64,{base64.b64encode(bytes(photo)).decode()}" if photo else None
     out["advice"] = _advice().get(out["disease"])  # none for healthy or unsure
+    out["spread"] = spread(out["spots"])
     return out
 
 
-def diagnose(conn, land_id, image: str, parent_id, today: date) -> dict:
-    photo, mime = decode_image(image)
-    previous = None
+def diagnose(conn, land_id, spots: list[str], sign: str | None, image: str | None, parent_id, today: date) -> dict:
+    troubled = any(s != "g" for s in spots)
+    if troubled and not image:
+        raise Unprocessable("photo_needed")
+    photo, mime = decode_image(image) if image else (None, None)
+    parent = None
     if parent_id:
-        row = conn.execute("select photo, photo_mime from disease_reports where id=%s and land_id=%s",
-                           (parent_id, land_id)).fetchone()
-        if not row:
+        parent = conn.execute("select photo, photo_mime, spots from disease_reports where id=%s and land_id=%s",
+                              (parent_id, land_id)).fetchone()
+        if not parent:
             raise NotFound("report not found")
-        previous = (bytes(row["photo"]), row["photo_mime"])
-    local = classify(photo)
-    out = decide(combine(ask(photo, mime, previous), local), follow_up=previous is not None)
+    change = trend(parent["spots"], spots) if parent else None
+    if photo:
+        previous = (bytes(parent["photo"]), parent["photo_mime"]) if parent and parent["photo"] else None
+        local = classify(photo)
+        out = decide(combine(ask(photo, mime, previous), local), follow_up=previous is not None)
+        out["change"] = change or out["change"]
+        if out["disease"] == "healthy" and troubled:  # the leaf shows nothing but the walk did
+            out.update(disease="unsure", confidence="low")
+        if out["disease"] == "unsure" or out["change"] == "worse":
+            out["action"] = "see_officer"
+    else:  # every spot was fine: the farmer's own report, nothing to read
+        out = {"disease": "healthy", "confidence": "high", "seen": "", "change": change, "action": "none"}
     due = today + timedelta(days=FOLLOW_UP_DAYS) if out["action"] != "none" else None
     return _public(conn.execute(
-        "insert into disease_reports(land_id,parent_id,disease,confidence,seen,change,action,follow_up_on,photo,photo_mime) "
-        f"values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning {_COLUMNS}",
+        "insert into disease_reports(land_id,parent_id,disease,confidence,seen,change,action,follow_up_on,spots,sign,"
+        "photo,photo_mime) "
+        f"values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning {_COLUMNS}",
         (land_id, parent_id, out["disease"], out["confidence"], out["seen"], out["change"], out["action"], due,
-         photo, mime)).fetchone())
+         spots, sign, photo, mime)).fetchone())
 
 
 def reports(conn, land_id) -> list[dict]:

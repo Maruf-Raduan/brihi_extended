@@ -429,6 +429,9 @@ export interface SatelliteObservation {
 
 export type DiseaseKey = "blast" | "brown_spot" | "bacterial_blight" | "sheath_blight" | "tungro" | "healthy" | "unsure";
 
+export type SpotLevel = "g" | "y" | "r";
+export type LeafSign = "spot" | "burn" | "yellow" | "bug";
+
 export interface DiseaseReport {
   id: string;
   parent_id: string | null;
@@ -438,8 +441,11 @@ export interface DiseaseReport {
   change: "better" | "same" | "worse" | "unclear" | null;
   action: "follow_up" | "see_officer" | "none";
   follow_up_on: string | null;
-  image: string;
+  image: string | null;
   created_at: string;
+  spots: SpotLevel[] | null;
+  sign: LeafSign | null;
+  spread: "none" | "one" | "some" | "most" | null;
   advice: { bn: string[]; en: string[]; page: string; url: string } | null;
 }
 

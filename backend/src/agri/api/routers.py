@@ -328,7 +328,7 @@ def satellite(land=Depends(owned_land), conn=Depends(get_conn)):
 @router.post("/lands/{land_id}/disease", status_code=201, tags=["disease"])
 def diagnose_disease(body: S.DiseaseIn, land=Depends(owned_land), conn=Depends(get_conn)):
     try:
-        return _wrap(disease_svc.diagnose, conn, land["id"], body.image, body.parent_id, bd_today())
+        return _wrap(disease_svc.diagnose, conn, land["id"], body.spots, body.sign, body.image, body.parent_id, bd_today())
     except HTTPException:
         raise
     except Exception as e:  # no key, quota used up or provider failure
