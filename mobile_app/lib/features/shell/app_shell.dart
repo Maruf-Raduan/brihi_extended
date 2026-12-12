@@ -3,18 +3,17 @@ import 'package:go_router/go_router.dart';
 
 import 'package:brihi/core/i18n/i18n.dart';
 
-/// Bottom navigation around the five top-level sections.
+/// Bottom navigation around the four top-level sections.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   static const _destinations = [
-    (key: 'nav.dashboard', icon: Icons.home_outlined, selectedIcon: Icons.home),
-    (key: 'nav.lands', icon: Icons.grass_outlined, selectedIcon: Icons.grass),
-    (key: 'nav.chatShort', icon: Icons.chat_bubble_outline, selectedIcon: Icons.chat_bubble),
-    (key: 'nav.reference', icon: Icons.menu_book_outlined, selectedIcon: Icons.menu_book),
-    (key: 'nav.settings', icon: Icons.settings_outlined, selectedIcon: Icons.settings),
+    (key: 'nav.dashboard', icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
+    (key: 'nav.lands', icon: Icons.grass_outlined, selectedIcon: Icons.grass_rounded),
+    (key: 'nav.chatShort', icon: Icons.chat_bubble_outline_rounded, selectedIcon: Icons.chat_bubble_rounded),
+    (key: 'nav.settings', icon: Icons.person_outline_rounded, selectedIcon: Icons.person_rounded),
   ];
 
   @override
@@ -22,7 +21,9 @@ class AppShell extends StatelessWidget {
     final i18n = context.i18n;
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
+        child: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) =>
             navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex),
@@ -34,6 +35,7 @@ class AppShell extends StatelessWidget {
               label: i18n.t(d.key),
             ),
         ],
+        ),
       ),
     );
   }

@@ -11,6 +11,7 @@ import 'package:brihi/core/voice/voice.dart';
 import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/data/models/chat.dart';
+import 'package:brihi/features/chat/call_screen.dart';
 import 'package:brihi/features/chat/chat_bubble.dart';
 import 'package:brihi/features/chat/chat_history_sheet.dart';
 import 'package:brihi/features/chat/land_picker.dart';
@@ -82,6 +83,19 @@ class _ChatScreenState extends State<ChatScreen> {
   String _errorMessage(Object e) {
     final i18n = context.i18nRead;
     return errorText(e, networkMessage: i18n.t('common.networkError'), fallback: i18n.t('common.somethingWrong'));
+  }
+
+  /// After a voice call, the conversation it saved is shown as text.
+  Future<void> _call() async {
+    String? session;
+    await CallScreen.open(context, landId: _landId, sessionId: _sessionId, onSession: (id) => session = id);
+    if (session == null || !mounted) return;
+    try {
+      final found = (await _api.listChatSessions()).where((x) => x.id == session).firstOrNull;
+      if (found != null && mounted) await _openSession(found);
+    } catch (_) {
+      // the call itself worked; the transcript shows up in the history later
+    }
   }
 
   void _newChat() => setState(() {
@@ -171,6 +185,7 @@ class _ChatScreenState extends State<ChatScreen> {
       appBar: AppBar(
         title: Text(i18n.t('chat.title')),
         actions: [
+          IconButton.filledTonal(tooltip: i18n.t('call.start'), icon: const Icon(Icons.call_rounded), onPressed: _call),
           IconButton(tooltip: i18n.t('chat.history'), icon: const Icon(Icons.history), onPressed: _showHistory),
           IconButton(tooltip: i18n.t('chat.new'), icon: const Icon(Icons.add_comment_outlined), onPressed: _newChat),
         ],

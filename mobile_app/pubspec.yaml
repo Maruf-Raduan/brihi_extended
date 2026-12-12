@@ -27,6 +27,10 @@ dependencies:
   speech_to_text: ^7.5.0
   audioplayers: ^6.8.1
   workmanager: ^0.10.10
+  image_picker: ^1.2.4
+  record: ^7.2.0
+  flutter_pcm_sound: ^3.3.3
+  web_socket_channel: ^3.0.3
 dev_dependencies:
   flutter_test:
     sdk: flutter

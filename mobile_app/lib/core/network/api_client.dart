@@ -28,6 +28,8 @@ class ApiClient {
   /// Set by the auth controller.
   void Function()? onUnauthorized;
 
+  Future<String?> token() => _tokens.read();
+
   Future<Object?> publicCall(String method, String path, {Object? body, Map<String, Object?>? query}) =>
       _send(method, path, body: body, query: query, authenticated: false);
 

@@ -22,6 +22,7 @@ import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/features/auth/auth_controller.dart';
+import 'package:brihi/features/intro/intro_state.dart';
 import 'package:brihi/features/settings/theme_controller.dart';
 
 /// Composition root: builds the long-lived objects once and exposes them through Provider.
@@ -42,7 +43,8 @@ class _BrihiAppState extends State<BrihiApp> {
   late final AgriApi _api = AgriApi(_client);
   late final LandsStore _lands = LandsStore(_api);
   late final AuthController _auth = AuthController(api: _api, client: _client, tokens: _tokens, i18n: _i18n);
-  late final GoRouter _router = buildRouter(_auth);
+  late final IntroState _intro = IntroState(widget.prefs);
+  late final GoRouter _router = buildRouter(_auth, _intro);
   late final LocalReminderDevice _device = LocalReminderDevice(_i18n);
   late final ReminderService _reminders = ReminderService(widget.prefs, _device, _loadCalendars);
   late final RiskAlerts _risks = RiskAlerts(widget.prefs, _device, _i18n.t, () => loadRisks(_api));
@@ -119,6 +121,7 @@ class _BrihiAppState extends State<BrihiApp> {
     _reminders.dispose();
     _auth.removeListener(_onAuthChanged);
     _router.dispose();
+    _intro.dispose();
     _auth.dispose();
     _lands.dispose();
     _theme.dispose();
@@ -133,6 +136,7 @@ class _BrihiAppState extends State<BrihiApp> {
         ChangeNotifierProvider.value(value: _i18n),
         ChangeNotifierProvider.value(value: _theme),
         ChangeNotifierProvider.value(value: _auth),
+        ChangeNotifierProvider.value(value: _intro),
         ChangeNotifierProvider.value(value: _lands),
         ChangeNotifierProvider.value(value: _reminders),
         Provider.value(value: _api),

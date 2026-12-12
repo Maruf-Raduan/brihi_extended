@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'package:brihi/core/config/env.dart';
 import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/notifications/reminder_service.dart';
+import 'package:brihi/core/router/app_router.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/models/user.dart';
@@ -99,6 +101,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 14),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_rounded),
+              title: Text(i18n.t('nav.reference')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(Routes.reference),
+            ),
+          ),
+          const SizedBox(height: 16),
           SectionCard(
             title: i18n.t('set.api'),
             child: ListenableBuilder(

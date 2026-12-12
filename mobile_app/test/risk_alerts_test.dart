@@ -7,10 +7,10 @@ class FakeAlerts implements AlertDevice {
   final shown = <String>[];
 
   @override
-  Future<void> show(int id, String title, String body) async => shown.add('$title|$body');
+  Future<void> show(int id, String title, String body, AlertKind kind) async => shown.add('$title|$body');
 }
 
-LandRisks land(String id, List<String>? risks) => (landId: id, land: id, risks: risks);
+LandRisks land(String id, List<String>? risks, [AlertKind kind = AlertKind.field]) => (landId: id, land: id, kind: kind, flags: risks);
 
 Future<(RiskAlerts, FakeAlerts)> alerts(List<LandRisks> Function() load, {bool enabled = true}) async {
   SharedPreferences.setMockInitialValues({if (enabled) 'brihi.reminders': true});
@@ -47,5 +47,28 @@ void main() {
     final (service, device) = await alerts(() => [land('North', ['flood'])], enabled: false);
     await service.check();
     expect(device.shown, isEmpty);
+  });
+
+  test('weather and leaf flags are told once each, and one kind failing keeps the others', () async {
+    List<String>? sat = ['flood'];
+    List<String>? weather = ['storm'];
+    final (service, device) = await alerts(() => [
+          land('North', sat),
+          land('North', weather, AlertKind.weather),
+          land('North', ['due'], AlertKind.leaf),
+        ]);
+    await service.check();
+    expect(device.shown, [
+      'North: sat.risk.flood|sat.risk.flood.advice',
+      'North: weather.warn.storm|weather.tip.storm',
+      'North: leaf.due|leaf.dueBody',
+    ]);
+    weather = null; // forecast service down: the storm must not be told again later
+    sat = [];
+    await service.check();
+    weather = ['storm'];
+    sat = ['flood'];
+    await service.check();
+    expect(device.shown.length, 4); // only the flood, which had gone away
   });
 }
