@@ -9,7 +9,7 @@ import { Field } from "@/components/app/field";
 import { Stepper } from "@/components/app/stepper";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import * as api from "@/lib/endpoints";
@@ -193,7 +193,6 @@ export function LandFormDialog({ open, onOpenChange, land, onSaved }: Props) {
       <DialogContent className="sm:max-w-xl !max-w-xl">
         <DialogHeader>
           <DialogTitle>{land ? t("common.edit") : t("lands.new")}</DialogTitle>
-          <DialogDescription>{t("lands.sub")}</DialogDescription>
         </DialogHeader>
 
         <Stepper steps={STEPS} step={step} valid={stepValid} busy={busy} onGo={goTo} />
@@ -250,8 +249,7 @@ export function LandFormDialog({ open, onOpenChange, land, onSaved }: Props) {
 
           {step === 2 ? (
             <>
-              <p className="text-sm text-muted-foreground">{t("lands.step.waterNote")}</p>
-              <Field id="land-soil" label={t("lands.form.soil")} hint={t("lands.form.soilHint")}>
+              <Field id="land-soil" label={t("lands.form.soil")}>
                 <Select value={soil} onValueChange={setSoil}>
                   <SelectTrigger id="land-soil">
                     <SelectValue />
@@ -274,7 +272,7 @@ export function LandFormDialog({ open, onOpenChange, land, onSaved }: Props) {
                   <Input id="land-elev" inputMode="decimal" value={elev} onChange={(e) => setElev(e.target.value)} />
                 </Field>
               </div>
-              <Field id="land-perc" label={t("lands.form.perc")} hint={t("lands.form.percHint")}>
+              <Field id="land-perc" label={t("lands.form.perc")}>
                 <Input id="land-perc" inputMode="decimal" value={perc} onChange={(e) => setPerc(e.target.value)} />
               </Field>
             </>

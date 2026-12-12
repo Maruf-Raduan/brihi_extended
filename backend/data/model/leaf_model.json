@@ -1,0 +1,128 @@
+{
+  "classes": [
+    "bacterial_blight",
+    "blast",
+    "brown_spot",
+    "healthy",
+    "other",
+    "sheath_blight",
+    "tungro"
+  ],
+  "size": 224,
+  "report": {
+    "test_images": 424,
+    "test_accuracy": 0.8278,
+    "per_class": {
+      "bacterial_blight": {
+        "recall": 0.852,
+        "precision": 0.697,
+        "test_images": 27
+      },
+      "blast": {
+        "recall": 0.782,
+        "precision": 0.773,
+        "test_images": 87
+      },
+      "brown_spot": {
+        "recall": 0.885,
+        "precision": 0.831,
+        "test_images": 61
+      },
+      "healthy": {
+        "recall": 1.0,
+        "precision": 0.889,
+        "test_images": 24
+      },
+      "other": {
+        "recall": 0.748,
+        "precision": 0.883,
+        "test_images": 111
+      },
+      "sheath_blight": {
+        "recall": 0.917,
+        "precision": 0.939,
+        "test_images": 84
+      },
+      "tungro": {
+        "recall": 0.733,
+        "precision": 0.629,
+        "test_images": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        23,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        68,
+        3,
+        1,
+        9,
+        2,
+        3
+      ],
+      [
+        0,
+        5,
+        54,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        5,
+        5,
+        0,
+        83,
+        2,
+        7
+      ],
+      [
+        0,
+        2,
+        2,
+        0,
+        0,
+        77,
+        3
+      ],
+      [
+        0,
+        5,
+        1,
+        0,
+        1,
+        1,
+        22
+      ]
+    ],
+    "when_sure": {
+      "0.6": {
+        "share_answered": 0.79,
+        "accuracy": 0.89
+      },
+      "0.85": {
+        "share_answered": 0.568,
+        "accuracy": 0.946
+      }
+    }
+  }
+}

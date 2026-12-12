@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { Bot, Loader2, MessageSquarePlus, Send, Sparkles, Wrench } from "lucide-react";
+import { Bot, Loader2, MessageSquarePlus, Mic, Phone, Send, Sparkles, Square, Volume2, Wrench } from "lucide-react";
 
 import { PageHeader } from "@/components/app/page-header";
+import { CallView } from "@/components/chat/call-view";
 import { RichText } from "@/components/app/rich-text";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +19,7 @@ import { useI18n } from "@/lib/i18n";
 import type { ChatMessage } from "@/lib/types";
 import { useResource } from "@/lib/use-resource";
 import { cn } from "@/lib/utils";
+import { useDictation, useReadAloud } from "@/lib/voice";
 
 interface Bubble {
   id: string;
@@ -47,7 +49,7 @@ function toBubbles(msgs: ChatMessage[]): Bubble[] {
 }
 
 export function ChatView() {
-  const { t, d, tx } = useI18n();
+  const { t, d, tx, lang } = useI18n();
   const search = useSearchParams();
   const sessions = useResource(() => api.listChatSessions(), "sessions");
   const lands = useResource(() => api.listLands(), "lands");
@@ -59,7 +61,10 @@ export function ChatView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [unavailable, setUnavailable] = useState(false);
+  const [calling, setCalling] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
+  const dictation = useDictation(lang, setInput, () => setError(t("chat.voiceFailed")));
+  const readAloud = useReadAloud(() => setError(t("chat.listenFailed")));
 
   // scroll only the message list to the newest message (scrollIntoView would also scroll the whole page)
   useEffect(() => {
@@ -84,9 +89,16 @@ export function ChatView() {
     setError(null);
   }
 
+  /** What was said on the call is ordinary chat history: show it. */
+  async function endCall() {
+    setCalling(false);
+    if (sessionId) await openSession(sessionId, landId === ANY ? null : landId);
+    void sessions.reload();
+  }
+
   async function send(text: string) {
     const message = text.trim();
-    if (!message || busy) return;
+    if (!message || busy || dictation.listening) return;
     setError(null);
     setBusy(true);
     setInput("");
@@ -121,13 +133,20 @@ export function ChatView() {
     <>
       <PageHeader
         title={t("chat.title")}
-        sub={t("chat.sub")}
+       
         actions={
-          <Button variant="outline" onClick={newChat}>
-            <MessageSquarePlus /> {t("chat.new")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => setCalling(true)} disabled={busy}>
+              <Phone /> {t("call.start")}
+            </Button>
+            <Button variant="outline" onClick={newChat}>
+              <MessageSquarePlus /> {t("chat.new")}
+            </Button>
+          </div>
         }
       />
+
+      {calling ? <CallView landId={landId === ANY ? null : landId} sessionId={sessionId} onSession={setSessionId} onEnd={() => void endCall()} /> : null}
 
       <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
         <aside className="order-2 grid content-start gap-2 lg:order-1">
@@ -201,6 +220,11 @@ export function ChatView() {
                 ) : null}
                 <div className={cn("max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px]", b.role === "user" ? "rounded-br-md bg-primary text-primary-foreground" : "rounded-bl-md bg-muted")}>
                   {b.role === "assistant" ? <RichText text={b.content} /> : <p className="whitespace-pre-wrap">{b.content}</p>}
+                  {b.role === "assistant" ? (
+                    <Button type="button" variant="ghost" size="sm" className="mt-1 -ml-2" onClick={() => void readAloud.toggle(b.id, b.content)}>
+                      {readAloud.speakingId === b.id ? <Square /> : <Volume2 />} {t(readAloud.speakingId === b.id ? "chat.stopListen" : "chat.listen")}
+                    </Button>
+                  ) : null}
                   {b.tools && b.tools.length > 0 ? (
                     <p className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border/60 pt-2 text-xs text-muted-foreground">
                       <Wrench className="size-3" /> {t("chat.tools")}:
@@ -239,7 +263,12 @@ export function ChatView() {
 
           <form onSubmit={onSubmit} className="flex items-end gap-2 border-t p-3">
             <Textarea value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={onKey} placeholder={t("chat.placeholder")} rows={1} className="max-h-40 min-h-11 resize-none" aria-label={t("chat.placeholder")} maxLength={4000} />
-            <Button type="submit" size="icon" className="size-11 shrink-0" disabled={busy || !input.trim()} aria-label={t("chat.send")}>
+            {dictation.supported ? (
+              <Button type="button" variant={dictation.listening ? "destructive" : "outline"} size="icon" className="size-11 shrink-0" onClick={dictation.toggle} disabled={busy} aria-pressed={dictation.listening} aria-label={t(dictation.listening ? "chat.stopMic" : "chat.mic")}>
+                {dictation.listening ? <Square /> : <Mic />}
+              </Button>
+            ) : null}
+            <Button type="submit" size="icon" className="size-11 shrink-0" disabled={busy || dictation.listening || !input.trim()} aria-label={t("chat.send")}>
               {busy ? <Loader2 className="animate-spin" /> : <Send />}
             </Button>
           </form>

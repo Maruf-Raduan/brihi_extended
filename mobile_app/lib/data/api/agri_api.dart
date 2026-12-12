@@ -1,10 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:brihi/core/network/api_client.dart';
 import 'package:brihi/core/utils/json_utils.dart';
 import 'package:brihi/data/models/advice_record.dart';
 import 'package:brihi/data/models/chat.dart';
+import 'package:brihi/data/models/crop_calendar.dart';
 import 'package:brihi/data/models/crop_cycle.dart';
 import 'package:brihi/data/models/enums.dart';
 import 'package:brihi/data/models/fertilizer.dart';
+import 'package:brihi/data/models/field.dart';
 import 'package:brihi/data/models/irrigation.dart';
 import 'package:brihi/data/models/land.dart';
 import 'package:brihi/data/models/reference.dart';
@@ -78,6 +82,9 @@ class AgriApi {
   Future<void> deleteLand(String id) async {
     await _client.privateCall('DELETE', '/lands/${_id(id)}');
   }
+
+  Future<CropCalendar> cropCalendar(String landId) async =>
+      CropCalendar.fromJson(await _private('GET', '/lands/${_id(landId)}/calendar'));
 
   // ---- crop cycles --------------------------------------------------------------------------------------
   Future<List<CropCycle>> listCycles(String landId) => _privateList('/lands/${_id(landId)}/cycles', CropCycle.fromJson);
@@ -186,17 +193,91 @@ class AgriApi {
         'land_id': landId,
       }));
 
+  /// Today's satellite risk flags of a land, or null when there is no recent clear image to judge by.
+  Future<List<String>?> satelliteRisks(String landId) async {
+    final body = asMap(await _client.privateCall('GET', '/lands/${_id(landId)}/satellite'));
+    return body['status'] == 'ok' ? asStringList(body['risks']) : null;
+  }
+
+  /// The answer read aloud, as a WAV file.
+  Future<Uint8List> chatSpeech(String text) =>
+      _client.privateBytes('POST', '/chat/speech', body: {'text': text.length > 4000 ? text.substring(0, 4000) : text});
+
   Future<List<ChatSession>> listChatSessions() => _privateList('/chat/sessions', ChatSession.fromJson);
 
   Future<List<ChatMessage>> listChatMessages(String sessionId) =>
       _privateList('/chat/sessions/${_id(sessionId)}/messages', ChatMessage.fromJson);
 
+  // ---- weather, satellite, field check -----------------------------------------------------------------
+  Future<WeatherOutlook> landWeather(String landId) async =>
+      WeatherOutlook.fromJson(await _private('GET', '/lands/${_id(landId)}/weather'));
+
+  Future<SatelliteObservation> satellite(String landId) async =>
+      SatelliteObservation.fromJson(await _private('GET', '/lands/${_id(landId)}/satellite'));
+
+  Future<List<DiseaseReport>> diseaseReports(String landId) =>
+      _privateList('/lands/${_id(landId)}/disease', DiseaseReport.fromJson);
+
+  /// [image] is a base64 JPEG, or null when the field looked healthy.
+  Future<DiseaseReport> diagnose(String landId, {required List<String> spots, String? sign, String? image, String? parentId}) async =>
+      DiseaseReport.fromJson(await _private('POST', '/lands/${_id(landId)}/disease', body: {
+        'spots': spots,
+        'sign': sign,
+        'image': image,
+        'parent_id': parentId,
+      }));
+
+  Future<List<DiseaseFollowUp>> diseaseFollowUps() => _privateList('/disease/follow-ups', DiseaseFollowUp.fromJson);
+
+  // ---- money records and selling -----------------------------------------------------------------------
+  Future<({List<FarmEntry> entries, List<FarmSeason> seasons})> farmRecords(String landId) async {
+    final body = await _private('GET', '/lands/${_id(landId)}/farm');
+    return (entries: mapList(body['entries'], FarmEntry.fromJson), seasons: mapList(body['seasons'], FarmSeason.fromJson));
+  }
+
+  Future<void> addFarmEntries(String landId, {required Season season, required int year, required String source, required List<FarmRow> rows}) =>
+      _client.privateCall('POST', '/lands/${_id(landId)}/farm/entries', body: {
+        'season': season.wire,
+        'year': year,
+        'source': source,
+        'entries': [for (final r in rows) r.toJson()],
+      });
+
+  Future<void> deleteFarmEntry(String landId, String id) =>
+      _client.privateCall('DELETE', '/lands/${_id(landId)}/farm/entries/${_id(id)}');
+
+  /// Reads a memo, receipt photo or voice note into rows for the farmer to check. Nothing is saved.
+  Future<List<FarmRow>> readMemo(String landId, {required int year, required String text, String? file, String? mime}) async {
+    final body = await _private('POST', '/lands/${_id(landId)}/farm/extract', body: {'year': year, 'text': text, 'file': file, 'mime': mime});
+    return mapList(body['rows'], FarmRow.fromJson);
+  }
+
+  Future<FarmForecast> farmForecast(String landId, Season season, int year) async =>
+      FarmForecast.fromJson(await _private('GET', '/lands/${_id(landId)}/farm/forecast', query: {'season': season.wire, 'year': year}));
+
+  Future<RicePrices> ricePrices() async => RicePrices.fromJson(await _private('GET', '/market/rice'));
+
+  Future<SellAdvice> sellOrKeep(String landId, {required double price, required int months, required double storage, required double loss, required double interest}) async =>
+      SellAdvice.fromJson(await _private('GET', '/lands/${_id(landId)}/farm/sell', query: {
+        'price': price,
+        'months': months,
+        'storage': storage,
+        'loss': loss,
+        'interest': interest,
+      }));
+
+  // ---- live call ----------------------------------------------------------------------------------------
+  /// WebSocket address of the live voice call and the token its first message carries.
+  Uri get liveUri => Uri.parse('${_client.baseUrl.replaceFirst(RegExp('^http', caseSensitive: false), 'ws')}/chat/live');
+
+  Future<String?> token() => _client.token();
+
   // ---- composed -----------------------------------------------------------------------------------------
-  /// Lands plus the active crop of each.
-  Future<List<LandWithCrop>> listLandsWithCrops() async {
+  /// Lands plus the active crop of each. A land whose crops cannot be read shows none, unless [strict].
+  Future<List<LandWithCrop>> listLandsWithCrops({bool strict = false}) async {
     final lands = await listLands();
     final cycles = await Future.wait(
-      lands.map((l) => listCycles(l.id).catchError((_) => <CropCycle>[])),
+      lands.map((l) => strict ? listCycles(l.id) : listCycles(l.id).catchError((_) => <CropCycle>[])),
     );
     return [
       for (var i = 0; i < lands.length; i++)

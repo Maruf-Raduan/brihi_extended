@@ -27,7 +27,7 @@ class Brand extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             'ব্রীহি',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.scheme.primary),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: context.scheme.onSurface),
           ),
           const SizedBox(width: 6),
           Text(
@@ -47,7 +47,10 @@ class LangToggle extends StatelessWidget {
     final i18n = context.i18n;
     return SegmentedButton<Lang>(
       showSelectedIcon: false,
-      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      style: SegmentedButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+      ),
       segments: const [
         ButtonSegment(value: Lang.bn, label: Text('বাংলা')),
         ButtonSegment(value: Lang.en, label: Text('EN')),

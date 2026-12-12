@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -27,11 +28,17 @@ class ApiClient {
   /// Set by the auth controller.
   void Function()? onUnauthorized;
 
+  Future<String?> token() => _tokens.read();
+
   Future<Object?> publicCall(String method, String path, {Object? body, Map<String, Object?>? query}) =>
       _send(method, path, body: body, query: query, authenticated: false);
 
   Future<Object?> privateCall(String method, String path, {Object? body, Map<String, Object?>? query}) =>
       _send(method, path, body: body, query: query, authenticated: true);
+
+  /// A private call whose answer is a file (audio) instead of JSON.
+  Future<Uint8List> privateBytes(String method, String path, {Object? body}) async =>
+      await _send(method, path, body: body, authenticated: true, bytes: true) as Uint8List;
 
   Uri _uri(String path, Map<String, Object?>? query) {
     final root = baseUrl.replaceFirst(RegExp(r'/+$'), '');
@@ -48,6 +55,7 @@ class ApiClient {
     required bool authenticated,
     Object? body,
     Map<String, Object?>? query,
+    bool bytes = false,
   }) async {
     final headers = <String, String>{'Accept': 'application/json'};
     if (body != null) headers['Content-Type'] = 'application/json';
@@ -75,6 +83,8 @@ class ApiClient {
     }
 
     if (response.statusCode == 204) return null;
+
+    if (bytes && response.statusCode >= 200 && response.statusCode < 300) return response.bodyBytes;
 
     final payload = _decode(response);
     if (response.statusCode >= 200 && response.statusCode < 300) return payload;

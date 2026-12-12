@@ -13,8 +13,12 @@ import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/data/models/crop_cycle.dart';
 import 'package:brihi/data/models/land.dart';
+import 'package:brihi/features/calendar/calendar_tab.dart';
 import 'package:brihi/features/crops/crops_tab.dart';
 import 'package:brihi/features/fertilizer/fertilizer_tab.dart';
+import 'package:brihi/features/field/disease_tab.dart';
+import 'package:brihi/features/field/farm_tab.dart';
+import 'package:brihi/features/field/satellite_tab.dart';
 import 'package:brihi/features/history/advice_history_tab.dart';
 import 'package:brihi/features/irrigation/irrigation_tab.dart';
 import 'package:brihi/features/lands/overview_tab.dart';
@@ -25,10 +29,24 @@ import 'package:brihi/shared/widgets/confirm_dialog.dart';
 import 'package:brihi/shared/widgets/states.dart';
 import 'package:brihi/shared/widgets/toast.dart';
 
-const _tabNames = ['overview', 'crops', 'irrigation', 'fertilizer', 'variety', 'history'];
+const _tabNames = ['overview', 'calendar', 'crops', 'irrigation', 'fertilizer', 'disease', 'farm', 'satellite', 'variety', 'history'];
+const _tabIcons = {
+  'overview': Icons.dashboard_rounded,
+  'calendar': Icons.event_note_rounded,
+  'crops': Icons.agriculture_rounded,
+  'irrigation': Icons.water_drop_rounded,
+  'fertilizer': Icons.science_rounded,
+  'disease': Icons.health_and_safety_rounded,
+  'farm': Icons.account_balance_wallet_rounded,
+  'satellite': Icons.satellite_alt_rounded,
+  'variety': Icons.spa_rounded,
+  'history': Icons.history_rounded,
+};
 
 abstract final class LandTab {
-  static const crops = 1;
+  static const crops = 2;
+  static const irrigation = 3;
+  static const fertilizer = 4;
 }
 
 class LandDetailScreen extends StatefulWidget {
@@ -107,12 +125,13 @@ class _LandDetailScreenState extends State<LandDetailScreen> with SingleTickerPr
             title: Text(land?.name ?? ''),
             actions: [
               if (land != null) ...[
-                IconButton(
+                IconButton.filledTonal(
                   tooltip: i18n.t('nav.chat'),
-                  icon: const Icon(Icons.chat_bubble_outline),
+                  icon: const Icon(Icons.mic_rounded),
                   onPressed: () => context.go(Routes.chatAbout(land.id)),
                 ),
                 PopupMenuButton<String>(
+                  icon: const Icon(Icons.more_vert_rounded),
                   onSelected: (value) => value == 'edit' ? _edit(land) : _delete(land),
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'edit', child: Text(i18n.t('common.edit'))),
@@ -126,12 +145,30 @@ class _LandDetailScreenState extends State<LandDetailScreen> with SingleTickerPr
             ],
             bottom: land == null
                 ? null
-                : TabBar(
-                    controller: _tabs,
-                    isScrollable: true,
-                    tabs: [
-                      for (final name in _tabNames) Tab(text: i18n.t('lands.detail.$name')),
-                    ],
+                : PreferredSize(
+                    preferredSize: const Size.fromHeight(56),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: TabBar(
+                        controller: _tabs,
+                        isScrollable: true,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        tabs: [
+                          for (final name in _tabNames)
+                            Tab(
+                              height: 40,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(_tabIcons[name], size: 18),
+                                  const SizedBox(width: 6),
+                                  Text(i18n.t('lands.detail.$name')),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
           ),
           body: land == null ? _placeholder() : _content(land),
@@ -182,6 +219,13 @@ class _LandDetailScreenState extends State<LandDetailScreen> with SingleTickerPr
                 controller: _tabs,
                 children: [
                   OverviewTab(land: land, active: active, onEdit: () => _edit(land)),
+                  CalendarTab(
+                    key: ValueKey(active?.id),
+                    land: land,
+                    onGoToCrops: () => _tabs.animateTo(LandTab.crops),
+                    onGoToIrrigation: () => _tabs.animateTo(LandTab.irrigation),
+                    onGoToFertilizer: () => _tabs.animateTo(LandTab.fertilizer),
+                  ),
                   CropsTab(land: land, cycles: _cycles),
                   IrrigationTab(
                     land: land,
@@ -190,6 +234,9 @@ class _LandDetailScreenState extends State<LandDetailScreen> with SingleTickerPr
                     onGoToCrops: () => _tabs.animateTo(LandTab.crops),
                   ),
                   FertilizerTab(land: land, active: active),
+                  DiseaseTab(land: land),
+                  FarmTab(land: land),
+                  SatelliteTab(land: land),
                   VarietyTab(land: land),
                   AdviceHistoryTab(landId: land.id),
                 ],

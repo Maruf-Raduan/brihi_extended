@@ -378,3 +378,154 @@ export interface Health {
   status: string;
   version: string;
 }
+
+export type CalendarNote = "light_soil_k" | "baman_max_tillering" | "partial_soil_test" | "short_duration" | "see_fertilizer_tab" | "other_nutrients";
+
+export interface CalendarEvent {
+  key: "basal" | "urea_2" | "urea_3" | "stop_irrigation" | "harvest";
+  date_from: string | null;
+  date_to: string | null;
+  estimated: boolean;
+  source_page: string | null;
+  products: { product: string; kg_min: number; kg_max: number }[];
+  notes: CalendarNote[];
+}
+
+export interface CropCalendar {
+  land_id: string;
+  on: string;
+  cycle: { id: string; season: Season; establishment: CropCycle["establishment"]; variety_name: string | null; variety_name_bn: string | null } | null;
+  crop_day: number | null;
+  events: CalendarEvent[];
+  notes: CalendarNote[];
+}
+
+export type FieldState = "water" | "bare" | "dense" | "growing" | "falling" | "some";
+
+export type FieldRisk = "flood" | "waterlogging" | "decline";
+
+export interface SatellitePoint {
+  risks: FieldRisk[];
+  state: FieldState;
+  date: string;
+  ndvi: number;
+  ndwi: number;
+  image: string;
+  ndvi_image: string;
+}
+
+export interface SatelliteObservation {
+  land_id: string;
+  side_m: number;
+  context_m: number;
+  status: "ok" | "old" | "no_data";
+  behind: boolean | null;
+  neighbour_ndvi: number | null;
+  inspect: boolean | null;
+  risks: FieldRisk[];
+  points: SatellitePoint[];
+  periods: { state: FieldState; from: string; to: string }[];
+}
+
+export type DiseaseKey = "blast" | "brown_spot" | "bacterial_blight" | "sheath_blight" | "tungro" | "healthy" | "unsure";
+
+export type SpotLevel = "g" | "y" | "r";
+export type LeafSign = "spot" | "burn" | "yellow" | "bug";
+
+export interface DiseaseReport {
+  id: string;
+  parent_id: string | null;
+  disease: DiseaseKey;
+  confidence: "high" | "medium" | "low";
+  seen: string;
+  change: "better" | "same" | "worse" | "unclear" | null;
+  action: "follow_up" | "see_officer" | "none";
+  follow_up_on: string | null;
+  image: string | null;
+  created_at: string;
+  spots: SpotLevel[] | null;
+  sign: LeafSign | null;
+  spread: "none" | "one" | "some" | "most" | null;
+  advice: { bn: string[]; en: string[]; page: string; url: string } | null;
+}
+
+export interface DiseaseFollowUp {
+  report_id: string;
+  land_id: string;
+  land_name: string;
+  disease: DiseaseKey;
+  follow_up_on: string;
+}
+
+// ---- farm money records -----------------------------------------------------------------------------------
+export type FarmKind = "expense" | "income" | "harvest";
+export type FarmCategory = "seed" | "fertilizer" | "pesticide" | "irrigation" | "labor" | "land_prep" | "transport" | "other";
+
+export interface FarmRow {
+  kind: FarmKind;
+  category: FarmCategory | null;
+  item: string;
+  entry_date: string | null;
+  qty_kg: number | null;
+  amount_bdt: number | null;
+}
+
+export interface FarmEntry extends FarmRow {
+  id: string;
+  season: Season;
+  year: number;
+  source: "manual" | "memo";
+}
+
+export interface FarmSeason {
+  season: Season;
+  year: number;
+  cost: number | null;
+  by_category: Partial<Record<FarmCategory, number>>;
+  harvest_kg: number | null;
+  revenue: number | null;
+  profit: number | null;
+  cost_per_kg: number | null;
+  cost_per_decimal: number | null;
+}
+
+export interface ShapEffect {
+  factor: "usual" | "season" | "area" | "history_count" | "spending_level" | "own_trend" | "month" | "ahead";
+  pct: number;
+}
+
+export interface FarmForecast {
+  why: { start: number; start_is_own: boolean; effects: ShapEffect[] };
+  season: Season;
+  year: number;
+  total: { low: number; expected: number; high: number };
+  by_category: Record<FarmCategory, number>;
+  own_average: number | null;
+  seasons_used: number;
+  confidence: "medium" | "low";
+  synthetic: boolean;
+}
+
+// ---- selling paddy -----------------------------------------------------------------------------------------
+export interface RicePrices {
+  until: string; // YYYY-MM
+  history: { month: string; taka_per_kg: number }[];
+}
+
+export interface SellAdvice {
+  why: ShapEffect[] | null;
+  months: number;
+  needed: number;
+  later: { low: number; expected: number; high: number } | null;
+  verdict: "sell" | "keep" | "unsure" | "no_model";
+  cost_per_maund: number | null;
+  margin_now: number | null;
+}
+
+// ---- home screen weather -----------------------------------------------------------------------------------
+export type WeatherWarning = "storm" | "heavy_rain" | "strong_wind" | "heat" | "cold";
+
+export interface WeatherOutlook {
+  now: { temperature: number; humidity: number; rain_mm: number; wind_kmh: number; code: number };
+  days: { date: string; code: number; t_max: number; t_min: number; rain_mm: number; rain_chance: number; gust_kmh: number; warnings: WeatherWarning[] }[];
+}

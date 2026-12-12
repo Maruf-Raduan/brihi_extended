@@ -31,54 +31,56 @@ class LandCard extends StatelessWidget {
       child: InkWell(
         onTap: () => context.push(Routes.land(land.id)),
         child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
+          padding: const EdgeInsets.all(14),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: context.scheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(Icons.grass_rounded, color: context.scheme.onPrimaryContainer),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      land.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${i18n.n(land.areaDecimal, 2)} ${i18n.t('unit.decimal')}'
+                      '${land.landType == null ? '' : ' · ${i18n.t(land.landType!.labelKey)}'}',
+                      style: muted,
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
                       children: [
-                        Text(
-                          land.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${i18n.n(land.areaDecimal, 2)} ${i18n.t('unit.decimal')}'
-                          '${land.landType == null ? '' : ' · ${i18n.t(land.landType!.labelKey)}'}',
-                          style: muted,
-                        ),
+                        AezBadge(aezNo: land.aezNo, status: land.aezStatus),
+                        if (active != null)
+                          AppBadge(
+                            '${i18n.t(active.season.labelKey)}${varietyName == null ? '' : ' · $varietyName'}',
+                            tone: BadgeTone.success,
+                          )
+                        else
+                          AppBadge(i18n.t('dash.noActiveCrop'), tone: BadgeTone.outline),
                       ],
                     ),
-                  ),
-                  CircleAvatar(
-                    backgroundColor: context.brihi.accent,
-                    child: Icon(Icons.grass, color: context.scheme.primary),
-                  ),
-                ],
+                    if (startDate != null) ...[const SizedBox(height: 6), Text(startDate, style: muted)],
+                  ],
+                ),
               ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  AezBadge(aezNo: land.aezNo, status: land.aezStatus),
-                  if (active != null)
-                    AppBadge(
-                      '${i18n.t(active.season.labelKey)}${varietyName == null ? '' : ' · $varietyName'}',
-                      tone: BadgeTone.success,
-                    )
-                  else
-                    AppBadge(i18n.t('dash.noActiveCrop'), tone: BadgeTone.outline),
-                ],
-              ),
-              if (startDate != null) ...[const SizedBox(height: 8), Text(startDate, style: muted)],
+              Icon(Icons.chevron_right_rounded, color: context.brihi.mutedForeground),
             ],
           ),
         ),

@@ -1,0 +1,8 @@
+{
+  "data": "synthetic",
+  "train_rows": 172800,
+  "test_rows": 43200,
+  "median_abs_pct_error": 12.7,
+  "baseline_median_abs_pct_error": 15.5,
+  "inside_low_high": 0.795
+}

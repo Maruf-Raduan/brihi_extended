@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:brihi/data/models/land.dart';
@@ -12,10 +13,13 @@ import 'package:brihi/features/lands/lands_screen.dart';
 import 'package:brihi/features/reference/reference_screen.dart';
 import 'package:brihi/features/settings/settings_screen.dart';
 import 'package:brihi/features/shell/app_shell.dart';
-import 'package:brihi/features/shell/splash_screen.dart';
+import 'package:brihi/features/intro/intro_state.dart';
+import 'package:brihi/features/intro/onboarding_screen.dart';
+import 'package:brihi/features/intro/splash_screen.dart';
 
 abstract final class Routes {
   static const splash = '/splash';
+  static const welcome = '/welcome';
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
@@ -32,22 +36,28 @@ abstract final class Routes {
 
 const _authPages = {Routes.login, Routes.register};
 
-GoRouter buildRouter(AuthController auth) => GoRouter(
+GoRouter buildRouter(AuthController auth, IntroState intro) => GoRouter(
       initialLocation: Routes.home,
-      refreshListenable: auth,
+      refreshListenable: Listenable.merge([auth, intro]),
       redirect: (context, state) {
         final location = state.matchedLocation;
+        if (!intro.splashDone || auth.status == AuthStatus.loading) {
+          return location == Routes.splash ? null : Routes.splash;
+        }
         switch (auth.status) {
           case AuthStatus.loading:
-            return location == Routes.splash ? null : Routes.splash;
+            return null;
           case AuthStatus.anonymous:
+            if (!intro.onboarded) return location == Routes.welcome ? null : Routes.welcome;
             return _authPages.contains(location) ? null : Routes.login;
           case AuthStatus.authenticated:
-            return _authPages.contains(location) || location == Routes.splash ? Routes.home : null;
+            final entry = _authPages.contains(location) || location == Routes.splash || location == Routes.welcome;
+            return entry ? Routes.home : null;
         }
       },
       routes: [
         GoRoute(path: Routes.splash, builder: (_, __) => const SplashScreen()),
+        GoRoute(path: Routes.welcome, builder: (_, __) => const OnboardingScreen()),
         GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
         GoRoute(path: Routes.register, builder: (_, __) => const RegisterScreen()),
         StatefulShellRoute.indexedStack(
@@ -61,10 +71,10 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
                 builder: (_, state) => ChatScreen(initialLandId: state.uri.queryParameters['land']),
               ),
             ]),
-            StatefulShellBranch(routes: [GoRoute(path: Routes.reference, builder: (_, __) => const ReferenceScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: Routes.settings, builder: (_, __) => const SettingsScreen())]),
           ],
         ),
+        GoRoute(path: Routes.reference, builder: (_, __) => const ReferenceScreen()),
         GoRoute(path: Routes.newLand, builder: (_, __) => const LandFormScreen()),
         GoRoute(
           path: '/lands/:id',

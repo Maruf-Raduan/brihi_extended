@@ -2,7 +2,7 @@ from datetime import date
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Season = Literal["Aus", "Aman", "Boro"]
 
@@ -121,7 +121,57 @@ class FertilizerAdviceIn(BaseModel):
     aman_type: Literal["T.Aman", "B.Aman"] = "T.Aman"
 
 
+class SpeechIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+
+
+class DiseaseIn(BaseModel):
+    spots: list[Literal["g", "y", "r"]] = Field(min_length=5, max_length=5)  # fine, some plants, many plants
+    sign: Literal["spot", "burn", "yellow", "bug"] | None = None
+    image: str | None = Field(default=None, max_length=6_000_000)  # base64 JPEG/PNG/WEBP; needed when a spot is not fine
+    parent_id: UUID | None = None  # the report this walk follows up
+
+
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: UUID | None = None
     land_id: UUID | None = None
+
+
+class FarmRowIn(BaseModel):
+    kind: Literal["expense", "income", "harvest"]
+    category: Literal["seed", "fertilizer", "pesticide", "irrigation", "labor", "land_prep", "transport", "other"] | None = None
+    item: str = Field(default="", max_length=200)
+    entry_date: date | None = None
+    qty_kg: float | None = Field(default=None, ge=0, le=1e7)
+    amount_bdt: float | None = Field(default=None, ge=0, le=1e9)
+
+    @model_validator(mode="after")
+    def complete(self):
+        if self.kind == "expense" and not self.category:
+            raise ValueError("an expense needs a category")
+        if self.kind == "harvest" and self.qty_kg is None:
+            raise ValueError("a harvest needs kilograms")
+        if self.kind != "harvest" and self.amount_bdt is None:
+            raise ValueError("money rows need an amount")
+        return self
+
+
+class FarmEntriesIn(BaseModel):
+    season: Season
+    year: int = Field(ge=2000, le=2100)
+    source: Literal["manual", "memo"]
+    entries: list[FarmRowIn] = Field(min_length=1, max_length=100)
+
+
+class MemoIn(BaseModel):
+    year: int = Field(ge=2000, le=2100)
+    text: str = Field(default="", max_length=4000)
+    file: str | None = Field(default=None, max_length=11_000_000)  # base64 photo, PDF or voice note
+    mime: str | None = Field(default=None, pattern=r"^(image/(jpeg|png|webp)|application/pdf|audio/[\w.+-]+)(;.*)?$")
+
+    @model_validator(mode="after")
+    def something(self):
+        if not (self.text.strip() or (self.file and self.mime)):
+            raise ValueError("send a note or a file")
+        return self

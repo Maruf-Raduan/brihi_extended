@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/shared/widgets/brand.dart';
 
-/// Shared frame of the sign-in and register screens: brand header, language switch, title and form.
+/// Shared frame of the sign-in and register screens: a field photo on top, the form on a sheet over it.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({super.key, required this.title, required this.subtitle, required this.children});
 
@@ -14,70 +13,77 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final i18n = context.i18n;
+    final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: 230 + top,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Brand(), LangToggle()],
+                  Image.asset('assets/images/brand_hero.jpg', fit: BoxFit.cover),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x99052E16), Color(0x33052E16), Color(0xE6052E16)],
+                        stops: [0, 0.45, 1],
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 28),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: AspectRatio(
-                      aspectRatio: 16 / 9,
-                      child: Stack(
-                        fit: StackFit.expand,
+                  Positioned(
+                    top: top + 12,
+                    left: 16,
+                    right: 16,
+                    child: Row(
+                      children: [
+                        const Logo(size: 38),
+                        const Spacer(),
+                        Theme(
+                          data: Theme.of(context).copyWith(
+                            colorScheme: Theme.of(context).colorScheme.copyWith(onSurface: Colors.white),
+                          ),
+                          child: const LangToggle(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Transform.translate(
+              offset: const Offset(0, -24),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                ),
+                padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
+                child: SafeArea(
+                  top: false,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 440),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Image.asset('assets/images/brand_hero.jpg', fit: BoxFit.cover),
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.center,
-                                colors: [BrihiPalette.leafDeep.withValues(alpha: 0.75), Colors.transparent],
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: 16,
-                            right: 16,
-                            bottom: 14,
-                            child: Text(
-                              i18n.t('landing.heroTitle'),
-                              style: const TextStyle(
-                                color: Color(0xFFFFF4CF),
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                height: 1.25,
-                              ),
-                            ),
-                          ),
+                          Text(title, style: context.textStyles.headlineSmall),
+                          const SizedBox(height: 4),
+                          Text(subtitle, style: TextStyle(color: context.brihi.mutedForeground)),
+                          const SizedBox(height: 24),
+                          ...children,
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  Text(
-                    title,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: context.scheme.primary),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(subtitle, style: TextStyle(color: context.brihi.mutedForeground)),
-                  const SizedBox(height: 20),
-                  ...children,
-                ],
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

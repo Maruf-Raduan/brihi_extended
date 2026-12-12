@@ -26,6 +26,7 @@ services:
     environment:
       DATABASE_URL: postgresql://agri:${POSTGRES_PASSWORD:-agri}@db:5432/agri
       CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      SEED_DEMO: ${SEED_DEMO:-1}
     expose:
       - "8000"
     depends_on:

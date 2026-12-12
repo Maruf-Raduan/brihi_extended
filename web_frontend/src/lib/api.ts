@@ -22,6 +22,8 @@ export interface CallOptions {
   query?: Record<string, QueryValue>;
   signal?: AbortSignal;
   headers?: Record<string, string>;
+  /** Read a successful response as a file (audio) instead of JSON. */
+  blob?: boolean;
 }
 
 /** The backend's error `detail` is either a string or a list of validation problems. */
@@ -111,6 +113,8 @@ async function request<T>(path: string, opts: CallOptions, authenticated: boolea
   }
 
   if (res.status === 204) return undefined as T;
+
+  if (res.ok && opts.blob) return (await res.blob()) as T;
 
   let payload: unknown = null;
   const text = await res.text();

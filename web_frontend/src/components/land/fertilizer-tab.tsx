@@ -8,7 +8,7 @@ import { Field } from "@/components/app/field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -113,7 +113,6 @@ function AdviceForm({ land, active, advice, setAdvice }: { land: Land; active: C
     <Card>
       <CardHeader>
         <CardTitle className="text-lg">{t("fert.title")}</CardTitle>
-        <CardDescription>{t("fert.sub")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5">
         <form onSubmit={run} className="grid gap-4 sm:grid-cols-2" noValidate>
@@ -159,7 +158,6 @@ function AdviceForm({ land, active, advice, setAdvice }: { land: Land; active: C
                 <label htmlFor="fe-soil" className="text-sm font-bold">
                   {t("fert.haveSoilTest")}
                 </label>
-                <p className="text-xs text-muted-foreground">{t("fert.soilTestHint")}</p>
               </div>
               <Switch id="fe-soil" checked={useSoil} onCheckedChange={setUseSoil} />
             </div>
@@ -222,7 +220,6 @@ function AdviceResult({ advice }: { advice: FertilizerAdvice }) {
                 </Badge>
               ))}
             </p>
-            <p className="mt-2 text-xs">{t("fert.appliedNote")}</p>
           </AlertDescription>
         </Alert>
       ) : null}
@@ -242,7 +239,6 @@ function AdviceResult({ advice }: { advice: FertilizerAdvice }) {
             <div className="border-b px-4 py-2 text-sm">
               <span className="font-semibold">{t("fert.patterns")}:</span>{" "}
               {opt.patterns.map((p) => patternLabel(p, lang)).join(" / ")}
-              {opt.patterns.length > 1 ? <p className="text-xs text-muted-foreground">{t("fert.patternsSame")}</p> : null}
             </div>
           ) : null}
           <div className="overflow-x-auto p-2">
@@ -281,9 +277,6 @@ function AdviceResult({ advice }: { advice: FertilizerAdvice }) {
           ) : null}
         </section>
       ))}
-      <p className="text-xs text-muted-foreground">
-        {advice.source} · {t("common.engine")} {advice.engine_version}
-      </p>
     </div>
   );
 }
@@ -399,7 +392,6 @@ function LogForm({ land, onSaved }: { land: Land; onSaved: () => void }) {
     <Card>
       <CardHeader>
         <CardTitle>{t("fert.log.title")}</CardTitle>
-        <CardDescription>{t("fert.log.nutrientsHint")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2" noValidate>

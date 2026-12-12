@@ -103,6 +103,7 @@ Nutrient kg → product kg with Appendix 10 factors (p.220). Book page = PDF pag
 | A8 | Rs/Rso is capped at 1.0 (FAO-56 rule, not in the project guide) → up to ~0.3 mm/day difference from the older repo ET₀ on very clear days. ET₀ vs Open-Meteo: MAE ≈ 0.25 mm/day. |
 | A9 | Fertilizer: Appendix 9 organic-manure adjustment is **not** applied. |
 | A10 | Weather comes from Open-Meteo (grid ≈ 3–5 km from the field). |
+| A11 | Crop calendar: panicle initiation is taken as harvest − 65 days (≈35 days reproductive + 30 days ripening). **Not checked against a source.** The urea split dates derived from it are marked `estimated`; FRG-2024 p.72 gives the splits by growth stage, not by day. |
 
 ## 8. Open items
 | # | Item |
@@ -129,6 +130,7 @@ uv run pytest                   # needs Postgres; uses database agri_test (wiped
 ```
 
 ## 10. Changelog
+* **0.5.0** – Crop calendar for the active cycle: basal fertilizer, urea splits, stop-irrigation date and harvest (`domain/calendar.py`, `services/calendar.py`, `GET /lands/{id}/calendar`, agent tool `get_crop_calendar`), a Calendar tab on web and Android, and Android local reminders (07:00, off by default). Estimated dates are labelled (assumption A11).
 * **0.4.11** – Data wording: the FRG-2024 limitation L08 (Chapter 8 transcription) now reads "Rows were typed from the page images"; same text in the limitations table, its build script, docs/frg/LIMITATIONS.md, the knowledge base and the retrieval label pool. The database seed and the knowledge base pick it up on the next start (checksums change). No behaviour change.
 * **0.4.10** – Irrigation: a tube reading dated the asked day now decides that day's advice (pipe at or past the trigger: irrigate to the target from the reading; above it: no irrigation). Before, the day was computed from the replayed start state, which after weeks without records was far below anything real, and the reading also switched off the safety limit (AWS 2026-10-23: 175 mm advised after a same-day reading). The limit is now skipped only for amounts computed from a reading. A reading still sets the end-of-day state for the following days. Web and mobile show soil names in Bangla in Bangla mode. 93 tests.
 * **0.4.9** – Irrigation: when the latest tube reading (yesterday's) is still above the irrigation trigger, today's advice is 'do not irrigate yet, read the pipe again', even if today's losses would take the field past the trigger by evening (BRRI: irrigate when the pipe shows 15 cm; the old look-ahead said 'irrigate now' with the pipe at 12 cm in 4 farmer-question answers). Readings at or past the trigger still irrigate to the target. Without a reading the model look-ahead is unchanged, so the simulations are unaffected. Bangla in web/mobile. 92 tests.

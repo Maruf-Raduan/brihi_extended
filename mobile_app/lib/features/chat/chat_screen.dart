@@ -7,9 +7,11 @@ import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/network/api_exception.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/core/utils/helpers.dart';
+import 'package:brihi/core/voice/voice.dart';
 import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/data/models/chat.dart';
+import 'package:brihi/features/chat/call_screen.dart';
 import 'package:brihi/features/chat/chat_bubble.dart';
 import 'package:brihi/features/chat/chat_history_sheet.dart';
 import 'package:brihi/features/chat/land_picker.dart';
@@ -33,6 +35,7 @@ class _ChatScreenState extends State<ChatScreen> {
   late final Resource<List<ChatSession>> _sessions = Resource(_api.listChatSessions);
   final _input = TextEditingController();
   final _scroll = ScrollController();
+  late final Voice _voice = Voice(_api.chatSpeech);
 
   String? _landId;
   String? _sessionId;
@@ -61,6 +64,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _sessions.dispose();
     _input.dispose();
     _scroll.dispose();
+    _voice.dispose();
     super.dispose();
   }
 
@@ -79,6 +83,19 @@ class _ChatScreenState extends State<ChatScreen> {
   String _errorMessage(Object e) {
     final i18n = context.i18nRead;
     return errorText(e, networkMessage: i18n.t('common.networkError'), fallback: i18n.t('common.somethingWrong'));
+  }
+
+  /// After a voice call, the conversation it saved is shown as text.
+  Future<void> _call() async {
+    String? session;
+    await CallScreen.open(context, landId: _landId, sessionId: _sessionId, onSession: (id) => session = id);
+    if (session == null || !mounted) return;
+    try {
+      final found = (await _api.listChatSessions()).where((x) => x.id == session).firstOrNull;
+      if (found != null && mounted) await _openSession(found);
+    } catch (_) {
+      // the call itself worked; the transcript shows up in the history later
+    }
   }
 
   void _newChat() => setState(() {
@@ -105,7 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<void> _send(String text) async {
     final message = text.trim();
-    if (message.isEmpty || _busy) return;
+    if (message.isEmpty || _busy || _voice.listening) return;
     setState(() {
       _error = null;
       _busy = true;
@@ -138,6 +155,23 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
+  Future<void> _toggleMic() async {
+    final i18n = context.i18nRead;
+    final ok = await _voice.toggleListening(
+      bangla: i18n.isBangla,
+      onText: (text) {
+        if (mounted) setState(() => _input.text = text);
+      },
+    );
+    if (mounted) setState(() => _error = ok ? null : i18n.t('chat.voiceFailed'));
+  }
+
+  Future<void> _toggleListen(String text) async {
+    final i18n = context.i18nRead;
+    final ok = await _voice.toggleSpeaking(text);
+    if (mounted) setState(() => _error = ok ? null : i18n.t('chat.listenFailed'));
+  }
+
   Future<void> _showHistory() async {
     final picked = await showChatHistorySheet(context, sessions: _sessions, currentId: _sessionId);
     if (picked != null) unawaited(_openSession(picked));
@@ -151,6 +185,7 @@ class _ChatScreenState extends State<ChatScreen> {
       appBar: AppBar(
         title: Text(i18n.t('chat.title')),
         actions: [
+          IconButton.filledTonal(tooltip: i18n.t('call.start'), icon: const Icon(Icons.call_rounded), onPressed: _call),
           IconButton(tooltip: i18n.t('chat.history'), icon: const Icon(Icons.history), onPressed: _showHistory),
           IconButton(tooltip: i18n.t('chat.new'), icon: const Icon(Icons.add_comment_outlined), onPressed: _newChat),
         ],
@@ -165,7 +200,7 @@ class _ChatScreenState extends State<ChatScreen> {
               onChanged: _sessionId != null ? null : (id) => setState(() => _landId = id),
             ),
           ),
-          Expanded(child: _messages(i18n)),
+          Expanded(child: ListenableBuilder(listenable: _voice, builder: (_, __) => _messages(i18n))),
           if (_unavailable)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -176,7 +211,7 @@ class _ChatScreenState extends State<ChatScreen> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Notice(tone: NoticeTone.error, message: _error),
             ),
-          _composer(i18n),
+          ListenableBuilder(listenable: _voice, builder: (_, __) => _composer(i18n)),
         ],
       ),
     );
@@ -188,7 +223,14 @@ class _ChatScreenState extends State<ChatScreen> {
       controller: _scroll,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       children: [
-        for (final bubble in _bubbles) ...[ChatBubble(data: bubble), const SizedBox(height: 12)],
+        for (final bubble in _bubbles) ...[
+          ChatBubble(
+            data: bubble,
+            speaking: _voice.speaking == bubble.text,
+            onListen: bubble.fromUser ? null : () => _toggleListen(bubble.text),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (_busy)
           Row(
             children: [
@@ -220,9 +262,15 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               ),
               const SizedBox(width: 8),
+              IconButton.outlined(
+                tooltip: i18n.t(_voice.listening ? 'chat.stopMic' : 'chat.mic'),
+                onPressed: _busy ? null : _toggleMic,
+                icon: Icon(_voice.listening ? Icons.stop : Icons.mic),
+              ),
+              const SizedBox(width: 4),
               IconButton.filled(
                 tooltip: i18n.t('chat.send'),
-                onPressed: _busy || _input.text.trim().isEmpty ? null : () => _send(_input.text),
+                onPressed: _busy || _voice.listening || _input.text.trim().isEmpty ? null : () => _send(_input.text),
                 icon: const Icon(Icons.send),
               ),
             ],

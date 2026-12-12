@@ -11,6 +11,7 @@ from psycopg.types.json import Jsonb
 from agri import __version__
 from agri.clock import bd_today
 from agri.domain import water_balance as wb
+from agri.domain.calendar import STOP_BEFORE_HARVEST_DAYS, STOP_BEFORE_HARVEST_DEFAULT, harvest_date
 from agri.domain.et0 import et0 as calc_et0
 from agri.domain.kc import KcStages, kc_for_day
 from agri.services.errors import NotFound, Unprocessable
@@ -23,9 +24,6 @@ PROTOCOL_ID = "awd_brri"
 ESTABLISH_DAYS = 15
 PONDED_TRIGGER_MM = 20.0
 PONDED_TARGET_MM = 40.0
-# BRRI AWD factsheet p.7.6: stop irrigation 2 weeks before harvest (Boro: 15 days) and let the field dry
-STOP_BEFORE_HARVEST_DAYS = {"Boro": 15}
-STOP_BEFORE_HARVEST_DEFAULT = 14
 RULES = {
     "establishment": f"first {ESTABLISH_DAYS} days after transplanting: keep 2-4 cm of standing water; irrigate when it falls below 2 cm (BRRI AWD factsheet p.7.6)",
     "flowering": "flowering: keep 2-4 cm of standing water for about two weeks; do not let the field dry (BRRI AWD factsheet p.7.6)",
@@ -122,9 +120,7 @@ def irrigation_advice(conn, land_id: UUID, on: date, provider: WeatherProvider, 
         warnings.append("advice assumes the crop is not flowering; from flowering keep 2-4 cm of standing water (ask again saying the crop is flowering)")
     transplanted = cyc["establishment"] == "transplanted" and cyc["transplanting_date"] is not None
     # expected harvest: the crop's own date, else seeding + BRRI duration (BRRI durations count from seeding)
-    harvest = cyc["expected_harvest_date"]
-    if harvest is None and cyc["sowing_date"] and var["maturity_days"]:
-        harvest = cyc["sowing_date"] + timedelta(days=int(var["maturity_days"]))
+    harvest = harvest_date(cyc["expected_harvest_date"], cyc["sowing_date"], var["maturity_days"])
     stop_from = None if harvest is None else         harvest - timedelta(days=STOP_BEFORE_HARVEST_DAYS.get(cyc["season"], STOP_BEFORE_HARVEST_DEFAULT))
 
     def phase(day: date) -> str:

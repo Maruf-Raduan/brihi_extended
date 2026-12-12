@@ -1,10 +1,11 @@
 """All REST endpoints (plain SQL via psycopg)."""
+import base64
 import logging
 from datetime import date
 from uuid import UUID
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from agri.api import schemas as S
 from agri.api.deps import current_user, get_agent, get_conn, get_weather, owned_land
@@ -12,8 +13,15 @@ from agri.clock import bd_today
 from agri.domain import aez as aezmod
 from agri.domain import fertilizer as F
 from agri.security import create_token, hash_password, verify_password
+from agri.services import calendar as cal_svc
+from agri.services import disease as disease_svc
+from agri.services import farm as farm_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
+from agri.services import market as market_svc
+from agri.services import outlook as outlook_svc
+from agri.services import satellite as sat_svc
+from agri.services import speech
 from agri.services import variety as var_svc
 from agri.services.errors import NotFound, Unprocessable
 
@@ -180,6 +188,11 @@ def _active_cycle_id(conn, land_id):
     return r["id"] if r else None
 
 
+@router.get("/lands/{land_id}/calendar", tags=["crop cycles"])
+def crop_calendar(on: date | None = None, land=Depends(owned_land), conn=Depends(get_conn)):
+    return _wrap(cal_svc.crop_calendar, conn, land["id"], on or bd_today())
+
+
 # ---- irrigation history -------------------------------------------------------------------------------------
 @router.post("/lands/{land_id}/irrigation-logs", status_code=201, tags=["history"])
 def add_irrigation(body: S.IrrigationLogIn, land=Depends(owned_land), conn=Depends(get_conn)):
@@ -307,6 +320,46 @@ def chat(body: S.ChatIn, user=Depends(current_user), conn=Depends(get_conn), age
         raise HTTPException(502, f"chat model unreachable: {type(e).__name__}")
 
 
+@router.get("/lands/{land_id}/satellite", tags=["satellite"])
+def satellite(land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return sat_svc.land_observation(conn, land, bd_today())
+    except Exception as e:  # the public service is outside our control
+        log.exception("satellite fetch failed")
+        raise HTTPException(502, f"satellite service unreachable: {type(e).__name__}")
+
+
+@router.post("/lands/{land_id}/disease", status_code=201, tags=["disease"])
+def diagnose_disease(body: S.DiseaseIn, land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return _wrap(disease_svc.diagnose, conn, land["id"], body.spots, body.sign, body.image, body.parent_id, bd_today())
+    except HTTPException:
+        raise
+    except Exception as e:  # no key, quota used up or provider failure
+        log.exception("leaf diagnosis failed")
+        raise HTTPException(502, f"image model unreachable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/disease", tags=["disease"])
+def disease_reports(land=Depends(owned_land), conn=Depends(get_conn)):
+    return disease_svc.reports(conn, land["id"])
+
+
+@router.get("/disease/follow-ups", tags=["disease"])
+def disease_follow_ups(user=Depends(current_user), conn=Depends(get_conn)):
+    return disease_svc.due_follow_ups(conn, user["id"], bd_today())
+
+
+@router.post("/chat/speech", tags=["chat"])
+def chat_speech(body: S.SpeechIn, user=Depends(current_user)):
+    try:
+        audio = speech.synthesize(body.text)
+    except Exception as e:  # no key, quota used up or provider failure
+        log.exception("speech synthesis failed")
+        raise HTTPException(502, f"speech model unreachable: {type(e).__name__}")
+    return Response(audio, media_type="audio/wav")
+
+
 @router.get("/chat/sessions", tags=["chat"])
 def chat_sessions(user=Depends(current_user), conn=Depends(get_conn)):
     return conn.execute("select * from chat_sessions where user_id=%s order by created_at desc limit 50", (user["id"],)).fetchall()
@@ -317,3 +370,66 @@ def chat_messages(session_id: UUID, user=Depends(current_user), conn=Depends(get
     if not conn.execute("select 1 from chat_sessions where id=%s and user_id=%s", (session_id, user["id"])).fetchone():
         raise HTTPException(404, "chat session not found")
     return conn.execute("select id, role, content, tool_calls, created_at from chat_messages where session_id=%s order by id", (session_id,)).fetchall()
+
+
+# ---- farm money records ------------------------------------------------------------------------------------
+@router.get("/lands/{land_id}/farm", tags=["farm"])
+def farm_records(land=Depends(owned_land), conn=Depends(get_conn)):
+    rows = farm_svc.entries(conn, land["id"])
+    return {"entries": rows, "seasons": farm_svc.seasons(rows, float(land["area_decimal"]))}
+
+
+@router.post("/lands/{land_id}/farm/entries", status_code=201, tags=["farm"])
+def add_farm_entries(body: S.FarmEntriesIn, land=Depends(owned_land), conn=Depends(get_conn)):
+    return farm_svc.add(conn, land["id"], body.season, body.year, body.source, body.entries)
+
+
+@router.delete("/lands/{land_id}/farm/entries/{entry_id}", status_code=204, tags=["farm"])
+def delete_farm_entry(entry_id: UUID, land=Depends(owned_land), conn=Depends(get_conn)):
+    _wrap(farm_svc.delete, conn, land["id"], entry_id)
+
+
+@router.post("/lands/{land_id}/farm/extract", tags=["farm"])
+def extract_memo(body: S.MemoIn, land=Depends(owned_land)):
+    try:
+        data = base64.b64decode(body.file, validate=True) if body.file else None
+    except ValueError:
+        raise HTTPException(422, "bad_file")
+    try:
+        return {"rows": farm_svc.read_memo(data, body.mime.split(";")[0] if data else None, body.text.strip(), body.year)}
+    except Exception as e:  # no key, quota used up, unreadable file or provider failure
+        log.exception("memo reading failed")
+        raise HTTPException(502, f"memo reading unavailable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/farm/forecast", tags=["farm"])
+def farm_forecast(season: S.Season, year: int, land=Depends(owned_land), conn=Depends(get_conn)):
+    out = farm_svc.forecast(farm_svc.entries(conn, land["id"]), float(land["area_decimal"]), season, year)
+    if out is None:
+        raise HTTPException(503, "cost model not trained")
+    return out
+
+
+# ---- selling paddy -------------------------------------------------------------------------------------------
+@router.get("/market/rice", tags=["market"])
+def rice_prices():
+    return market_svc.overview()
+
+
+@router.get("/lands/{land_id}/farm/sell", tags=["market"])
+def sell_or_keep(price: float = Query(gt=0, le=100_000, description="today's paddy price, taka per maund"),
+                 months: int = Query(2, ge=1, le=3), storage: float = Query(0, ge=0, le=10_000),
+                 loss: float = Query(1, ge=0, le=20), interest: float = Query(0, ge=0, le=20),
+                 land=Depends(owned_land), conn=Depends(get_conn)):
+    seasons = farm_svc.seasons(farm_svc.entries(conn, land["id"]), float(land["area_decimal"]))
+    cost = next((s["cost_per_kg"] * market_svc.MAUND_KG for s in seasons if s["cost_per_kg"]), None)
+    return _wrap(market_svc.decide, price, cost, months, storage, loss, interest, bd_today().month)
+
+
+@router.get("/lands/{land_id}/weather", tags=["weather"])
+def land_weather(land=Depends(owned_land)):
+    try:
+        return outlook_svc.outlook(float(land["latitude"]), float(land["longitude"]))
+    except Exception as e:  # the public service is outside our control
+        log.exception("weather fetch failed")
+        raise HTTPException(502, f"weather service unreachable: {type(e).__name__}")

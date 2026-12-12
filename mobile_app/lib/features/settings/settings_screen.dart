@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'package:brihi/core/config/env.dart';
 import 'package:brihi/core/i18n/i18n.dart';
+import 'package:brihi/core/notifications/reminder_service.dart';
+import 'package:brihi/core/router/app_router.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/models/user.dart';
@@ -11,6 +14,7 @@ import 'package:brihi/features/settings/theme_controller.dart';
 import 'package:brihi/shared/resource.dart';
 import 'package:brihi/shared/widgets/brand.dart';
 import 'package:brihi/shared/widgets/section_card.dart';
+import 'package:brihi/shared/widgets/toast.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -82,6 +86,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 14),
+          SectionCard(
+            title: i18n.t('set.reminders'),
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(i18n.t('set.remindersSwitch')),
+              subtitle: Text(i18n.t('set.remindersHint')),
+              value: context.watch<ReminderService>().enabled,
+              onChanged: (value) async {
+                final reminders = context.read<ReminderService>();
+                final ok = await reminders.setEnabled(value);
+                if (!ok && context.mounted) showToast(context, i18n.t('set.remindersDenied'), isError: true);
+              },
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_rounded),
+              title: Text(i18n.t('nav.reference')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(Routes.reference),
+            ),
+          ),
+          const SizedBox(height: 16),
           SectionCard(
             title: i18n.t('set.api'),
             child: ListenableBuilder(

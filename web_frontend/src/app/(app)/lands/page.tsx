@@ -25,7 +25,7 @@ export default function LandsPage() {
     <>
       <PageHeader
         title={t("lands.title")}
-        sub={t("lands.sub")}
+       
         actions={
           <Button onClick={() => setFormOpen(true)}>
             <Plus /> {t("lands.new")}
