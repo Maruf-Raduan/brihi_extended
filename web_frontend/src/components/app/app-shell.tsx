@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={href}
                   aria-current={isActive(href) ? "page" : undefined}
-                  className={cn("flex flex-col items-center gap-0.5 px-1 py-2 text-[11px] leading-tight font-semibold", isActive(href) ? "text-primary" : "text-muted-foreground")}
+                  className={cn("flex flex-col items-center gap-0.5 px-1 py-2 text-xs leading-tight font-semibold", isActive(href) ? "text-primary" : "text-muted-foreground")}
                 >
                   <span className={cn("rounded-full px-4 py-1 transition-colors", isActive(href) && "bg-accent")}>
                     <Icon className="size-5" />

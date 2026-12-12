@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Droplets, FlaskConical, MessageCircle, Plus, Sprout, Wheat } from "lucide-react";
+import { Droplets, FlaskConical, Leaf, MessageCircle, Plus, Satellite, Sprout, Wallet, Wheat } from "lucide-react";
 
 import { EmptyState, ErrorState } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
@@ -14,7 +14,7 @@ import { LandFormDialog } from "@/components/land/land-form-dialog";
 import { WeatherCard } from "@/components/land/weather-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_BASE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -30,6 +30,7 @@ export default function DashboardPage() {
   const { t, n, d, lang } = useI18n();
   const { user } = useAuth();
   const [formOpen, setFormOpen] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
 
   const lands = useResource(() => loadLandsWithCrops(), "lands");
   const varieties = useResource(() => api.listVarieties(), "varieties");
@@ -43,7 +44,7 @@ export default function DashboardPage() {
   const items = lands.data ?? [];
   const totalArea = items.reduce((s, x) => s + Number(x.land.area_decimal), 0);
   const activeCount = items.filter((x) => x.active).length;
-  const firstWithCrop = items.find((x) => x.active) ?? items[0];
+  const chosen = items.find((x) => x.land.id === picked) ?? items.find((x) => x.active) ?? items[0];
 
   return (
     <>
@@ -83,21 +84,27 @@ export default function DashboardPage() {
         <div className="grid gap-8">
           <WeatherCard lands={items.map((x) => x.land)} />
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Stat icon={<Sprout />} label={t("dash.lands")} value={n(items.length, 0)} />
-            <Stat icon={<Wheat />} label={t("dash.activeCrops")} value={n(activeCount, 0)} />
-            <Stat icon={<Droplets />} label={t("dash.area")} value={`${n(totalArea, 2)} ${t("unit.decimal")}`} />
-          </div>
-
-          {firstWithCrop ? (
+          {chosen ? (
             <section aria-labelledby="quick" className="grid gap-3">
-              <h2 id="quick" className="text-lg font-extrabold">
-                {t("dash.quick")} <span className="text-sm font-semibold text-muted-foreground">· {firstWithCrop.land.name}</span>
+              <h2 id="quick" className="text-xl font-extrabold">
+                {t("dash.quick")}
               </h2>
-              <div className="grid gap-3 sm:grid-cols-3">
-                <QuickLink href={`/lands/${firstWithCrop.land.id}?tab=irrigation`} icon={<Droplets />} label={t("dash.irrigationToday")} tone="bg-primary text-primary-foreground" />
-                <QuickLink href={`/lands/${firstWithCrop.land.id}?tab=fertilizer`} icon={<FlaskConical />} label={t("dash.fertilizer")} tone="bg-gold text-[#2b2108]" />
-                <QuickLink href={`/chat?land=${firstWithCrop.land.id}`} icon={<MessageCircle />} label={t("dash.askAi")} tone="bg-accent text-accent-foreground" />
+              {items.length > 1 ? (
+                <div className="flex flex-wrap gap-2" role="group" aria-label={t("dash.chooseLand")}>
+                  {items.map(({ land }) => (
+                    <Button key={land.id} variant={land.id === chosen.land.id ? "default" : "outline"} aria-pressed={land.id === chosen.land.id} className="h-11 rounded-full" onClick={() => setPicked(land.id)}>
+                      {land.name}
+                    </Button>
+                  ))}
+                </div>
+              ) : null}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <QuickLink href={`/lands/${chosen.land.id}?tab=disease`} icon={<Leaf />} label={t("lands.detail.disease")} tone="bg-primary text-primary-foreground" />
+                <QuickLink href={`/chat?land=${chosen.land.id}`} icon={<MessageCircle />} label={t("dash.askAi")} tone="bg-lime text-leaf-deep" />
+                <QuickLink href={`/lands/${chosen.land.id}?tab=irrigation`} icon={<Droplets />} label={t("dash.irrigationToday")} tone="bg-card text-foreground border" />
+                <QuickLink href={`/lands/${chosen.land.id}?tab=fertilizer`} icon={<FlaskConical />} label={t("dash.fertilizer")} tone="bg-card text-foreground border" />
+                <QuickLink href={`/lands/${chosen.land.id}?tab=farm`} icon={<Wallet />} label={t("lands.detail.farm")} tone="bg-gold text-[#2b2108]" />
+                <QuickLink href={`/lands/${chosen.land.id}?tab=satellite`} icon={<Satellite />} label={t("lands.detail.satellite")} tone="bg-card text-foreground border" />
               </div>
             </section>
           ) : null}
@@ -116,6 +123,12 @@ export default function DashboardPage() {
               ))}
             </div>
           </section>
+
+          <dl className="grid grid-cols-3 gap-2 sm:gap-4">
+            <Stat icon={<Sprout />} label={t("dash.lands")} value={n(items.length, 0)} />
+            <Stat icon={<Wheat />} label={t("dash.activeCrops")} value={n(activeCount, 0)} />
+            <Stat icon={<Droplets />} label={t("dash.area")} value={`${n(totalArea, 2)} ${t("unit.decimal")}`} />
+          </dl>
 
           <section aria-labelledby="rc" className="grid gap-3">
             <h2 id="rc" className="text-lg font-extrabold">
@@ -150,21 +163,19 @@ export default function DashboardPage() {
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <Card className="gap-2">
-      <CardHeader className="flex-row items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-accent text-primary [&_svg]:size-5">{icon}</span>
-        <CardTitle className="text-sm font-semibold text-muted-foreground">{label}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-3xl font-extrabold text-primary">{value}</p>
-      </CardContent>
-    </Card>
+    <div className="flex flex-col items-center gap-1 rounded-2xl border bg-card px-2 py-3 text-center">
+      <span className="text-primary [&_svg]:size-5" aria-hidden>
+        {icon}
+      </span>
+      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
+      <dd className="text-xl font-extrabold text-primary">{value}</dd>
+    </div>
   );
 }
 
 function QuickLink({ href, icon, label, tone }: { href: string; icon: React.ReactNode; label: string; tone: string }) {
   return (
-    <Link href={href} className={`flex items-center gap-3 rounded-2xl px-4 py-4 text-base font-bold shadow-sm transition-transform hover:-translate-y-0.5 [&_svg]:size-5 ${tone}`}>
+    <Link href={href} className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl px-3 py-4 text-center text-base leading-tight font-bold shadow-sm outline-none transition-transform focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:hover:-translate-y-0.5 [&_svg]:size-9 ${tone}`}>
       {icon}
       {label}
     </Link>
