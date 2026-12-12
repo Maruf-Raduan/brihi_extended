@@ -59,8 +59,11 @@ The same backend serves a web app and an Android app.
 | **Irrigation advice** | Daily FAO-56 ET₀ × Kc crop water demand, a replayed field water balance and the AWD rule (irrigate at −150 mm tube level, refill to +50 mm), with ponded phases for establishment and flowering. Farmer tube readings and logged irrigations correct the model. |
 | **Fertilizer advice** | FRG-2024 dose tables from a soil test (classified per nutrient), or the printed zone patterns when no soil test is given. Nutrient kg → urea, TSP/DAP, MoP, gypsum, ZnSO₄, scaled to the land's area, with the book page for every dose. |
 | **Variety shortlist** | Rule-based BRRI filter (season, land type, transplanting window, stress tolerances, maximum duration) ranked by BRRI average yield, with the reasons each variety passed. |
+| **Crop calendar** | What to do this week and next for the active crop: basal fertilizer, urea splits, when to stop irrigating, harvest. Dates estimated from the variety's duration are labelled. Android can remind at 7 a.m. |
 | **Field diary** | Lands, crop cycles, irrigation and fertilizer logs, water-state history and stored advice records per farmer. |
-| **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). |
+| **Satellite view** | A year of Sentinel-2 plant density (NDVI) and water (NDWI) for each land, from the public Planetary Computer, with a plain-language timeline and flags for possible flood, long waterlogging and unusual decline. Uses a square of the land's area around its point. |
+| **Field check** | The farmer walks to five places marked on a field picture and taps how each looks; spread and better/worse are counted from that. When something is wrong, one leaf photo is read by our own EfficientNet-B0 model (82.8% on 424 held-out dataset images; field photos will likely score lower) and by Gemini. If they disagree it says it cannot tell. It asks for a follow-up photo after 7 days. For a named disease it shows field, water and fertilizer steps from BRRI's fact sheets with the page number. It names no pesticide or dose; the farmer is sent to the agriculture office for those. |
+| **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). Speak a question (browser or phone speech recognition) and listen to the answer in a Gemini voice. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
 | **Web and Android clients** | Same API and the same Bangla/English strings; light and dark themes. |
 
@@ -183,7 +186,7 @@ See [`mobile_app/README.md`](mobile_app/README.md) for details.
 | `DATABASE_URL` | – | PostgreSQL connection string (set by Compose in Docker) |
 | `JWT_SECRET` | – | Signing key for access tokens; use 32+ random bytes |
 | `GOOGLE_API_KEY` | – | Gemini key for chat and embeddings |
-| `GEMINI_CHAT_MODEL` / `GEMINI_EMBEDDING_MODEL` | `gemini-2.5-flash` / `gemini-embedding-001` | Model names |
+| `GEMINI_CHAT_MODEL` / `GEMINI_EMBEDDING_MODEL` | `gemini-3.5-flash` / `gemini-embedding-001` | Model names |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` for offline demos and tests |
 | `WEATHER_SOURCE` | `openmeteo` | `openmeteo` (live) or `stored` (2015–2025 series, for reproducible research replays) |
 | `CHROMA_PATH` | `var/chroma` | Knowledge-base location |
@@ -203,10 +206,12 @@ Interactive documentation is served at `/docs` when the API runs on its own (`ht
 | Auth | `POST /auth/register` · `POST /auth/login` · `GET /auth/me` |
 | Lands | `GET/POST /lands` · `GET/PATCH/DELETE /lands/{id}` (the zone is looked up on save) |
 | Crops | `GET/POST /lands/{id}/cycles` · `POST /lands/{id}/cycles/{cid}/harvest` |
+| Calendar | `GET /lands/{id}/calendar` |
 | Diary | `…/irrigation-logs` · `…/fertilizer-logs` · `…/water-observations` · `…/water-state` |
 | Advice | `POST /lands/{id}/advice/irrigation` · `/fertilizer` · `/variety` · `GET /lands/{id}/advice` |
 | Reference | `GET /reference/aez` · `/varieties` · `/soil-types` · `/percolation-evidence` |
-| Chat | `POST /chat` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
+| Disease | `POST /lands/{id}/disease` · `GET /lands/{id}/disease` · `GET /disease/follow-ups` |
+| Chat | `GET /lands/{id}/satellite` · `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
 | Health | `GET /health` |
 
 Example – irrigation advice for today:

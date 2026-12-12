@@ -7,6 +7,8 @@ import { Droplets, FlaskConical, MessageCircle, Plus, Sprout, Wheat } from "luci
 import { EmptyState, ErrorState } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { AdviceSummary } from "@/components/land/advice-history";
+import { DiseaseDue } from "@/components/land/disease-due";
+import { FieldHealth } from "@/components/land/field-health";
 import { LandCard } from "@/components/land/land-card";
 import { LandFormDialog } from "@/components/land/land-form-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -96,6 +98,10 @@ export default function DashboardPage() {
               </div>
             </section>
           ) : null}
+
+          <DiseaseDue />
+
+          <FieldHealth lands={items.map((x) => x.land)} />
 
           <section aria-labelledby="yl" className="grid gap-3">
             <h2 id="yl" className="text-lg font-extrabold">

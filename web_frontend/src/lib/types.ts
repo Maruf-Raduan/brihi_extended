@@ -378,3 +378,81 @@ export interface Health {
   status: string;
   version: string;
 }
+
+export type CalendarNote = "light_soil_k" | "baman_max_tillering" | "partial_soil_test" | "short_duration" | "see_fertilizer_tab" | "other_nutrients";
+
+export interface CalendarEvent {
+  key: "basal" | "urea_2" | "urea_3" | "stop_irrigation" | "harvest";
+  date_from: string | null;
+  date_to: string | null;
+  estimated: boolean;
+  source_page: string | null;
+  products: { product: string; kg_min: number; kg_max: number }[];
+  notes: CalendarNote[];
+}
+
+export interface CropCalendar {
+  land_id: string;
+  on: string;
+  cycle: { id: string; season: Season; establishment: CropCycle["establishment"]; variety_name: string | null; variety_name_bn: string | null } | null;
+  crop_day: number | null;
+  events: CalendarEvent[];
+  notes: CalendarNote[];
+}
+
+export type FieldState = "water" | "bare" | "dense" | "growing" | "falling" | "some";
+
+export type FieldRisk = "flood" | "waterlogging" | "decline";
+
+export interface SatellitePoint {
+  risks: FieldRisk[];
+  state: FieldState;
+  date: string;
+  ndvi: number;
+  ndwi: number;
+  image: string;
+  ndvi_image: string;
+}
+
+export interface SatelliteObservation {
+  land_id: string;
+  side_m: number;
+  context_m: number;
+  status: "ok" | "old" | "no_data";
+  behind: boolean | null;
+  neighbour_ndvi: number | null;
+  inspect: boolean | null;
+  risks: FieldRisk[];
+  points: SatellitePoint[];
+  periods: { state: FieldState; from: string; to: string }[];
+}
+
+export type DiseaseKey = "blast" | "brown_spot" | "bacterial_blight" | "sheath_blight" | "tungro" | "healthy" | "unsure";
+
+export type SpotLevel = "g" | "y" | "r";
+export type LeafSign = "spot" | "burn" | "yellow" | "bug";
+
+export interface DiseaseReport {
+  id: string;
+  parent_id: string | null;
+  disease: DiseaseKey;
+  confidence: "high" | "medium" | "low";
+  seen: string;
+  change: "better" | "same" | "worse" | "unclear" | null;
+  action: "follow_up" | "see_officer" | "none";
+  follow_up_on: string | null;
+  image: string | null;
+  created_at: string;
+  spots: SpotLevel[] | null;
+  sign: LeafSign | null;
+  spread: "none" | "one" | "some" | "most" | null;
+  advice: { bn: string[]; en: string[]; page: string; url: string } | null;
+}
+
+export interface DiseaseFollowUp {
+  report_id: string;
+  land_id: string;
+  land_name: string;
+  disease: DiseaseKey;
+  follow_up_on: string;
+}

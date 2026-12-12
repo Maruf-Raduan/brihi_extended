@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:brihi/core/network/api_client.dart';
 import 'package:brihi/core/utils/json_utils.dart';
 import 'package:brihi/data/models/advice_record.dart';
 import 'package:brihi/data/models/chat.dart';
+import 'package:brihi/data/models/crop_calendar.dart';
 import 'package:brihi/data/models/crop_cycle.dart';
 import 'package:brihi/data/models/enums.dart';
 import 'package:brihi/data/models/fertilizer.dart';
@@ -78,6 +81,9 @@ class AgriApi {
   Future<void> deleteLand(String id) async {
     await _client.privateCall('DELETE', '/lands/${_id(id)}');
   }
+
+  Future<CropCalendar> cropCalendar(String landId) async =>
+      CropCalendar.fromJson(await _private('GET', '/lands/${_id(landId)}/calendar'));
 
   // ---- crop cycles --------------------------------------------------------------------------------------
   Future<List<CropCycle>> listCycles(String landId) => _privateList('/lands/${_id(landId)}/cycles', CropCycle.fromJson);
@@ -186,17 +192,27 @@ class AgriApi {
         'land_id': landId,
       }));
 
+  /// Today's satellite risk flags of a land, or null when there is no recent clear image to judge by.
+  Future<List<String>?> satelliteRisks(String landId) async {
+    final body = asMap(await _client.privateCall('GET', '/lands/${_id(landId)}/satellite'));
+    return body['status'] == 'ok' ? asStringList(body['risks']) : null;
+  }
+
+  /// The answer read aloud, as a WAV file.
+  Future<Uint8List> chatSpeech(String text) =>
+      _client.privateBytes('POST', '/chat/speech', body: {'text': text.length > 4000 ? text.substring(0, 4000) : text});
+
   Future<List<ChatSession>> listChatSessions() => _privateList('/chat/sessions', ChatSession.fromJson);
 
   Future<List<ChatMessage>> listChatMessages(String sessionId) =>
       _privateList('/chat/sessions/${_id(sessionId)}/messages', ChatMessage.fromJson);
 
   // ---- composed -----------------------------------------------------------------------------------------
-  /// Lands plus the active crop of each.
-  Future<List<LandWithCrop>> listLandsWithCrops() async {
+  /// Lands plus the active crop of each. A land whose crops cannot be read shows none, unless [strict].
+  Future<List<LandWithCrop>> listLandsWithCrops({bool strict = false}) async {
     final lands = await listLands();
     final cycles = await Future.wait(
-      lands.map((l) => listCycles(l.id).catchError((_) => <CropCycle>[])),
+      lands.map((l) => strict ? listCycles(l.id) : listCycles(l.id).catchError((_) => <CropCycle>[])),
     );
     return [
       for (var i = 0; i < lands.length; i++)

@@ -4,7 +4,7 @@ from datetime import date
 from uuid import UUID
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 
 from agri.api import schemas as S
 from agri.api.deps import current_user, get_agent, get_conn, get_weather, owned_land
@@ -12,8 +12,12 @@ from agri.clock import bd_today
 from agri.domain import aez as aezmod
 from agri.domain import fertilizer as F
 from agri.security import create_token, hash_password, verify_password
+from agri.services import calendar as cal_svc
+from agri.services import disease as disease_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
+from agri.services import satellite as sat_svc
+from agri.services import speech
 from agri.services import variety as var_svc
 from agri.services.errors import NotFound, Unprocessable
 
@@ -180,6 +184,11 @@ def _active_cycle_id(conn, land_id):
     return r["id"] if r else None
 
 
+@router.get("/lands/{land_id}/calendar", tags=["crop cycles"])
+def crop_calendar(on: date | None = None, land=Depends(owned_land), conn=Depends(get_conn)):
+    return _wrap(cal_svc.crop_calendar, conn, land["id"], on or bd_today())
+
+
 # ---- irrigation history -------------------------------------------------------------------------------------
 @router.post("/lands/{land_id}/irrigation-logs", status_code=201, tags=["history"])
 def add_irrigation(body: S.IrrigationLogIn, land=Depends(owned_land), conn=Depends(get_conn)):
@@ -305,6 +314,46 @@ def chat(body: S.ChatIn, user=Depends(current_user), conn=Depends(get_conn), age
     except Exception as e:  # model/provider failure: answer with a clean 502 (a bare 500 carries no CORS headers)
         log.exception("chat agent failed")
         raise HTTPException(502, f"chat model unreachable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/satellite", tags=["satellite"])
+def satellite(land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return sat_svc.land_observation(conn, land, bd_today())
+    except Exception as e:  # the public service is outside our control
+        log.exception("satellite fetch failed")
+        raise HTTPException(502, f"satellite service unreachable: {type(e).__name__}")
+
+
+@router.post("/lands/{land_id}/disease", status_code=201, tags=["disease"])
+def diagnose_disease(body: S.DiseaseIn, land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return _wrap(disease_svc.diagnose, conn, land["id"], body.spots, body.sign, body.image, body.parent_id, bd_today())
+    except HTTPException:
+        raise
+    except Exception as e:  # no key, quota used up or provider failure
+        log.exception("leaf diagnosis failed")
+        raise HTTPException(502, f"image model unreachable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/disease", tags=["disease"])
+def disease_reports(land=Depends(owned_land), conn=Depends(get_conn)):
+    return disease_svc.reports(conn, land["id"])
+
+
+@router.get("/disease/follow-ups", tags=["disease"])
+def disease_follow_ups(user=Depends(current_user), conn=Depends(get_conn)):
+    return disease_svc.due_follow_ups(conn, user["id"], bd_today())
+
+
+@router.post("/chat/speech", tags=["chat"])
+def chat_speech(body: S.SpeechIn, user=Depends(current_user)):
+    try:
+        audio = speech.synthesize(body.text)
+    except Exception as e:  # no key, quota used up or provider failure
+        log.exception("speech synthesis failed")
+        raise HTTPException(502, f"speech model unreachable: {type(e).__name__}")
+    return Response(audio, media_type="audio/wav")
 
 
 @router.get("/chat/sessions", tags=["chat"])

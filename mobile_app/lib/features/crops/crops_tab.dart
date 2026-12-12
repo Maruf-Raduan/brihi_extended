@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/data/api/agri_api.dart';
+import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/data/models/crop_cycle.dart';
 import 'package:brihi/data/models/land.dart';
 import 'package:brihi/data/models/reference.dart';
@@ -40,12 +41,19 @@ class _CropsTabState extends State<CropsTab> with AutomaticKeepAliveClientMixin 
 
   Future<void> _startCrop(List<CropCycle> cycles) async {
     final saved = await showNewCycleSheet(context, land: widget.land, hasActive: cycles.any((c) => c.isActive));
-    if (saved == true) unawaited(widget.cycles.reload());
+    if (saved == true) _cyclesChanged();
   }
 
   Future<void> _harvest(CropCycle cycle) async {
     final saved = await showHarvestSheet(context, landId: widget.land.id, cycle: cycle);
-    if (saved == true) unawaited(widget.cycles.reload());
+    if (saved == true) _cyclesChanged();
+  }
+
+  /// The lands store holds each land's active crop (dashboard, reminders), so it reloads with the list here.
+  void _cyclesChanged() {
+    if (!mounted) return;
+    unawaited(widget.cycles.reload());
+    unawaited(context.read<LandsStore>().reload());
   }
 
   @override
