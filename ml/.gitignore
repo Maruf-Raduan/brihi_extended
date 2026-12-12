@@ -1,0 +1,5 @@
+# the app reads the copy in backend/data/model/
+leaf_model.onnx
+leaf_model.json
+leaf_data/
+__pycache__/

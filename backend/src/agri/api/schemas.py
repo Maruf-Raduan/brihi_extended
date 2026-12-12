@@ -125,6 +125,11 @@ class SpeechIn(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
 
 
+class DiseaseIn(BaseModel):
+    image: str = Field(min_length=1, max_length=6_000_000)  # base64 of a JPEG, PNG or WEBP
+    parent_id: UUID | None = None  # the report this photo follows up
+
+
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: UUID | None = None

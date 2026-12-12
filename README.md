@@ -62,6 +62,7 @@ The same backend serves a web app and an Android app.
 | **Crop calendar** | What to do this week and next for the active crop: basal fertilizer, urea splits, when to stop irrigating, harvest. Dates estimated from the variety's duration are labelled. Android can remind at 7 a.m. |
 | **Field diary** | Lands, crop cycles, irrigation and fertilizer logs, water-state history and stored advice records per farmer. |
 | **Satellite view** | A year of Sentinel-2 plant density (NDVI) and water (NDWI) for each land, from the public Planetary Computer, with a plain-language timeline and flags for possible flood, long waterlogging and unusual decline. Uses a square of the land's area around its point. |
+| **Leaf check** | A photo of a rice leaf is read by our own EfficientNet-B0 model (82.8% on 424 held-out dataset images; field photos will likely score lower) and by Gemini. If they disagree it says it cannot tell. It asks for a follow-up photo after 7 days. For a named disease it shows field, water and fertilizer steps from BRRI's fact sheets with the page number. It names no pesticide or dose; the farmer is sent to the agriculture office for those. |
 | **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). Speak a question (browser or phone speech recognition) and listen to the answer in a Gemini voice. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
 | **Web and Android clients** | Same API and the same Bangla/English strings; light and dark themes. |
@@ -209,6 +210,7 @@ Interactive documentation is served at `/docs` when the API runs on its own (`ht
 | Diary | `…/irrigation-logs` · `…/fertilizer-logs` · `…/water-observations` · `…/water-state` |
 | Advice | `POST /lands/{id}/advice/irrigation` · `/fertilizer` · `/variety` · `GET /lands/{id}/advice` |
 | Reference | `GET /reference/aez` · `/varieties` · `/soil-types` · `/percolation-evidence` |
+| Disease | `POST /lands/{id}/disease` · `GET /lands/{id}/disease` · `GET /disease/follow-ups` |
 | Chat | `GET /lands/{id}/satellite` · `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
 | Health | `GET /health` |
 

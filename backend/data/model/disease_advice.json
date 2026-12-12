@@ -1,0 +1,76 @@
+{
+  "blast": {
+    "page": "10.9",
+    "url": "https://knowledgebank-brri.org/Rice_Production_Training_Manual/Day_3/Module_10/Factsheet4%20-%20Blast%20rog.pdf",
+    "bn": [
+      "রোগের শুরুতেই বিঘা (৩৩ শতাংশ) প্রতি ৫ কেজি পটাশ সার উপরি প্রয়োগ করুন।",
+      "অতিরিক্ত ইউরিয়া দেবেন না। লিফ কালার চার্ট (এলসিসি) দিয়ে পাতার রং মিলিয়ে ইউরিয়া দিন।",
+      "পরের মৌসুমে সুস্থ বীজ ও রোগ প্রতিরোধী জাত ব্যবহার করুন।"
+    ],
+    "en": [
+      "Early in the disease, top-dress 5 kg potash per bigha (33 decimal).",
+      "Do not over-apply urea; match the leaf colour with a leaf colour chart (LCC) first.",
+      "Next season use healthy seed and a resistant variety."
+    ]
+  },
+  "brown_spot": {
+    "page": "10.12",
+    "url": "https://knowledgebank-brri.org/Rice_Production_Training_Manual/Day_3/Module_10/Factsheet7%20-%20Badami%20dag%20rog.pdf",
+    "bn": [
+      "সুষম মাত্রায় সার দিন। নাইট্রোজেন, পটাশ বা দস্তার অভাবে রোগটি বাড়ে।",
+      "জমিতে পানির অভাব হতে দেবেন না।",
+      "বেশি করে জৈব সার দিন, আর পরের মৌসুমে সুস্থ বীজ ব্যবহার করুন।"
+    ],
+    "en": [
+      "Apply balanced fertilizer; a lack of nitrogen, potash or zinc makes it worse.",
+      "Do not let the field run short of water.",
+      "Add more organic manure, and use healthy seed next season."
+    ]
+  },
+  "bacterial_blight": {
+    "page": "10.6",
+    "url": "https://knowledgebank-brri.org/Rice_Production_Training_Manual/Day_3/Module_10/Factsheet2%20-%20Patapora%20rog.pdf",
+    "bn": [
+      "ইউরিয়া উপরি প্রয়োগ বন্ধ রাখুন, বিশেষ করে ঝড়-বৃষ্টির পর।",
+      "বিঘা (৩৩ শতাংশ) প্রতি ৫ কেজি পটাশ সার দিন।",
+      "গাছ নেতিয়ে পড়ে মরতে থাকলে (ক্রিসেক) জমি শুকিয়ে ৫-১০ দিন পর আবার পানি দিন।",
+      "ধান কাটার পর আক্রান্ত জমির নাড়া ও খড় পুড়িয়ে ফেলুন।"
+    ],
+    "en": [
+      "Stop urea top-dressing, especially after storms.",
+      "Apply 5 kg potash per bigha (33 decimal).",
+      "If plants are wilting and dying (kresek), dry the field and water it again after 5-10 days.",
+      "After harvest, burn the stubble and straw of the affected field."
+    ]
+  },
+  "sheath_blight": {
+    "page": "10.7",
+    "url": "https://knowledgebank-brri.org/Rice_Production_Training_Manual/Day_3/Module_10/Factsheet3%20-%20Kholpora%20rog.pdf",
+    "bn": [
+      "বিঘা (৩৩ শতাংশ) প্রতি ৫ কেজি পটাশ সার ১৫ দিন পর পর সমান দুই কিস্তিতে দিন।",
+      "জমি পর্যায়ক্রমে শুকিয়ে আবার পানি দিন।",
+      "ধান কাটার পর আক্রান্ত খড়কুটো জমিতে পুড়িয়ে ফেলুন।",
+      "পরের বার দূরে দূরে সারি করে (২০ × ২০ সেমি) চারা লাগান।"
+    ],
+    "en": [
+      "Apply 5 kg potash per bigha (33 decimal) in two equal halves, 15 days apart.",
+      "Let the field dry and flood it again in turns.",
+      "After harvest, burn the affected straw and stubble in the field.",
+      "Next time, plant in rows with wider spacing (20 x 20 cm)."
+    ]
+  },
+  "tungro": {
+    "page": "10.14",
+    "url": "https://knowledgebank-brri.org/Rice_Production_Training_Manual/Day_3/Module_10/Factsheet9%20-%20Tungro%20rog.pdf",
+    "bn": [
+      "আক্রান্ত গাছ দেখামাত্র তুলে মাটিতে পুঁতে ফেলুন।",
+      "সবুজ পাতাফড়িং রোগটি ছড়ায়। আশেপাশের চাষিদের সাথে মিলে দমন করুন; কীটনাশকের জন্য কৃষি অফিসে জিজ্ঞেস করুন।",
+      "আক্রান্ত জমির আশেপাশে বীজতলা করবেন না।"
+    ],
+    "en": [
+      "Pull out affected plants as soon as you see them and bury them in the soil.",
+      "The green leafhopper spreads it. Control it together with neighbouring farmers; ask the agriculture office about insecticide.",
+      "Do not make a seedbed near an affected field."
+    ]
+  }
+}

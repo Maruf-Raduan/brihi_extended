@@ -13,6 +13,7 @@ from agri.domain import aez as aezmod
 from agri.domain import fertilizer as F
 from agri.security import create_token, hash_password, verify_password
 from agri.services import calendar as cal_svc
+from agri.services import disease as disease_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
 from agri.services import satellite as sat_svc
@@ -322,6 +323,27 @@ def satellite(land=Depends(owned_land), conn=Depends(get_conn)):
     except Exception as e:  # the public service is outside our control
         log.exception("satellite fetch failed")
         raise HTTPException(502, f"satellite service unreachable: {type(e).__name__}")
+
+
+@router.post("/lands/{land_id}/disease", status_code=201, tags=["disease"])
+def diagnose_disease(body: S.DiseaseIn, land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return _wrap(disease_svc.diagnose, conn, land["id"], body.image, body.parent_id, bd_today())
+    except HTTPException:
+        raise
+    except Exception as e:  # no key, quota used up or provider failure
+        log.exception("leaf diagnosis failed")
+        raise HTTPException(502, f"image model unreachable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/disease", tags=["disease"])
+def disease_reports(land=Depends(owned_land), conn=Depends(get_conn)):
+    return disease_svc.reports(conn, land["id"])
+
+
+@router.get("/disease/follow-ups", tags=["disease"])
+def disease_follow_ups(user=Depends(current_user), conn=Depends(get_conn)):
+    return disease_svc.due_follow_ups(conn, user["id"], bd_today())
 
 
 @router.post("/chat/speech", tags=["chat"])

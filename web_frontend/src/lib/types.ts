@@ -426,3 +426,27 @@ export interface SatelliteObservation {
   points: SatellitePoint[];
   periods: { state: FieldState; from: string; to: string }[];
 }
+
+export type DiseaseKey = "blast" | "brown_spot" | "bacterial_blight" | "sheath_blight" | "tungro" | "healthy" | "unsure";
+
+export interface DiseaseReport {
+  id: string;
+  parent_id: string | null;
+  disease: DiseaseKey;
+  confidence: "high" | "medium" | "low";
+  seen: string;
+  change: "better" | "same" | "worse" | "unclear" | null;
+  action: "follow_up" | "see_officer" | "none";
+  follow_up_on: string | null;
+  image: string;
+  created_at: string;
+  advice: { bn: string[]; en: string[]; page: string; url: string } | null;
+}
+
+export interface DiseaseFollowUp {
+  report_id: string;
+  land_id: string;
+  land_name: string;
+  disease: DiseaseKey;
+  follow_up_on: string;
+}

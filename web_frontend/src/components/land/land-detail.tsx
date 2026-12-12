@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, CalendarDays, Satellite, Droplets, FlaskConical, History, Info, Loader2, MessageCircle, Pencil, Sprout, Trash2, Wheat } from "lucide-react";
+import { ArrowLeft, CalendarDays, Satellite, Droplets, FlaskConical, History, Info, Leaf, Loader2, MessageCircle, Pencil, Sprout, Trash2, Wheat } from "lucide-react";
 import { toast } from "sonner";
 
 import { AezBadge } from "@/components/app/aez-badge";
@@ -11,6 +11,7 @@ import { ErrorState } from "@/components/app/states";
 import { AdviceHistoryTab } from "@/components/land/advice-history";
 import { CalendarTab } from "@/components/land/calendar-tab";
 import { SatelliteTab } from "@/components/land/satellite-tab";
+import { DiseaseTab } from "@/components/land/disease-tab";
 import { CropsTab } from "@/components/land/crops-tab";
 import { FertilizerTab } from "@/components/land/fertilizer-tab";
 import { IrrigationTab } from "@/components/land/irrigation-tab";
@@ -27,7 +28,7 @@ import { errorText } from "@/lib/helpers";
 import { useI18n } from "@/lib/i18n";
 import { useResource } from "@/lib/use-resource";
 
-const TABS = ["overview", "calendar", "satellite", "crops", "irrigation", "fertilizer", "variety", "history"] as const;
+const TABS = ["overview", "calendar", "satellite", "disease", "crops", "irrigation", "fertilizer", "variety", "history"] as const;
 type Tab = (typeof TABS)[number];
 
 export function LandDetail() {
@@ -132,6 +133,9 @@ export function LandDetail() {
           <TabsTrigger value="satellite">
             <Satellite /> {t("lands.detail.satellite")}
           </TabsTrigger>
+          <TabsTrigger value="disease">
+            <Leaf /> {t("lands.detail.disease")}
+          </TabsTrigger>
           <TabsTrigger value="crops">
             <Wheat /> {t("lands.detail.crops")}
           </TabsTrigger>
@@ -157,6 +161,9 @@ export function LandDetail() {
         </TabsContent>
         <TabsContent value="satellite">
           <SatelliteTab land={l} />
+        </TabsContent>
+        <TabsContent value="disease">
+          <DiseaseTab land={l} />
         </TabsContent>
         <TabsContent value="crops">
           <CropsTab land={l} cycles={cycles.data ?? []} loading={cycles.loading && !cycles.data} error={cycles.error} reload={cycles.reload} />

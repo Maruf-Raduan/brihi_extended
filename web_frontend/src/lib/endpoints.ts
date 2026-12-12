@@ -72,6 +72,10 @@ export const adviceHistory = (landId: string, kind?: T.AdviceRecord["kind"], lim
 export const chatSend = (b: { message: string; session_id?: string | null; land_id?: string | null }) =>
   private_api_call<T.ChatReply>("/chat", { method: "POST", body: b });
 export const satellite = (landId: string) => private_api_call<T.SatelliteObservation>(`/lands/${q(landId)}/satellite`);
+export const diseaseReports = (landId: string) => private_api_call<T.DiseaseReport[]>(`/lands/${q(landId)}/disease`);
+export const diagnose = (landId: string, b: { image: string; parent_id: string | null }) =>
+  private_api_call<T.DiseaseReport>(`/lands/${q(landId)}/disease`, { method: "POST", body: b });
+export const diseaseFollowUps = () => private_api_call<T.DiseaseFollowUp[]>("/disease/follow-ups");
 export const chatSpeech = (text: string) => private_api_call<Blob>("/chat/speech", { method: "POST", body: { text }, blob: true });
 export const listChatSessions = () => private_api_call<T.ChatSession[]>("/chat/sessions");
 export const listChatMessages = (sessionId: string) => private_api_call<T.ChatMessage[]>(`/chat/sessions/${q(sessionId)}/messages`);
