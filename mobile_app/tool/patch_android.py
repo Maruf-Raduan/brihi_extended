@@ -10,6 +10,27 @@ PERMISSIONS = """    <uses-permission android:name="android.permission.INTERNET"
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 """
+# Crop reminders (flutter_local_notifications): ask to notify, and re-schedule after a reboot.
+REMINDER_PERMISSIONS = """    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+"""
+REMINDER_RECEIVERS = """        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+"""
+# Voice in chat (speech_to_text): the microphone, and seeing the phone's speech recognizer.
+MIC_PERMISSION = """    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+"""
+SPEECH_QUERIES = """    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+"""
 # flutter_secure_storage needs API 23+.
 MIN_SDK = 23
 
@@ -18,6 +39,14 @@ def patch_manifest() -> None:
     text = MANIFEST.read_text(encoding="utf-8")
     if "android.permission.INTERNET" not in text:
         text = text.replace("<application", PERMISSIONS + "    <application", 1)
+    if "android.permission.POST_NOTIFICATIONS" not in text:
+        text = text.replace("<application", REMINDER_PERMISSIONS + "    <application", 1)
+    if "android.permission.RECORD_AUDIO" not in text:
+        text = text.replace("<application", MIC_PERMISSION + "    <application", 1)
+    if "android.speech.RecognitionService" not in text:
+        text = text.replace("</manifest>", SPEECH_QUERIES + "</manifest>", 1)
+    if "ScheduledNotificationReceiver" not in text:
+        text = text.replace("    </application>", REMINDER_RECEIVERS + "    </application>", 1)
     # Plain-http API during development (emulator -> host); serve the API over https in production and remove this.
     if "usesCleartextTraffic" not in text:
         text = text.replace("<application", '<application\n        android:usesCleartextTraffic="true"', 1)
@@ -32,6 +61,9 @@ def patch_gradle() -> None:
             continue
         text = path.read_text(encoding="utf-8")
         text = re.sub(r"minSdk(Version)?\s*=?\s*flutter\.minSdkVersion", f"minSdk = {MIN_SDK}", text)
+        if name.endswith(".kts") and "coreLibraryDesugaring" not in text:
+            text = text.replace("    compileOptions {\n", "    compileOptions {\n        isCoreLibraryDesugaringEnabled = true\n", 1)
+            text += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
         path.write_text(text, encoding="utf-8")
         return
     sys.exit("android/app/build.gradle(.kts) not found")

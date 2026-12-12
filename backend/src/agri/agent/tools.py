@@ -13,9 +13,11 @@ from uuid import UUID
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool
 
+from agri.clock import bd_today
 from agri.db.pool import connection
 from agri.domain import aez as aezmod
 from agri.rag import store
+from agri.services import calendar as cal_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
 from agri.services import variety as var_svc
@@ -179,7 +181,7 @@ def _land_id(config: RunnableConfig, land_id: str | None) -> UUID:
 def _today(config: RunnableConfig) -> date:
     """The day the farmer is asking on: today, or configurable.today for replays of a past season (evaluation)."""
     t = ((config or {}).get("configurable") or {}).get("today")
-    return date.fromisoformat(str(t)) if t else date.today()
+    return date.fromisoformat(str(t)) if t else bd_today()
 
 
 def land_context(land_id, today: date) -> str:
@@ -351,5 +353,17 @@ def get_weather(config: RunnableConfig, land_id: str | None = None, days_ahead: 
     return _guard(run)
 
 
-ALL_TOOLS = [aez_lookup, knowledge_search, list_my_lands, get_land_history, get_fertilizer_advice, get_irrigation_advice,
+@tool
+def get_crop_calendar(config: RunnableConfig, land_id: str | None = None) -> str:
+    """Dated tasks for the land's active crop: basal fertilizer, urea top dressings, when to stop irrigating and the
+    harvest, with product kg for the land where the guide gives one dose. Use it for "what should I do now / this week /
+    next". Dates with estimated=true are estimates from the variety's duration, not from a source."""
+    def run():
+        lid = _land_id(config, land_id)
+        with connection() as conn:
+            return cal_svc.crop_calendar(conn, lid, _today(config))
+    return _guard(run)
+
+
+ALL_TOOLS = [get_crop_calendar, aez_lookup, knowledge_search, list_my_lands, get_land_history, get_fertilizer_advice, get_irrigation_advice,
              get_variety_advice, get_weather]

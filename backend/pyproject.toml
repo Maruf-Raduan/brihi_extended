@@ -1,6 +1,6 @@
 [project]
 name = "agri"
-version = "0.4.11"
+version = "0.5.0"
 description = "Rice advisory backend for Bangladesh: fertilizer (BARC FRG-2024), irrigation (FAO-56 + AWD) and a Gemini/LangGraph agent over a Chroma knowledge base."
 readme = "README.md"
 authors = [

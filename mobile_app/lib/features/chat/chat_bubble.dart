@@ -38,9 +38,11 @@ class ChatBubbleData {
 }
 
 class ChatBubble extends StatelessWidget {
-  const ChatBubble({super.key, required this.data});
+  const ChatBubble({super.key, required this.data, this.speaking = false, this.onListen});
 
   final ChatBubbleData data;
+  final bool speaking;
+  final VoidCallback? onListen;
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +67,12 @@ class ChatBubble extends StatelessWidget {
           fromUser
               ? Text(data.text, style: TextStyle(fontSize: 15, color: scheme.onPrimary))
               : RichMessage(data.text),
+          if (onListen != null)
+            TextButton.icon(
+              onPressed: onListen,
+              icon: Icon(speaking ? Icons.stop : Icons.volume_up_outlined, size: 18),
+              label: Text(i18n.t(speaking ? 'chat.stopListen' : 'chat.listen')),
+            ),
           if (data.tools.isNotEmpty) ...[
             const SizedBox(height: 8),
             Wrap(

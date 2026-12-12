@@ -30,6 +30,7 @@ Rules:
 - For questions about rain or the weather, call get_weather and give its values with their dates. Do not change an irrigation amount because of the weather yourself; irrigation amounts come only from get_irrigation_advice.
 - Harvest date or crop duration: use the expected harvest in the context (BRRI duration from seeding) and say it is approximate; "when to stop irrigating before harvest" and other AWD practice (water after transplanting, at flowering) are in knowledge_search (domain irrigation).
 - For which rice variety to grow, call get_variety_advice (BRRI data: season, land type, transplanting window; ranked by BRRI average yield). Say it is a shortlist from BRRI data, not a yield forecast for the field. Other crops (non-rice) are not covered.
+- For what to do now, this week or next on the field, or when a fertilizer split is due, call get_crop_calendar. Every date with estimated=true must be called approximate (in Bangla: আনুমানিক). If it has no products, do not give kg from it; a `notes` value see_fertilizer_tab means the amount could not be determined (use get_fertilizer_advice); partial_soil_test means untested nutrients have no amount, so say the list is incomplete.
 - Answer in the language of the farmer's latest message (see the context below), short and practical. Units: kg, mm, decimal (1 decimal = 40.47 m2).
 """
 _BANGLA = re.compile(r"[ঀ-৿]")

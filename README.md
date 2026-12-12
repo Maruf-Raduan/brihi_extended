@@ -59,8 +59,9 @@ The same backend serves a web app and an Android app.
 | **Irrigation advice** | Daily FAO-56 ET₀ × Kc crop water demand, a replayed field water balance and the AWD rule (irrigate at −150 mm tube level, refill to +50 mm), with ponded phases for establishment and flowering. Farmer tube readings and logged irrigations correct the model. |
 | **Fertilizer advice** | FRG-2024 dose tables from a soil test (classified per nutrient), or the printed zone patterns when no soil test is given. Nutrient kg → urea, TSP/DAP, MoP, gypsum, ZnSO₄, scaled to the land's area, with the book page for every dose. |
 | **Variety shortlist** | Rule-based BRRI filter (season, land type, transplanting window, stress tolerances, maximum duration) ranked by BRRI average yield, with the reasons each variety passed. |
+| **Crop calendar** | What to do this week and next for the active crop: basal fertilizer, urea splits, when to stop irrigating, harvest. Dates estimated from the variety's duration are labelled. Android can remind at 7 a.m. |
 | **Field diary** | Lands, crop cycles, irrigation and fertilizer logs, water-state history and stored advice records per farmer. |
-| **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). |
+| **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). Speak a question (browser or phone speech recognition) and listen to the answer in a Gemini voice. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
 | **Web and Android clients** | Same API and the same Bangla/English strings; light and dark themes. |
 
@@ -203,10 +204,11 @@ Interactive documentation is served at `/docs` when the API runs on its own (`ht
 | Auth | `POST /auth/register` · `POST /auth/login` · `GET /auth/me` |
 | Lands | `GET/POST /lands` · `GET/PATCH/DELETE /lands/{id}` (the zone is looked up on save) |
 | Crops | `GET/POST /lands/{id}/cycles` · `POST /lands/{id}/cycles/{cid}/harvest` |
+| Calendar | `GET /lands/{id}/calendar` |
 | Diary | `…/irrigation-logs` · `…/fertilizer-logs` · `…/water-observations` · `…/water-state` |
 | Advice | `POST /lands/{id}/advice/irrigation` · `/fertilizer` · `/variety` · `GET /lands/{id}/advice` |
 | Reference | `GET /reference/aez` · `/varieties` · `/soil-types` · `/percolation-evidence` |
-| Chat | `POST /chat` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
+| Chat | `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
 | Health | `GET /health` |
 
 Example – irrigation advice for today:

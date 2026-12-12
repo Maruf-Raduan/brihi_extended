@@ -42,7 +42,7 @@ class AuthController extends ChangeNotifier {
     try {
       _setUser(await _api.me());
     } catch (_) {
-      await _tokens.clear();
+      // a 401 already dropped the token; after a network or server error it is kept for the next start
       _set(AuthStatus.anonymous);
     }
   }

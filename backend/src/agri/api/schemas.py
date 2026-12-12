@@ -121,6 +121,10 @@ class FertilizerAdviceIn(BaseModel):
     aman_type: Literal["T.Aman", "B.Aman"] = "T.Aman"
 
 
+class SpeechIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+
+
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: UUID | None = None

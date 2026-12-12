@@ -378,3 +378,24 @@ export interface Health {
   status: string;
   version: string;
 }
+
+export type CalendarNote = "light_soil_k" | "baman_max_tillering" | "partial_soil_test" | "short_duration" | "see_fertilizer_tab" | "other_nutrients";
+
+export interface CalendarEvent {
+  key: "basal" | "urea_2" | "urea_3" | "stop_irrigation" | "harvest";
+  date_from: string | null;
+  date_to: string | null;
+  estimated: boolean;
+  source_page: string | null;
+  products: { product: string; kg_min: number; kg_max: number }[];
+  notes: CalendarNote[];
+}
+
+export interface CropCalendar {
+  land_id: string;
+  on: string;
+  cycle: { id: string; season: Season; establishment: CropCycle["establishment"]; variety_name: string | null; variety_name_bn: string | null } | null;
+  crop_day: number | null;
+  events: CalendarEvent[];
+  notes: CalendarNote[];
+}

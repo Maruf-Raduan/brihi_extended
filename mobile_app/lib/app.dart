@@ -9,6 +9,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:brihi/core/config/env.dart';
 import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/network/api_client.dart';
+import 'package:brihi/core/network/api_exception.dart';
+import 'package:brihi/core/notifications/local_reminder_device.dart';
+import 'package:brihi/core/notifications/reminder_plan.dart';
+import 'package:brihi/core/notifications/reminder_service.dart';
 import 'package:brihi/core/router/app_router.dart';
 import 'package:brihi/core/storage/token_storage.dart';
 import 'package:brihi/core/theme/app_theme.dart';
@@ -36,11 +40,35 @@ class _BrihiAppState extends State<BrihiApp> {
   late final LandsStore _lands = LandsStore(_api);
   late final AuthController _auth = AuthController(api: _api, client: _client, tokens: _tokens, i18n: _i18n);
   late final GoRouter _router = buildRouter(_auth);
+  late final ReminderService _reminders =
+      ReminderService(widget.prefs, LocalReminderDevice(_i18n), _loadCalendars);
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(onResume: _syncReminders);
+
+  Future<List<LandCalendar>> _loadCalendars() async {
+    final lands = await _api.listLandsWithCrops(strict: true);
+    final active = lands.where((l) => l.active != null);
+    final loaded = await Future.wait(active.map((l) async {
+      try {
+        return (landId: l.land.id, land: l.land.name, calendar: await _api.cropCalendar(l.land.id));
+      } on ApiException catch (e) {
+        if (e.status != 422) rethrow; // 422: this crop's dates are incomplete, so it has no reminders
+        return null;
+      }
+    }));
+    return loaded.nonNulls.toList();
+  }
+
+  void _syncReminders() {
+    if (_auth.status == AuthStatus.authenticated) unawaited(_reminders.sync());
+  }
 
   @override
   void initState() {
     super.initState();
     _auth.addListener(_onAuthChanged);
+    _lands.addListener(_onLandsChanged);
+    _i18n.addListener(_syncReminders);
+    _lifecycle; // create it now: a late field is otherwise never built
     unawaited(_auth.restore());
   }
 
@@ -51,13 +79,28 @@ class _BrihiAppState extends State<BrihiApp> {
         if (!_lands.hasData && !_lands.loading) unawaited(_lands.reload());
       case AuthStatus.anonymous:
         _lands.clear();
+        unawaited(_clearRemindersIfSignedOut());
       case AuthStatus.loading:
         break;
     }
   }
 
+  /// Starting offline also shows the login screen; the token is still there then, and the reminders stay.
+  Future<void> _clearRemindersIfSignedOut() async {
+    if (await _tokens.read() == null) await _reminders.clear();
+  }
+
+  /// Every change to lands or crop cycles reloads the store, so this is where reminders are refreshed.
+  void _onLandsChanged() {
+    if (_lands.hasData && !_lands.loading) _syncReminders();
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
+    _lands.removeListener(_onLandsChanged);
+    _i18n.removeListener(_syncReminders);
+    _reminders.dispose();
     _auth.removeListener(_onAuthChanged);
     _router.dispose();
     _auth.dispose();
@@ -75,6 +118,7 @@ class _BrihiAppState extends State<BrihiApp> {
         ChangeNotifierProvider.value(value: _theme),
         ChangeNotifierProvider.value(value: _auth),
         ChangeNotifierProvider.value(value: _lands),
+        ChangeNotifierProvider.value(value: _reminders),
         Provider.value(value: _api),
       ],
       child: Consumer2<I18n, ThemeController>(

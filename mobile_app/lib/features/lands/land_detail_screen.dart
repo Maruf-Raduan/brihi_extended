@@ -13,6 +13,7 @@ import 'package:brihi/data/api/agri_api.dart';
 import 'package:brihi/data/lands_store.dart';
 import 'package:brihi/data/models/crop_cycle.dart';
 import 'package:brihi/data/models/land.dart';
+import 'package:brihi/features/calendar/calendar_tab.dart';
 import 'package:brihi/features/crops/crops_tab.dart';
 import 'package:brihi/features/fertilizer/fertilizer_tab.dart';
 import 'package:brihi/features/history/advice_history_tab.dart';
@@ -25,10 +26,12 @@ import 'package:brihi/shared/widgets/confirm_dialog.dart';
 import 'package:brihi/shared/widgets/states.dart';
 import 'package:brihi/shared/widgets/toast.dart';
 
-const _tabNames = ['overview', 'crops', 'irrigation', 'fertilizer', 'variety', 'history'];
+const _tabNames = ['overview', 'calendar', 'crops', 'irrigation', 'fertilizer', 'variety', 'history'];
 
 abstract final class LandTab {
-  static const crops = 1;
+  static const crops = 2;
+  static const irrigation = 3;
+  static const fertilizer = 4;
 }
 
 class LandDetailScreen extends StatefulWidget {
@@ -182,6 +185,13 @@ class _LandDetailScreenState extends State<LandDetailScreen> with SingleTickerPr
                 controller: _tabs,
                 children: [
                   OverviewTab(land: land, active: active, onEdit: () => _edit(land)),
+                  CalendarTab(
+                    key: ValueKey(active?.id),
+                    land: land,
+                    onGoToCrops: () => _tabs.animateTo(LandTab.crops),
+                    onGoToIrrigation: () => _tabs.animateTo(LandTab.irrigation),
+                    onGoToFertilizer: () => _tabs.animateTo(LandTab.fertilizer),
+                  ),
                   CropsTab(land: land, cycles: _cycles),
                   IrrigationTab(
                     land: land,
