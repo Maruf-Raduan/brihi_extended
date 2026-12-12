@@ -7,7 +7,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { Why } from "@/components/land/why";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import * as api from "@/lib/endpoints";
 import { errorText, parseNum } from "@/lib/helpers";
@@ -53,7 +53,6 @@ export function SellCard({ land }: { land: Land }) {
     <Card>
       <CardHeader>
         <CardTitle>{t("sell.title")}</CardTitle>
-        <CardDescription>{t("sell.sub")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <form onSubmit={submit} className="grid gap-3 sm:grid-cols-5" noValidate>
@@ -97,10 +96,12 @@ export function SellCard({ land }: { land: Land }) {
             ) : null}
             <p className="font-bold">{t(`sell.verdict.${advice.verdict}`)}</p>
             {advice.why ? (
-              <div className="grid gap-1 border-t pt-2">
-                <p className="text-xs font-bold">{t("why.priceTitle")}</p>
-                <Why effects={advice.why} />
-              </div>
+              <details className="border-t pt-2">
+                <summary className="cursor-pointer text-sm font-bold">{t("why.ask")}</summary>
+                <div className="mt-2">
+                  <Why effects={advice.why} />
+                </div>
+              </details>
             ) : null}
           </div>
         ) : null}

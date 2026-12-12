@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, Sun, TriangleAlert, Wind } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, Sun, Thermometer, TriangleAlert, Umbrella, Wind } from "lucide-react";
 
 import { ErrorState } from "@/components/app/states";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import * as api from "@/lib/endpoints";
@@ -23,10 +22,10 @@ function sky(code: number) {
   return [Sun, "clear"] as const;
 }
 
-export function WeatherCard({ lands }: { lands: Land[] }) {
+const tint = (code: number) => (code === 0 || code === 1 || code === 2 ? "text-amber-500" : code >= 51 ? "text-sky-600" : "text-slate-400");
+
+export function WeatherCard({ land }: { land: Land }) {
   const { t, n, lang } = useI18n();
-  const [chosen, setChosen] = useState(lands[0].id);
-  const land = lands.find((l) => l.id === chosen) ?? lands[0];
   const weather = useResource(() => api.landWeather(land.id), land.id);
 
   const weekday = (date: string, i: number) =>
@@ -36,80 +35,83 @@ export function WeatherCard({ lands }: { lands: Land[] }) {
   // each kind of warning once, on the first day it happens
   const coming = new Map<WeatherWarning, number>();
   weather.data?.days.forEach((day, i) => day.warnings.forEach((w) => (coming.has(w) ? null : coming.set(w, i))));
+  const today = weather.data?.days[0];
 
   return (
-    <Card>
-      <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
-        <CardTitle>{t("weather.title")}</CardTitle>
-        {lands.length > 1 ? (
-          <select aria-label={t("chat.land")} className="h-9 rounded-xl border border-input bg-background px-2 text-sm" value={land.id} onChange={(e) => setChosen(e.target.value)}>
-            {lands.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.name}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <span className="text-sm text-muted-foreground">{land.name}</span>
-        )}
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle className="text-lg">{t("weather.title")}</CardTitle>
+        <p className="text-sm text-muted-foreground">{land.name}</p>
       </CardHeader>
-      <CardContent className="grid gap-4">
+      <CardContent className="grid min-w-0 gap-4">
         {weather.error ? (
           <ErrorState error={weather.error} onRetry={() => void weather.reload()} />
-        ) : !weather.data ? (
-          <Skeleton className="h-48 w-full" />
+        ) : !weather.data || !today ? (
+          <Skeleton className="h-64 w-full" />
         ) : (
           <>
             {(() => {
               const { now } = weather.data;
               const [Icon, name] = sky(now.code);
+              const chips = [
+                { icon: Droplets, text: `${t("weather.humidity")} ${n(now.humidity, 0)}%` },
+                { icon: Wind, text: `${t("weather.wind")} ${n(now.wind_kmh, 0)} ${t("weather.kmh")}` },
+                { icon: Umbrella, text: `${t("weather.rain")} ${n(today.rain_chance, 0)}%` },
+                { icon: Thermometer, text: `${degrees(today.t_max)} / ${degrees(today.t_min)}` },
+              ];
               return (
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <Icon aria-hidden className="size-14 text-primary" />
-                  <div>
-                    <p className="text-4xl font-extrabold">{degrees(now.temperature)}</p>
-                    <p className="text-sm text-muted-foreground">{t(`weather.sky.${name}`)}</p>
+                <div className="grid gap-3 border-t pt-4">
+                  <div className="flex items-center gap-4">
+                    <Icon aria-hidden className={`size-16 ${tint(now.code)}`} />
+                    <div>
+                      <p className="text-5xl leading-none font-extrabold">{degrees(now.temperature)}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{t(`weather.sky.${name}`)}</p>
+                    </div>
                   </div>
-                  <p className="flex items-center gap-1.5 text-sm">
-                    <Droplets aria-hidden className="size-4" /> {t("weather.humidity")} {n(now.humidity, 0)}%
-                  </p>
-                  <p className="flex items-center gap-1.5 text-sm">
-                    <Wind aria-hidden className="size-4" /> {t("weather.wind")} {n(now.wind_kmh, 0)} {t("weather.kmh")}
-                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {chips.map(({ icon: Chip, text }) => (
+                      <li key={text} className="flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-medium">
+                        <Chip aria-hidden className="size-3.5 text-sky-600" /> {text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               );
             })()}
 
-            {[...coming].map(([warning, i]) => (
-              <Alert key={warning} variant={warning === "storm" || warning === "heavy_rain" ? "destructive" : "warning"}>
-                <TriangleAlert />
-                <AlertDescription>
-                  <b>
-                    {weekday(weather.data!.days[i].date, i)}: {t(`weather.warn.${warning}`)}
-                  </b>{" "}
-                  {t(`weather.tip.${warning}`)}
-                </AlertDescription>
-              </Alert>
-            ))}
+            {[...coming].map(([warning, i]) => {
+              const bad = warning === "storm" || warning === "heavy_rain";
+              return (
+                <div key={warning} role="alert" className={`flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 ${bad ? "border-destructive/40 bg-destructive/10" : "border-gold/50 bg-gold-soft/60"}`}>
+                  <TriangleAlert aria-hidden className={`size-6 shrink-0 ${bad ? "text-destructive" : "text-warning"}`} />
+                  <p className="min-w-0 flex-1 text-sm">
+                    <b className="block">
+                      {weekday(weather.data!.days[i].date, i)}: {t(`weather.warn.${warning}`)}
+                    </b>
+                    {t(`weather.tip.${warning}`)}
+                  </p>
+                  <Link href="/chat" className="inline-flex min-h-10 items-center gap-1 text-sm font-bold text-warning hover:underline">
+                    {t("dash.seeAdvice")} <ArrowRight aria-hidden className="size-4" />
+                  </Link>
+                </div>
+              );
+            })}
 
-            <ol className="flex gap-2 overflow-x-auto pb-1">
+            <ol className="grid grid-flow-col auto-cols-[minmax(5.25rem,1fr)] gap-2 overflow-x-auto pb-1">
               {weather.data.days.map((day, i) => {
                 const [Icon, name] = sky(day.code);
                 return (
-                  <li key={day.date} className="grid min-w-24 flex-1 justify-items-center gap-1 rounded-2xl bg-muted p-2 text-center text-xs">
+                  <li key={day.date} className="grid justify-items-center gap-1 rounded-xl border px-1 py-2.5 text-center text-xs">
                     <span className="font-bold">{weekday(day.date, i)}</span>
-                    <Icon aria-label={t(`weather.sky.${name}`)} className="size-7 text-primary" />
+                    <Icon aria-hidden className={`size-7 ${tint(day.code)}`} />
                     <span className="text-sm font-extrabold">
-                      {degrees(day.t_max)} <span className="font-normal text-muted-foreground">{degrees(day.t_min)}</span>
+                      {degrees(day.t_max)}/{degrees(day.t_min)}
                     </span>
-                    <span>
-                      {t("weather.rain")} {n(day.rain_chance, 0)}%
-                    </span>
-                    <span className="text-muted-foreground">
-                      {n(day.rain_mm, 1)} {t("weather.mm")}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {t("weather.gust")} {n(day.gust_kmh, 0)}
+                    <span className="text-muted-foreground">{t(`weather.sky.${name}`)}</span>
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      <Umbrella aria-hidden className="size-3" />
+                      <span className="sr-only">{t("weather.rain")}</span>
+                      {n(day.rain_chance, 0)}%
                     </span>
                   </li>
                 );

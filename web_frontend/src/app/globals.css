@@ -3,69 +3,69 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Brihi theme: deep rice-leaf green (logo), lime sprout, wheat gold and the warm cream of the banner. */
+/* Brihi theme: neutral surfaces, one leaf green for actions, amber for warnings. */
 :root {
-  --radius: 0.9rem;
-  --background: #fbf6e6;
-  --foreground: #1d2b17;
-  --card: #fffdf6;
-  --card-foreground: #1d2b17;
-  --popover: #fffdf6;
-  --popover-foreground: #1d2b17;
-  --primary: #1b5a24;
-  --primary-foreground: #fdf9ea;
-  --secondary: #efe3bf;
-  --secondary-foreground: #3b3a1c;
-  --muted: #f3ebd0;
-  --muted-foreground: #6b6a4c;
-  --accent: #e9f2c8;
-  --accent-foreground: #1b4a1f;
-  --destructive: #b3321f;
-  --border: #e4d9b4;
-  --input: #dccf9f;
-  --ring: #6ea531;
-  --lime: #9fca34;
-  --gold: #e3a13b;
-  --gold-soft: #f6e2ae;
-  --leaf-deep: #0f3a17;
-  --success: #2f7d32;
-  --warning: #b9791a;
-  --sidebar: #123f1b;
-  --sidebar-foreground: #eef4d6;
-  --chart-1: #1b5a24;
-  --chart-2: #9fca34;
-  --chart-3: #e3a13b;
-  --chart-4: #5b8f3a;
-  --chart-5: #b3321f;
+  --radius: 0.625rem;
+  --background: #f7f9f7;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #15803d;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #526077;
+  --accent: #ecfdf3;
+  --accent-foreground: #14532d;
+  --destructive: #dc2626;
+  --border: #e2e8e2;
+  --input: #cbd5e1;
+  --ring: #16a34a;
+  --lime: #22c55e;
+  --gold: #f59e0b;
+  --gold-soft: #fef3c7;
+  --leaf-deep: #052e16;
+  --success: #15803d;
+  --warning: #b45309;
+  --sidebar: #f1f5f1;
+  --sidebar-foreground: #334155;
+  --chart-1: #15803d;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #0284c7;
+  --chart-5: #dc2626;
 }
 
 .dark {
-  --background: #0e1f12;
-  --foreground: #eef2dc;
-  --card: #14291a;
-  --card-foreground: #eef2dc;
-  --popover: #14291a;
-  --popover-foreground: #eef2dc;
-  --primary: #9fca34;
-  --primary-foreground: #0f2a14;
-  --secondary: #1e3824;
-  --secondary-foreground: #eef2dc;
-  --muted: #1a3220;
-  --muted-foreground: #a7b392;
-  --accent: #23421f;
-  --accent-foreground: #e4f0b8;
-  --destructive: #e0614d;
-  --border: #29432d;
-  --input: #35523a;
-  --ring: #9fca34;
-  --lime: #9fca34;
-  --gold: #e8b04f;
-  --gold-soft: #3b3115;
-  --leaf-deep: #0a1a0e;
-  --success: #7cc380;
-  --warning: #e8b04f;
-  --sidebar: #0a1a0e;
-  --sidebar-foreground: #eef2dc;
+  --background: #0b1220;
+  --foreground: #e5e9f0;
+  --card: #111a2b;
+  --card-foreground: #e5e9f0;
+  --popover: #111a2b;
+  --popover-foreground: #e5e9f0;
+  --primary: #4ade80;
+  --primary-foreground: #052e16;
+  --secondary: #1c2740;
+  --secondary-foreground: #e5e9f0;
+  --muted: #1a2438;
+  --muted-foreground: #9aa7bd;
+  --accent: #13301f;
+  --accent-foreground: #bbf7d0;
+  --destructive: #f87171;
+  --border: #243049;
+  --input: #33415c;
+  --ring: #4ade80;
+  --lime: #4ade80;
+  --gold: #fbbf24;
+  --gold-soft: #3a2e10;
+  --leaf-deep: #052e16;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --sidebar: #111a2b;
+  --sidebar-foreground: #cbd5e1;
 }
 
 @theme inline {
@@ -104,24 +104,17 @@
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
-  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-xl: calc(var(--radius) + 3px);
+  --radius-2xl: calc(var(--radius) + 6px);
 }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { -webkit-text-size-adjust: 100%; font-size: 106.25%; } /* slightly larger text for farmers */
+  html { -webkit-text-size-adjust: 100%; }
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "kern", "liga";
     line-height: 1.6; /* Bangla glyphs need more leading than Latin */
-  }
-  /* soft golden "field" wash like the banner */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 60%),
-      radial-gradient(50rem 30rem at 100% 0%, color-mix(in oklab, var(--lime) 16%, transparent), transparent 60%);
   }
 }
 

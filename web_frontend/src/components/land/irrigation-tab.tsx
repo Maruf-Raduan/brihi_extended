@@ -9,7 +9,7 @@ import { WaterChart } from "@/components/app/water-chart";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -105,14 +105,13 @@ function AdviceCard({ land, advice, setAdvice, onEditLand, onLogged }: { land: L
     <Card>
       <CardHeader>
         <CardTitle className="text-lg">{t("irr.title")}</CardTitle>
-        <CardDescription>{t("irr.sub")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5">
         <form onSubmit={run} className="grid gap-4 sm:grid-cols-2" noValidate>
           <Field id="ir-date" label={t("irr.date")}>
             <Input id="ir-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
           </Field>
-          <Field id="ir-scn" label={t("irr.scenario")} hint={t("irr.scenarioHint")}>
+          <Field id="ir-scn" label={t("irr.scenario")}>
             <Select value={scenario} onValueChange={(v) => setScenario(v as PercolationScenario)}>
               <SelectTrigger id="ir-scn">
                 <SelectValue />
@@ -131,7 +130,6 @@ function AdviceCard({ land, advice, setAdvice, onEditLand, onLogged }: { land: L
               <label htmlFor="ir-flower" className="text-sm font-bold">
                 {t("irr.flowering")}
               </label>
-              <p className="text-xs text-muted-foreground">{t("irr.floweringHint")}</p>
             </div>
             <Switch id="ir-flower" checked={flowering} onCheckedChange={setFlowering} />
           </div>
@@ -229,7 +227,6 @@ function AdviceResult({ advice, land, logging, logged, onLogFollowed }: { advice
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-xs text-muted-foreground">{t("irr.volumeNote")}</p>
       </section>
 
       {advice.replayed_days.length > 1 ? (
@@ -263,15 +260,6 @@ function AdviceResult({ advice, land, logging, logged, onLogFollowed }: { advice
         </Alert>
       ) : null}
 
-      <details className="rounded-xl border bg-muted/40 p-3 text-sm">
-        <summary className="cursor-pointer font-bold">{t("common.assumptions")}</summary>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-          {advice.assumptions.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-          {advice.percolation?.soil_note ? <li>{advice.percolation.soil_note}</li> : null}
-        </ul>
-      </details>
     </div>
   );
 }
@@ -305,7 +293,6 @@ function ObservationCard({ land, onSaved }: { land: Land; onSaved: () => void })
     <Card>
       <CardHeader>
         <CardTitle>{t("irr.obs.title")}</CardTitle>
-        <CardDescription>{t("irr.obs.sub")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="grid gap-4" noValidate>

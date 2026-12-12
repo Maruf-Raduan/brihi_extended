@@ -97,7 +97,6 @@ export function CalendarTab({ land, goToCrops, goToIrrigation, goToFertilizer }:
                         {t(`cal.note.${note}`)}
                       </p>
                     ))}
-                    {e.source_page ? <p className="text-xs text-muted-foreground">{t(`cal.source.${e.source_page === "72" ? "frg" : "awd"}`)}</p> : null}
                   </li>
                 ))}
               </ul>

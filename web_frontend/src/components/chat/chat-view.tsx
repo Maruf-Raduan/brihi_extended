@@ -133,7 +133,7 @@ export function ChatView() {
     <>
       <PageHeader
         title={t("chat.title")}
-        sub={t("chat.sub")}
+       
         actions={
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => setCalling(true)} disabled={busy}>

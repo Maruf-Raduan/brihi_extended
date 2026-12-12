@@ -95,7 +95,7 @@ function Picture({ src, caption, size }: { src: string; caption: string; size: n
 }
 
 export function SatelliteTab({ land }: { land: Land }) {
-  const { t, n, d } = useI18n();
+  const { t, d } = useI18n();
   const sat = useResource(() => api.satellite(land.id), land.id);
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -189,7 +189,6 @@ export function SatelliteTab({ land }: { land: Land }) {
               );
             })}
           </ol>
-          <p className="mt-2 text-xs text-muted-foreground">{t("sat.storyHint")}</p>
         </CardContent>
       </Card>
       <Card>
@@ -224,9 +223,6 @@ export function SatelliteTab({ land }: { land: Land }) {
           <Chart points={points} selected={index} onSelect={setPicked} />
         </div>
       </details>
-      <p className="text-xs text-muted-foreground">
-        {t("sat.caveat")} ({n(side_m, 0)} × {n(side_m, 0)} {t("sat.metre")})
-      </p>
     </div>
   );
 }

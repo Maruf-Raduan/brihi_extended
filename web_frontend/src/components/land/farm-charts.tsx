@@ -93,7 +93,6 @@ export function FarmCharts({ seasons, categories }: { seasons: FarmSeason[]; cat
                 </span>
               </div>
             ))}
-            {prior ? <p className="text-xs text-muted-foreground">{t("farm.prices")}</p> : null}
           </CardContent>
         </Card>
       ) : null}

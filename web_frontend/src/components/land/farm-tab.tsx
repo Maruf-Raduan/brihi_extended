@@ -238,7 +238,6 @@ function Compare({ seasons }: { seasons: FarmSeason[] }) {
     <Card>
       <CardHeader>
         <CardTitle>{t("farm.compare")}</CardTitle>
-        <CardDescription>{t("farm.compareSub")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <div className="overflow-x-auto">
@@ -321,14 +320,15 @@ function Estimate({ land, season, year }: { land: Land; season: Season; year: nu
                 </span>
               )}
             </div>
-            <div className="grid gap-2 rounded-xl border p-3">
-              <p className="text-sm font-bold">{t("why.title")}</p>
-              <p className="text-xs text-muted-foreground">
+            <details>
+                <summary className="cursor-pointer text-sm font-bold">{t("why.ask")}</summary>
+                <div className="mt-2 grid gap-1">
+                  <p className="text-xs text-muted-foreground">
                 {t(estimate.data.why.start_is_own ? "why.startOwn" : "why.startTypical")}: <b>{money(estimate.data.why.start)}</b>
               </p>
               <Why effects={estimate.data.why.effects} />
-              <p className="text-xs text-muted-foreground">{t("why.note")}</p>
-            </div>
+                </div>
+              </details>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
               {CATEGORIES.map((c) => (
                 <div key={c} className="flex justify-between gap-2 border-b py-1">

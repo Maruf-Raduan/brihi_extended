@@ -30,12 +30,13 @@ import { useI18n } from "@/lib/i18n";
 import { useResource } from "@/lib/use-resource";
 import { cn } from "@/lib/utils";
 
-/** Ten pages, shown as four big groups so nothing hides behind sideways scrolling. */
+/** The land's pages in a few groups, so nothing hides behind sideways scrolling. */
 const GROUPS = [
   { key: "land.group.field", icon: Sprout, tabs: [["overview", Info], ["disease", Leaf], ["satellite", Satellite]] },
   { key: "land.group.water", icon: Droplets, tabs: [["irrigation", Droplets], ["fertilizer", FlaskConical]] },
   { key: "land.group.crop", icon: Wheat, tabs: [["crops", Wheat], ["calendar", CalendarDays], ["variety", Sprout]] },
-  { key: "land.group.money", icon: Wallet, tabs: [["farm", Wallet], ["history", History]] },
+  { key: "land.group.money", icon: Wallet, tabs: [["farm", Wallet]] },
+  { key: "land.group.history", icon: History, tabs: [["history", History]] },
 ] as const;
 type Tab = (typeof GROUPS)[number]["tabs"][number][0];
 const TABS: readonly string[] = GROUPS.flatMap((g) => g.tabs.map(([v]) => v));
@@ -107,7 +108,7 @@ export function LandDetail() {
         </Button>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{l.name}</h1>
+            <h1 className="text-xl font-bold text-foreground sm:text-2xl">{l.name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <AezBadge aezNo={l.aez_no} status={l.aez_status} />
               <span>
@@ -117,22 +118,22 @@ export function LandDetail() {
             </div>
           </div>
           <div className="flex w-full gap-2 sm:w-auto">
-            <Button asChild size="lg" className="flex-1 sm:flex-none">
+            <Button asChild className="flex-1 sm:flex-none">
               <Link href={`/chat?land=${l.id}`}>
-                <MessageCircle className="size-5" /> {t("dash.askAi")}
+                <MessageCircle /> {t("dash.askAi")}
               </Link>
             </Button>
-            <Button variant="outline" size="icon" className="size-12 rounded-xl" onClick={() => setEditOpen(true)} aria-label={t("common.edit")} title={t("common.edit")}>
+            <Button variant="outline" size="icon" onClick={() => setEditOpen(true)} aria-label={t("common.edit")} title={t("common.edit")}>
               <Pencil />
             </Button>
-            <Button variant="outline" size="icon" className="size-12 rounded-xl text-destructive" onClick={() => setDeleteOpen(true)} aria-label={t("common.delete")} title={t("common.delete")}>
+            <Button variant="outline" size="icon" className="text-destructive" onClick={() => setDeleteOpen(true)} aria-label={t("common.delete")} title={t("common.delete")}>
               <Trash2 />
             </Button>
           </div>
         </div>
       </div>
 
-      <nav className="grid grid-cols-4 gap-2" aria-label={l.name}>
+      <nav className="grid grid-cols-5 gap-1 rounded-xl bg-muted p-1 sm:w-fit" aria-label={l.name}>
         {GROUPS.map((g) => (
           <button
             key={g.key}
@@ -140,20 +141,20 @@ export function LandDetail() {
             aria-pressed={g === group}
             onClick={() => (g === group ? undefined : setTab(g.tabs[0][0]))}
             className={cn(
-              "flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 py-2 text-center text-sm leading-tight font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-              g === group ? "border-primary bg-primary text-primary-foreground shadow-sm" : "bg-card text-foreground hover:bg-accent",
+              "flex min-h-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-center text-xs leading-tight font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:min-h-9 sm:flex-row sm:gap-2 sm:px-4 sm:text-sm",
+              g === group ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <g.icon className="size-7" aria-hidden />
+            <g.icon className="size-4" aria-hidden />
             {t(g.key)}
           </button>
         ))}
       </nav>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList aria-label={t(group.key)} className={cn("grid overflow-visible", group.tabs.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
+        <TabsList aria-label={t(group.key)} className={group.tabs.length === 1 ? "sr-only" : "gap-5 rounded-none border-b bg-transparent p-0"}>
           {group.tabs.map(([value, Icon]) => (
-            <TabsTrigger key={value} value={value} className="h-auto min-h-14 flex-col gap-1 px-1 py-2 leading-tight whitespace-normal sm:flex-row sm:gap-2 [&_svg]:size-5">
+            <TabsTrigger key={value} value={value} className="h-10 rounded-none border-b-2 border-transparent px-1 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none">
               <Icon aria-hidden /> {t(`lands.detail.${value}`)}
             </TabsTrigger>
           ))}

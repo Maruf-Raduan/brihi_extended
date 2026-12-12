@@ -64,7 +64,6 @@ export function FieldHealth({ lands }: { lands: Land[] }) {
           </CardContent>
         </Card>
       )}
-      <p className="text-xs text-muted-foreground">{t("health.note")}</p>
     </section>
   );
 }

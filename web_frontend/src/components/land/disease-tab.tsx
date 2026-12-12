@@ -47,7 +47,6 @@ export function DiseaseTab({ land }: { land: Land }) {
         />
       ) : (
         <div className="grid gap-2">
-          <p className="text-sm text-muted-foreground">{t("leaf.intro")}</p>
           <Button className="w-fit" onClick={() => setWalk({ parent: null })}>
             <Footprints /> {t("leaf.walk.start")}
           </Button>
@@ -84,9 +83,6 @@ export function DiseaseTab({ land }: { land: Land }) {
                         <li key={step}>{step}</li>
                       ))}
                     </ul>
-                    <a href={r.advice.url} target="_blank" rel="noreferrer" className="w-fit text-xs text-muted-foreground underline">
-                      {t("leaf.source")} {r.advice.page}
-                    </a>
                   </div>
                 ) : null}
                 <p className="text-sm font-semibold">{t(`leaf.action.${r.action}`)}</p>

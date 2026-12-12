@@ -48,7 +48,6 @@ export function CropsTab({ land, cycles, loading, error, reload }: { land: Land;
           <Plus /> {t("crops.new")}
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">{t("crops.clockNote")}</p>
 
       {error ? (
         <ErrorState error={error} onRetry={() => void reload()} />
@@ -209,7 +208,7 @@ function NewCycleDialog({ open, onOpenChange, land, hasActive, onSaved }: { open
                   </SelectContent>
                 </Select>
               </Field>
-              <Field id="cy-variety" label={t("crops.variety")} optional optionalLabel={t("common.optional")} hint={t("crops.variety.hint")}>
+              <Field id="cy-variety" label={t("crops.variety")} optional optionalLabel={t("common.optional")}>
                 <Select value={variety} onValueChange={setVariety}>
                   <SelectTrigger id="cy-variety">
                     <SelectValue placeholder={t("crops.variety.pick")} />
@@ -278,7 +277,7 @@ function NewCycleDialog({ open, onOpenChange, land, hasActive, onSaved }: { open
 
           {step === 2 ? (
             <>
-              <Field id="cy-goal" label={t("crops.goal")} optional optionalLabel={t("common.optional")} hint={t("crops.goal.hint")}>
+              <Field id="cy-goal" label={t("crops.goal")} optional optionalLabel={t("common.optional")}>
                 <Input id="cy-goal" inputMode="decimal" value={goal} onChange={(e) => setGoal(e.target.value)} placeholder="6.0" />
               </Field>
               <div className="rounded-xl border bg-muted/40 p-3 text-sm">

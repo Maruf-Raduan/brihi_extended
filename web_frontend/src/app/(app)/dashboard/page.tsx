@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Droplets, FlaskConical, Leaf, MessageCircle, Plus, Satellite, Sprout, Wallet, Wheat } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Droplets, FlaskConical, Leaf, MessageCircle, Plus, Sprout, Store } from "lucide-react";
 
 import { EmptyState, ErrorState } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
@@ -15,6 +16,7 @@ import { WeatherCard } from "@/components/land/weather-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { API_BASE_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -30,9 +32,11 @@ export default function DashboardPage() {
   const { t, n, d, lang } = useI18n();
   const { user } = useAuth();
   const [formOpen, setFormOpen] = useState(false);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [service, setService] = useState<{ title: string; to: (landId: string) => string } | null>(null);
+  const router = useRouter();
 
   const lands = useResource(() => loadLandsWithCrops(), "lands");
+  const prices = useResource(() => api.ricePrices(), "rice");
   const varieties = useResource(() => api.listVarieties(), "varieties");
   const recent = useResource(async () => {
     const items = lands.data ?? [];
@@ -42,19 +46,22 @@ export default function DashboardPage() {
 
   const vmap = new Map((varieties.data ?? []).map((v) => [v.variety_id, v]));
   const items = lands.data ?? [];
-  const totalArea = items.reduce((s, x) => s + Number(x.land.area_decimal), 0);
-  const activeCount = items.filter((x) => x.active).length;
-  const chosen = items.find((x) => x.land.id === picked) ?? items.find((x) => x.active) ?? items[0];
+  const [before, last] = prices.data?.history.slice(-2) ?? [];
+  const change = before && last ? ((last.taka_per_kg - before.taka_per_kg) / before.taka_per_kg) * 100 : 0;
+  const marketSub = last ? t("dash.svc.marketPrice", { price: n(last.taka_per_kg, 1), change: `${change > 0 ? "+" : ""}${n(change, 1)}` }) : t("dash.svc.marketSub");
+  // a service is about one field: ask which only when there is more than one
+  const openService = (title: string, to: (landId: string) => string) => (items.length === 1 ? router.push(to(items[0].land.id)) : setService({ title, to }));
 
   return (
     <>
       <PageHeader
         title={t("dash.greeting", { name: user?.full_name ?? "" })}
-        sub={t("dash.sub")}
         actions={
-          <Button onClick={() => setFormOpen(true)}>
-            <Plus /> {t("lands.new")}
-          </Button>
+          <>
+            <Button onClick={() => setFormOpen(true)}>
+              <Plus /> {t("lands.new")}
+            </Button>
+          </>
         }
       />
 
@@ -81,33 +88,21 @@ export default function DashboardPage() {
           }
         />
       ) : (
-        <div className="grid gap-8">
-          <WeatherCard lands={items.map((x) => x.land)} />
+        <div className="grid grid-cols-1 gap-8">
+          <WeatherCard land={items[0].land} />
 
-          {chosen ? (
-            <section aria-labelledby="quick" className="grid gap-3">
-              <h2 id="quick" className="text-xl font-extrabold">
-                {t("dash.quick")}
-              </h2>
-              {items.length > 1 ? (
-                <div className="flex flex-wrap gap-2" role="group" aria-label={t("dash.chooseLand")}>
-                  {items.map(({ land }) => (
-                    <Button key={land.id} variant={land.id === chosen.land.id ? "default" : "outline"} aria-pressed={land.id === chosen.land.id} className="h-11 rounded-full" onClick={() => setPicked(land.id)}>
-                      {land.name}
-                    </Button>
-                  ))}
-                </div>
-              ) : null}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <QuickLink href={`/lands/${chosen.land.id}?tab=disease`} icon={<Leaf />} label={t("lands.detail.disease")} tone="bg-primary text-primary-foreground" />
-                <QuickLink href={`/chat?land=${chosen.land.id}`} icon={<MessageCircle />} label={t("dash.askAi")} tone="bg-lime text-leaf-deep" />
-                <QuickLink href={`/lands/${chosen.land.id}?tab=irrigation`} icon={<Droplets />} label={t("dash.irrigationToday")} tone="bg-card text-foreground border" />
-                <QuickLink href={`/lands/${chosen.land.id}?tab=fertilizer`} icon={<FlaskConical />} label={t("dash.fertilizer")} tone="bg-card text-foreground border" />
-                <QuickLink href={`/lands/${chosen.land.id}?tab=farm`} icon={<Wallet />} label={t("lands.detail.farm")} tone="bg-gold text-[#2b2108]" />
-                <QuickLink href={`/lands/${chosen.land.id}?tab=satellite`} icon={<Satellite />} label={t("lands.detail.satellite")} tone="bg-card text-foreground border" />
-              </div>
-            </section>
-          ) : null}
+          <section aria-labelledby="quick" className="grid gap-3">
+            <h2 id="quick" className="text-lg font-extrabold">
+              {t("dash.services")}
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <Service onClick={() => openService(t("dash.fertilizer"), (id) => `/lands/${id}?tab=fertilizer`)} icon={<FlaskConical />} title={t("dash.fertilizer")} sub={t("dash.svc.fertSub")} frame="border-green-500/60" tone="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300" />
+              <Service onClick={() => openService(t("lands.detail.disease"), (id) => `/lands/${id}?tab=disease`)} icon={<Leaf />} title={t("lands.detail.disease")} sub={t("dash.svc.diseaseSub")} frame="border-sky-500/60" tone="bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300" />
+              <Service onClick={() => openService(t("dash.svc.market"), (id) => `/lands/${id}?tab=farm`)} icon={<Store />} title={t("dash.svc.market")} sub={marketSub} frame="border-amber-500/60" tone="bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300" />
+              <Service onClick={() => openService(t("dash.askAi"), (id) => `/chat?land=${id}`)} icon={<MessageCircle />} title={t("dash.askAi")} sub={t("dash.svc.askSub")} frame="border-violet-500/60" tone="bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300" />
+              <Service onClick={() => openService(t("dash.irrigationToday"), (id) => `/lands/${id}?tab=irrigation`)} icon={<Droplets />} title={t("dash.irrigationToday")} sub={t("dash.svc.waterSub")} frame="border-blue-500/60" tone="bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300" />
+            </div>
+          </section>
 
           <DiseaseDue />
 
@@ -123,12 +118,6 @@ export default function DashboardPage() {
               ))}
             </div>
           </section>
-
-          <dl className="grid grid-cols-3 gap-2 sm:gap-4">
-            <Stat icon={<Sprout />} label={t("dash.lands")} value={n(items.length, 0)} />
-            <Stat icon={<Wheat />} label={t("dash.activeCrops")} value={n(activeCount, 0)} />
-            <Stat icon={<Droplets />} label={t("dash.area")} value={`${n(totalArea, 2)} ${t("unit.decimal")}`} />
-          </dl>
 
           <section aria-labelledby="rc" className="grid gap-3">
             <h2 id="rc" className="text-lg font-extrabold">
@@ -156,28 +145,43 @@ export default function DashboardPage() {
         </div>
       )}
 
+      <Dialog open={service !== null} onOpenChange={(open) => (open ? null : setService(null))}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {service?.title} · {t("dash.chooseLand")}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-2">
+            {items.map(({ land }) => (
+              <Button key={land.id} asChild variant="outline" size="lg" className="justify-between">
+                <Link href={service?.to(land.id) ?? "#"}>
+                  {land.name}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {n(land.area_decimal, 2)} {t("unit.decimal")}
+                  </span>
+                </Link>
+              </Button>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <LandFormDialog open={formOpen} onOpenChange={setFormOpen} onSaved={() => void lands.reload()} />
     </>
   );
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function Service({ onClick, icon, title, sub, frame, tone }: { onClick: () => void; icon: React.ReactNode; title: string; sub: string; frame: string; tone: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 rounded-2xl border bg-card px-2 py-3 text-center">
-      <span className="text-primary [&_svg]:size-5" aria-hidden>
+    <button type="button" onClick={onClick} className={`flex cursor-pointer items-center gap-3 rounded-xl border bg-card p-3 text-left outline-none transition-shadow hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 ${frame}`}>
+      <span className={`grid size-9 shrink-0 place-items-center rounded-lg [&_svg]:size-4 ${tone}`} aria-hidden>
         {icon}
       </span>
-      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
-      <dd className="text-xl font-extrabold text-primary">{value}</dd>
-    </div>
-  );
-}
-
-function QuickLink({ href, icon, label, tone }: { href: string; icon: React.ReactNode; label: string; tone: string }) {
-  return (
-    <Link href={href} className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl px-3 py-4 text-center text-base leading-tight font-bold shadow-sm outline-none transition-transform focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:hover:-translate-y-0.5 [&_svg]:size-9 ${tone}`}>
-      {icon}
-      {label}
-    </Link>
+      <span className="min-w-0">
+        <span className="block text-sm leading-tight font-bold">{title}</span>
+        <span className="block text-xs text-muted-foreground">{sub}</span>
+      </span>
+    </button>
   );
 }

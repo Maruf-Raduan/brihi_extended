@@ -7,7 +7,7 @@ import { Field } from "@/components/app/field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import * as api from "@/lib/endpoints";
@@ -61,7 +61,6 @@ export function VarietyTab({ land }: { land: Land }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-lg">{t("var.title")}</CardTitle>
-        <CardDescription>{t("var.sub")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5">
         <form onSubmit={run} className="grid gap-4 sm:grid-cols-2" noValidate>
