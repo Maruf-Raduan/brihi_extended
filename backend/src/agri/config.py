@@ -23,7 +23,7 @@ class Settings(BaseSettings):
 
     # Gemini (chat + embeddings). Model names are configurable; check them against Google's current list.
     google_api_key: str = Field(default="", description="Gemini API key (GOOGLE_API_KEY)")
-    gemini_chat_model: str = "gemini-2.5-flash"
+    gemini_chat_model: str = "gemini-3.5-flash"
     gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
     gemini_embedding_model: str = "gemini-embedding-001"
     # 'gemini' for real runs; 'hash' = deterministic offline embedding, for tests and demos only

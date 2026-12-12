@@ -184,7 +184,7 @@ See [`mobile_app/README.md`](mobile_app/README.md) for details.
 | `DATABASE_URL` | – | PostgreSQL connection string (set by Compose in Docker) |
 | `JWT_SECRET` | – | Signing key for access tokens; use 32+ random bytes |
 | `GOOGLE_API_KEY` | – | Gemini key for chat and embeddings |
-| `GEMINI_CHAT_MODEL` / `GEMINI_EMBEDDING_MODEL` | `gemini-2.5-flash` / `gemini-embedding-001` | Model names |
+| `GEMINI_CHAT_MODEL` / `GEMINI_EMBEDDING_MODEL` | `gemini-3.5-flash` / `gemini-embedding-001` | Model names |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` for offline demos and tests |
 | `WEATHER_SOURCE` | `openmeteo` | `openmeteo` (live) or `stored` (2015–2025 series, for reproducible research replays) |
 | `CHROMA_PATH` | `var/chroma` | Knowledge-base location |
