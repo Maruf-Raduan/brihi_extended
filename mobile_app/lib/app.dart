@@ -13,6 +13,9 @@ import 'package:brihi/core/network/api_exception.dart';
 import 'package:brihi/core/notifications/local_reminder_device.dart';
 import 'package:brihi/core/notifications/reminder_plan.dart';
 import 'package:brihi/core/notifications/reminder_service.dart';
+import 'package:brihi/core/notifications/background.dart';
+import 'package:brihi/core/notifications/risk_alerts.dart';
+import 'package:brihi/core/notifications/risk_loader.dart';
 import 'package:brihi/core/router/app_router.dart';
 import 'package:brihi/core/storage/token_storage.dart';
 import 'package:brihi/core/theme/app_theme.dart';
@@ -40,8 +43,9 @@ class _BrihiAppState extends State<BrihiApp> {
   late final LandsStore _lands = LandsStore(_api);
   late final AuthController _auth = AuthController(api: _api, client: _client, tokens: _tokens, i18n: _i18n);
   late final GoRouter _router = buildRouter(_auth);
-  late final ReminderService _reminders =
-      ReminderService(widget.prefs, LocalReminderDevice(_i18n), _loadCalendars);
+  late final LocalReminderDevice _device = LocalReminderDevice(_i18n);
+  late final ReminderService _reminders = ReminderService(widget.prefs, _device, _loadCalendars);
+  late final RiskAlerts _risks = RiskAlerts(widget.prefs, _device, _i18n.t, () => loadRisks(_api));
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(onResume: _syncReminders);
 
   Future<List<LandCalendar>> _loadCalendars() async {
@@ -59,7 +63,9 @@ class _BrihiAppState extends State<BrihiApp> {
   }
 
   void _syncReminders() {
-    if (_auth.status == AuthStatus.authenticated) unawaited(_reminders.sync());
+    if (_auth.status != AuthStatus.authenticated) return;
+    unawaited(_reminders.sync());
+    unawaited(_risks.check());
   }
 
   @override
@@ -68,6 +74,8 @@ class _BrihiAppState extends State<BrihiApp> {
     _auth.addListener(_onAuthChanged);
     _lands.addListener(_onLandsChanged);
     _i18n.addListener(_syncReminders);
+    _reminders.addListener(_onReminderSwitch);
+    if (_reminders.enabled) unawaited(scheduleRiskCheck(true));
     _lifecycle; // create it now: a late field is otherwise never built
     unawaited(_auth.restore());
   }
@@ -85,9 +93,16 @@ class _BrihiAppState extends State<BrihiApp> {
     }
   }
 
+  void _onReminderSwitch() {
+    unawaited(scheduleRiskCheck(_reminders.enabled));
+    if (_reminders.enabled) unawaited(_risks.check());
+  }
+
   /// Starting offline also shows the login screen; the token is still there then, and the reminders stay.
   Future<void> _clearRemindersIfSignedOut() async {
-    if (await _tokens.read() == null) await _reminders.clear();
+    if (await _tokens.read() != null) return;
+    await _reminders.clear();
+    await _risks.forget();
   }
 
   /// Every change to lands or crop cycles reloads the store, so this is where reminders are refreshed.
@@ -100,6 +115,7 @@ class _BrihiAppState extends State<BrihiApp> {
     _lifecycle.dispose();
     _lands.removeListener(_onLandsChanged);
     _i18n.removeListener(_syncReminders);
+    _reminders.removeListener(_onReminderSwitch);
     _reminders.dispose();
     _auth.removeListener(_onAuthChanged);
     _router.dispose();

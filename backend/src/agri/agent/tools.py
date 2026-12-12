@@ -20,6 +20,7 @@ from agri.rag import store
 from agri.services import calendar as cal_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
+from agri.services import satellite as sat_svc
 from agri.services import variety as var_svc
 from agri.services.errors import NotFound, Unprocessable
 from agri.weather.factory import make_provider
@@ -365,5 +366,27 @@ def get_crop_calendar(config: RunnableConfig, land_id: str | None = None) -> str
     return _guard(run)
 
 
-ALL_TOOLS = [get_crop_calendar, aez_lookup, knowledge_search, list_my_lands, get_land_history, get_fertilizer_advice, get_irrigation_advice,
+@tool
+def get_satellite_observation(config: RunnableConfig, land_id: str | None = None) -> str:
+    """How the field looks from Sentinel-2 satellite images: NDVI (plant density) and NDWI (surface water) by date, and
+    a plain state per date and per period (water, bare, dense, growing, falling, some), and
+    risk flags: flood (water where plants stood), waterlogging (water for two weeks or more), decline (plant density
+    well below its recent peak, harvest not near). `behind` means the field is thinner than its neighbourhood today;
+    `inspect` says whether someone should go and look. For "which of my lands need a visit" call list_my_lands, then
+    this for each. `risks` at the top is today's; status old or no_data means there is
+    no recent clear image, so today's risks cannot be judged. Explain in words rather than numbers. The flags are
+    signals to go and check, not a diagnosis: it cannot tell disease or nutrient lack. Use it for "how is my field
+    doing / is there a flood / what does the satellite show"."""
+    def run():
+        lid = _land_id(config, land_id)
+        with connection() as conn:
+            land = conn.execute("select * from lands where id=%s", (lid,)).fetchone()
+            out = sat_svc.land_observation(conn, land, _today(config))
+        # enough for a trend, and without the picture links: small enough for the model
+        out["points"] = [{k: p[k] for k in ("date", "ndvi", "ndwi", "state", "risks")} for p in out["points"][-12:]]
+        return out
+    return _guard(run)
+
+
+ALL_TOOLS = [get_satellite_observation, get_crop_calendar, aez_lookup, knowledge_search, list_my_lands, get_land_history, get_fertilizer_advice, get_irrigation_advice,
              get_variety_advice, get_weather]

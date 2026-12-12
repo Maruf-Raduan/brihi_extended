@@ -26,6 +26,7 @@ dependencies:
   timezone: ^0.10.1
   speech_to_text: ^7.5.0
   audioplayers: ^6.8.1
+  workmanager: ^0.10.10
 dev_dependencies:
   flutter_test:
     sdk: flutter

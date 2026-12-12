@@ -192,6 +192,12 @@ class AgriApi {
         'land_id': landId,
       }));
 
+  /// Today's satellite risk flags of a land, or null when there is no recent clear image to judge by.
+  Future<List<String>?> satelliteRisks(String landId) async {
+    final body = asMap(await _client.privateCall('GET', '/lands/${_id(landId)}/satellite'));
+    return body['status'] == 'ok' ? asStringList(body['risks']) : null;
+  }
+
   /// The answer read aloud, as a WAV file.
   Future<Uint8List> chatSpeech(String text) =>
       _client.privateBytes('POST', '/chat/speech', body: {'text': text.length > 4000 ? text.substring(0, 4000) : text});

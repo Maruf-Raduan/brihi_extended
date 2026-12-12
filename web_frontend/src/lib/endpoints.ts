@@ -71,6 +71,7 @@ export const adviceHistory = (landId: string, kind?: T.AdviceRecord["kind"], lim
 // ---- chat -------------------------------------------------------------------------------------------------
 export const chatSend = (b: { message: string; session_id?: string | null; land_id?: string | null }) =>
   private_api_call<T.ChatReply>("/chat", { method: "POST", body: b });
+export const satellite = (landId: string) => private_api_call<T.SatelliteObservation>(`/lands/${q(landId)}/satellite`);
 export const chatSpeech = (text: string) => private_api_call<Blob>("/chat/speech", { method: "POST", body: { text }, blob: true });
 export const listChatSessions = () => private_api_call<T.ChatSession[]>("/chat/sessions");
 export const listChatMessages = (sessionId: string) => private_api_call<T.ChatMessage[]>(`/chat/sessions/${q(sessionId)}/messages`);

@@ -15,6 +15,7 @@ from agri.security import create_token, hash_password, verify_password
 from agri.services import calendar as cal_svc
 from agri.services import fertilizer as fert_svc
 from agri.services import irrigation as irr_svc
+from agri.services import satellite as sat_svc
 from agri.services import speech
 from agri.services import variety as var_svc
 from agri.services.errors import NotFound, Unprocessable
@@ -312,6 +313,15 @@ def chat(body: S.ChatIn, user=Depends(current_user), conn=Depends(get_conn), age
     except Exception as e:  # model/provider failure: answer with a clean 502 (a bare 500 carries no CORS headers)
         log.exception("chat agent failed")
         raise HTTPException(502, f"chat model unreachable: {type(e).__name__}")
+
+
+@router.get("/lands/{land_id}/satellite", tags=["satellite"])
+def satellite(land=Depends(owned_land), conn=Depends(get_conn)):
+    try:
+        return sat_svc.land_observation(conn, land, bd_today())
+    except Exception as e:  # the public service is outside our control
+        log.exception("satellite fetch failed")
+        raise HTTPException(502, f"satellite service unreachable: {type(e).__name__}")
 
 
 @router.post("/chat/speech", tags=["chat"])

@@ -399,3 +399,30 @@ export interface CropCalendar {
   events: CalendarEvent[];
   notes: CalendarNote[];
 }
+
+export type FieldState = "water" | "bare" | "dense" | "growing" | "falling" | "some";
+
+export type FieldRisk = "flood" | "waterlogging" | "decline";
+
+export interface SatellitePoint {
+  risks: FieldRisk[];
+  state: FieldState;
+  date: string;
+  ndvi: number;
+  ndwi: number;
+  image: string;
+  ndvi_image: string;
+}
+
+export interface SatelliteObservation {
+  land_id: string;
+  side_m: number;
+  context_m: number;
+  status: "ok" | "old" | "no_data";
+  behind: boolean | null;
+  neighbour_ndvi: number | null;
+  inspect: boolean | null;
+  risks: FieldRisk[];
+  points: SatellitePoint[];
+  periods: { state: FieldState; from: string; to: string }[];
+}

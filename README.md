@@ -61,6 +61,7 @@ The same backend serves a web app and an Android app.
 | **Variety shortlist** | Rule-based BRRI filter (season, land type, transplanting window, stress tolerances, maximum duration) ranked by BRRI average yield, with the reasons each variety passed. |
 | **Crop calendar** | What to do this week and next for the active crop: basal fertilizer, urea splits, when to stop irrigating, harvest. Dates estimated from the variety's duration are labelled. Android can remind at 7 a.m. |
 | **Field diary** | Lands, crop cycles, irrigation and fertilizer logs, water-state history and stored advice records per farmer. |
+| **Satellite view** | A year of Sentinel-2 plant density (NDVI) and water (NDWI) for each land, from the public Planetary Computer, with a plain-language timeline and flags for possible flood, long waterlogging and unusual decline. Uses a square of the land's area around its point. |
 | **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). Speak a question (browser or phone speech recognition) and listen to the answer in a Gemini voice. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
 | **Web and Android clients** | Same API and the same Bangla/English strings; light and dark themes. |
@@ -208,7 +209,7 @@ Interactive documentation is served at `/docs` when the API runs on its own (`ht
 | Diary | `…/irrigation-logs` · `…/fertilizer-logs` · `…/water-observations` · `…/water-state` |
 | Advice | `POST /lands/{id}/advice/irrigation` · `/fertilizer` · `/variety` · `GET /lands/{id}/advice` |
 | Reference | `GET /reference/aez` · `/varieties` · `/soil-types` · `/percolation-evidence` |
-| Chat | `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
+| Chat | `GET /lands/{id}/satellite` · `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
 | Health | `GET /health` |
 
 Example – irrigation advice for today:

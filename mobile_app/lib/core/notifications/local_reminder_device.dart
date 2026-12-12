@@ -4,9 +4,10 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/notifications/reminder_plan.dart';
 import 'package:brihi/core/notifications/reminder_service.dart';
+import 'package:brihi/core/notifications/risk_alerts.dart';
 
 /// Android local notifications: no server, SMS or push service.
-class LocalReminderDevice implements ReminderDevice {
+class LocalReminderDevice implements ReminderDevice, AlertDevice {
   LocalReminderDevice(this._i18n);
 
   final I18n _i18n;
@@ -22,6 +23,25 @@ class LocalReminderDevice implements ReminderDevice {
     await _init();
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.requestNotificationsPermission() ?? false;
+  }
+
+  @override
+  Future<void> show(int id, String title, String body) async {
+    await _init();
+    await _plugin.show(
+      id,
+      title,
+      body,
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          'field_risk',
+          _i18n.t('sat.riskTitle'),
+          importance: Importance.high,
+          priority: Priority.high,
+          styleInformation: BigTextStyleInformation(body),
+        ),
+      ),
+    );
   }
 
   @override
