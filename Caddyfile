@@ -1,4 +1,4 @@
-:80 {
+(app) {
     handle /api/* {
         uri strip_prefix /api
         reverse_proxy api:8000
@@ -7,4 +7,14 @@
     handle {
         reverse_proxy web:3000
     }
+}
+
+# HTTPS with a Let's Encrypt certificate that Caddy gets and renews itself; plain http is redirected here
+extended.brihi.tech {
+    import app
+}
+
+# Anything else on port 80 (the bare IP, localhost) keeps working over plain http
+:80 {
+    import app
 }
