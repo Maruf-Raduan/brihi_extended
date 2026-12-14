@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
 import 'package:provider/provider.dart';
 import 'package:record/record.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -12,14 +10,13 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:brihi/core/i18n/i18n.dart';
 import 'package:brihi/core/theme/app_theme.dart';
 import 'package:brihi/data/api/agri_api.dart';
+import 'package:brihi/features/chat/call_audio_player.dart';
+import 'package:brihi/features/chat/call_echo_gate.dart';
 
 enum _Phase { connecting, listening, thinking, speaking, ended }
 
 const _micRate = 16000; // what the Live API takes
 const _voiceRate = 24000; // what it sends back
-// mic loudness (RMS of 16-bit samples) needed to talk over brihi; a voice close to the phone is well above it,
-// echo after cancellation and a fan or distant talk mostly below
-const _bargeInLevel = 1200.0;
 // answer audio arrives in small bursts; playing each at once leaves gaps on a slow network, so a short head start is
 // collected first (bytes of 16-bit mono: 0.4 s), and flushed after a short wait if the answer is shorter than that
 const _headStartBytes = _voiceRate * 2 * 4 ~/ 10;
@@ -45,6 +42,17 @@ class CallScreen extends StatefulWidget {
 
 class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600))..repeat();
+  late final _echoGate = CallEchoGate(onPlaybackDrained: () {
+    _primed = false;
+    if (_phase == _Phase.speaking) _set(_Phase.listening);
+  });
+  late final _audio = CallAudioPlayer(
+    sampleRate: _voiceRate,
+    onDrained: () {
+      if (_primed) _echoGate.onQueueEmpty();
+    },
+    onError: () => _fail('failed'),
+  );
   final _mic = AudioRecorder();
   WebSocketChannel? _socket;
   StreamSubscription<Uint8List>? _micSub;
@@ -80,14 +88,7 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
     final lang = context.read<I18n>().lang.code;
     if (!await _mic.hasPermission()) return _fail('mic');
     try {
-      await FlutterPcmSound.setup(sampleRate: _voiceRate, channelCount: 1);
-      await FlutterPcmSound.setFeedThreshold(_voiceRate ~/ 10);
-      FlutterPcmSound.setFeedCallback((remaining) {
-        if (remaining == 0 && _phase == _Phase.speaking) {
-          _primed = false;
-          _set(_Phase.listening);
-        }
-      });
+      await _audio.setup();
       final socket = WebSocketChannel.connect(api.liveUri);
       _socket = socket;
       await socket.ready;
@@ -101,6 +102,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
   Future<void> _onMessage(dynamic data) async {
     if (_over) return;
     if (data is List<int>) {
+      if (data.isEmpty) return;
+      _echoGate.onAudioQueued();
       _set(_Phase.speaking);
       if (_primed) return _play(Uint8List.fromList(data));
       _head.add(data);
@@ -111,8 +114,12 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
     final m = jsonDecode(data as String) as Map<String, dynamic>;
     switch (m['type']) {
       case 'ready':
-        await _startMic();
-        _set(_Phase.listening);
+        try {
+          await _startMic();
+          _set(_Phase.listening);
+        } catch (_) {
+          _fail('failed');
+        }
       case 'heard':
         if (mounted) setState(() => _heard = '${m['text'] ?? ''}');
       case 'said':
@@ -133,7 +140,13 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
     }
   }
 
-  Future<void> _play(Uint8List bytes) => FlutterPcmSound.feed(PcmArrayInt16(bytes: bytes.buffer.asByteData()));
+  Future<void> _play(Uint8List bytes) async {
+    try {
+      await _audio.feed(bytes);
+    } catch (_) {
+      _fail('failed');
+    }
+  }
 
   Future<void> _flushHead() async {
     _headTimer?.cancel();
@@ -158,36 +171,31 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
         speakerphone: true,
       ),
     ));
+    if (_over) return;
+    await _audio.routeCall();
+    if (_over) return;
     _micSub = stream.listen((chunk) {
       if (_over) return;
-      // while brihi talks, only clear speech gets through so leftover echo and light noise do not cut the answer off;
-      // silence is sent in its place to keep the stream steady
-      if (_phase == _Phase.speaking && _loudness(chunk) < _bargeInLevel) chunk = Uint8List(chunk.length);
-      _socket?.sink.add(chunk);
+      _socket?.sink.add(_echoGate.filterMic(chunk));
     });
   }
 
-  /// Root mean square of 16-bit little-endian PCM, 0 to 32768.
-  static double _loudness(Uint8List chunk) {
-    final samples = chunk.buffer.asByteData(chunk.offsetInBytes, chunk.lengthInBytes);
-    final n = chunk.lengthInBytes ~/ 2;
-    if (n == 0) return 0;
-    var sum = 0.0;
-    for (var i = 0; i < n; i++) {
-      final s = samples.getInt16(i * 2, Endian.little);
-      sum += s * s;
-    }
-    return math.sqrt(sum / n);
-  }
-
-  /// Stops what is playing at once, when the farmer talks over brihi.
-  Future<void> _hush() async {
+  void _resetPlayback() {
+    _echoGate.reset();
     _headTimer?.cancel();
     _headTimer = null;
     _head.clear();
     _primed = false;
-    await FlutterPcmSound.release();
-    await FlutterPcmSound.setup(sampleRate: _voiceRate, channelCount: 1);
+  }
+
+  /// Stops what is playing at once, when the farmer talks over brihi.
+  Future<void> _hush() async {
+    _resetPlayback();
+    try {
+      await _audio.interrupt();
+    } catch (_) {
+      _fail('failed');
+    }
   }
 
   void _fail(String code) {
@@ -199,11 +207,11 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
   void _hangUp({bool ended = false}) {
     if (_over) return;
     _over = true;
-    _headTimer?.cancel();
+    _resetPlayback();
     unawaited(_micSub?.cancel());
     unawaited(_mic.stop().catchError((_) => null));
     unawaited(_socket?.sink.close());
-    unawaited(FlutterPcmSound.release().catchError((_) {}));
+    unawaited(_audio.release().catchError((_) {}));
     if (mounted) setState(() => _phase = _Phase.ended);
   }
 

@@ -1,7 +1,22 @@
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
+
+plugins {
+    id("com.android.application") apply false
+}
+
 allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+project(":flutter_pcm_sound") {
+    pluginManager.withPlugin("com.android.library") {
+        extensions.configure<LibraryAndroidComponentsExtension> {
+            // The plugin declares SDK 33, but its AndroidX dependencies require SDK 34.
+            finalizeDsl { library -> library.compileSdk = 34 }
+        }
     }
 }
 
