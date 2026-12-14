@@ -15,7 +15,7 @@
 
 **Live:** https://extended.brihi.tech · **Demo login:** `+8801700000000` / `demo-pass-123`
 
-📘 **[Functional documentation](docs/FUNCTIONAL.md)** — every screen, its inputs, outputs and rules.
+📘 **[Live docs](https://extended.brihi.tech/docs)** — server status and the API reference read from the running server · **[Functional documentation](docs/FUNCTIONAL.md)** — every screen, its inputs, outputs and rules · **[MCP server](mcp_server/)** — Brihi's advice as tools for AI assistants.
 
 </div>
 
@@ -74,6 +74,8 @@ The same backend serves a web app and an Android app.
 | **Voice call** | A live two-way call with the same assistant and tools over the Gemini Live API (`GEMINI_LIVE_MODEL`). Unlike chat replies, spoken numbers cannot be checked before they are heard. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
 | **Web and Android clients** | Same API, the same features and the same Bangla/English strings; light and dark themes. |
+| **Live docs** (`/docs`) | Public page on the site: server status, version and latency, and an API reference built from the running server's OpenAPI document, with a live call to try. |
+| **MCP server** | [`mcp_server/`](mcp_server/) gives irrigation, fertilizer and variety advice, weather, zones and prices to Claude or any MCP client as nine tools that call the REST API. |
 
 ## System architecture
 
@@ -118,6 +120,7 @@ Details and equations: [`backend/docs/irrigation_equations.md`](backend/docs/irr
 │   └── tests/        unit and integration tests
 ├── web_frontend/     Next.js web app (Bangla default, English toggle)
 ├── mobile_app/       Flutter Android app (same screens and API as the web app)
+├── mcp_server/       MCP server: the advice API as tools for AI assistants
 ├── ml/               training scripts for the leaf, cost and price models (+ exported leaf model)
 ├── docs/             functional documentation, satellite notes, field-walk prototype
 ├── Caddyfile         reverse-proxy routes
@@ -209,7 +212,8 @@ See [`mobile_app/README.md`](mobile_app/README.md) for details.
 
 ## API overview
 
-Interactive documentation is served at `/docs` when the API runs on its own (`http://localhost:8000/docs`).
+The site's [`/docs`](https://extended.brihi.tech/docs) page lists every endpoint from the running server. Swagger UI is
+served at `/docs` when the API runs on its own (`http://localhost:8000/docs`).
 
 | Area | Endpoints |
 |---|---|
@@ -252,6 +256,9 @@ cd web_frontend && npm run lint && npm run build
 
 # Android
 cd mobile_app && flutter analyze && flutter test
+
+# MCP server (offline; the API is faked)
+cd mcp_server && uv run pytest
 ```
 
 

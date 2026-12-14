@@ -9,6 +9,7 @@ export const en = {
   "nav.chatShort": "Ask",
   "nav.reference": "Sources",
   "nav.settings": "Settings",
+  "nav.docs": "Docs",
   "nav.logout": "Sign out",
   "nav.skip": "Skip to content",
 

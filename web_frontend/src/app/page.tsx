@@ -27,6 +27,9 @@ export default function LandingPage() {
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Brand />
         <div className="flex items-center gap-2">
+          <Link href="/docs" className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-accent hover:text-foreground">
+            {t("nav.docs")}
+          </Link>
           <LangToggle />
           <Button asChild variant="outline" className="hidden sm:inline-flex">
             <Link href={authed ? "/dashboard" : "/login"}>{authed ? t("nav.dashboard") : t("auth.login")}</Link>

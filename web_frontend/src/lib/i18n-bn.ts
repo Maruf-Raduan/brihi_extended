@@ -10,6 +10,7 @@ export const bn: Record<TKey, string> = {
   "nav.chatShort": "জিজ্ঞাসা",
   "nav.reference": "তথ্যসূত্র",
   "nav.settings": "সেটিংস",
+  "nav.docs": "ডকস",
   "nav.logout": "বের হন",
   "nav.skip": "মূল অংশে যান",
 
