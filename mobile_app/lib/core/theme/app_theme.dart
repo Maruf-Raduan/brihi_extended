@@ -219,7 +219,10 @@ abstract final class AppTheme {
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),
         side: BorderSide(color: scheme.outlineVariant),
-        labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+        // a theme labelStyle replaces Material's default one instead of merging with it, so the color and size
+        // must be given here; without a color the chip labels were drawn white on the light chips
+        labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: scheme.onSurface),
+        secondaryLabelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: scheme.onPrimaryContainer),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(

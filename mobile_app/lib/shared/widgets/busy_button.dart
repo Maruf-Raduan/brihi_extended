@@ -22,7 +22,11 @@ class BusyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final leading = busy
-        ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
+        // the button is disabled while busy, so its background is a light grey: a white spinner would vanish
+        ? SizedBox.square(
+            dimension: 18,
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
+          )
         : (icon != null ? Icon(icon, size: 20) : null);
     final button = FilledButton(
       onPressed: busy ? null : onPressed,

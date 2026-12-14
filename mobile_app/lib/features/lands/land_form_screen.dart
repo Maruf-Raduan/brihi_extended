@@ -73,13 +73,21 @@ class _LandFormScreenState extends State<LandFormScreen> {
   @override
   void initState() {
     super.initState();
+    // start loading the soil list now and redraw when it arrives (it was only read in build, so it never showed up)
+    _soils.addListener(_onSoils);
     if (_isEdit) _scheduleZoneLookup();
+  }
+
+  void _onSoils() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
     _zoneTimer?.cancel();
-    _soils.dispose();
+    _soils
+      ..removeListener(_onSoils)
+      ..dispose();
     for (final c in [_name, _area, _lat, _lon, _bund, _perc, _elev]) {
       c.dispose();
     }
