@@ -9,6 +9,7 @@ import time
 
 import httpx
 
+from agri import cache
 from agri.config import get_settings
 
 DAYS = 7
@@ -50,6 +51,10 @@ def outlook(lat: float, lon: float) -> dict:
     hit = _cache.get(key)
     if hit and time.monotonic() - hit[0] < CACHE_S:
         return hit[1]
+    shared = cache.get_json(f"outlook:{key[0]}:{key[1]}")  # filled by an earlier process, e.g. before a deploy
+    if shared is not None:
+        _cache[key] = (time.monotonic(), shared)
+        return shared
     s = get_settings()
     r = httpx.get(s.open_meteo_forecast_url, timeout=s.weather_timeout_s,
                   params={"latitude": key[0], "longitude": key[1], "daily": _DAILY, "current": _CURRENT,
@@ -57,4 +62,5 @@ def outlook(lat: float, lon: float) -> dict:
     r.raise_for_status()
     out = shape(r.json())
     _cache[key] = (time.monotonic(), out)
+    cache.put_json(f"outlook:{key[0]}:{key[1]}", out, CACHE_S)
     return out

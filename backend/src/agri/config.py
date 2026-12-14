@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     # Agent
     agent_max_steps: int = 6
 
+    # Optional Redis cache for weather, satellite and speech answers, e.g. redis://redis:6379/0. Empty = no cache.
+    redis_url: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:

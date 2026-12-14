@@ -1,12 +1,14 @@
 """Open-Meteo daily weather (the same variables the repo's data_fetch.py collected)."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 from typing import Protocol
 
 import httpx
 
+from agri import cache
 from agri.config import get_settings
 from agri.domain.et0 import DailyWeather
 
@@ -28,8 +30,40 @@ class WeatherProvider(Protocol):
     def daily(self, lat: float, lon: float, start: date, end: date) -> dict[date, DailyWeather]: ...
 
 
+# A day this old no longer changes (the archive lags about 5 days), so it is kept long; newer days are refreshed hourly.
+SETTLED_AFTER_DAYS = 7
+SETTLED_TTL_S = 30 * 24 * 3600
+FRESH_TTL_S = 3600
+
+
+def _key(lat: float, lon: float, day: date) -> str:
+    return f"wx:{lat:.4f}:{lon:.4f}:{day.isoformat()}"
+
+
 class OpenMeteo:
     def daily(self, lat: float, lon: float, start: date, end: date) -> dict[date, DailyWeather]:
+        """Days already in the cache are not fetched again: a season replay then only asks Open-Meteo for the days
+        that are missing, usually the last week."""
+        days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+        out: dict[date, DailyWeather] = {}
+        for day, raw in zip(days, cache.get_many([_key(lat, lon, d) for d in days])):
+            if raw is not None:
+                try:
+                    out[day] = DailyWeather(**json.loads(raw))
+                except (ValueError, TypeError):  # a damaged or outdated entry is just a miss
+                    pass
+        missing = [d for d in days if d not in out]
+        if not missing:
+            return out
+        fetched = self._live(lat, lon, min(missing), max(missing))
+        settled = date.today() - timedelta(days=SETTLED_AFTER_DAYS)
+        cache.put_many([(_key(lat, lon, d), json.dumps(asdict(w)).encode(), SETTLED_TTL_S if d < settled else FRESH_TTL_S)
+                        for d, w in fetched.items()])
+        for d, w in fetched.items():
+            out.setdefault(d, w)
+        return out
+
+    def _live(self, lat: float, lon: float, start: date, end: date) -> dict[date, DailyWeather]:
         """The forecast API keeps only about 2 months of past days and the archive API lags a few days, so a crop
         season often spans both: fetch from the more suitable one, then fill missing days from the other."""
         s = get_settings()

@@ -14,8 +14,11 @@ from urllib.parse import urlencode
 
 import httpx
 
+from agri import cache
+
 API = "https://planetarycomputer.microsoft.com/api"
 DAYS = 365  # reaches back over the last Boro, Aus and Aman
+SATELLITE_TTL_S = 26 * 3600  # keyed by day; a little over a day so the key outlives the date it is for
 DECIMAL_M2 = 40.4686
 MIN_SIDE_M = 30  # three 10 m pixels across
 MIN_CONTEXT_M = 400  # the pictures show the neighbourhood, so the farmer can find the field
@@ -185,6 +188,16 @@ def _one(client: httpx.Client, item: dict, field: dict) -> dict | None:
 
 @lru_cache(maxsize=64)  # `today` in the key: a new day fetches again
 def fetch_points(lat: float, lon: float, area_decimal: float, today: date) -> tuple[dict, ...]:
+    key = f"sat:{lat:.5f}:{lon:.5f}:{area_decimal}:{today.isoformat()}"
+    shared = cache.get_json(key)  # survives a restart, unlike the lru_cache
+    if isinstance(shared, list):
+        return tuple(shared)
+    points = _fetch_points(lat, lon, area_decimal, today)
+    cache.put_json(key, list(points), SATELLITE_TTL_S)
+    return points
+
+
+def _fetch_points(lat: float, lon: float, area_decimal: float, today: date) -> tuple[dict, ...]:
     field = field_square(lat, lon, area_decimal)
     with httpx.Client(timeout=60) as client:
         r = client.post(f"{API}/stac/v1/search", json={

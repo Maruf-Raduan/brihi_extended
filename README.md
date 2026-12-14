@@ -202,6 +202,7 @@ See [`mobile_app/README.md`](mobile_app/README.md) for details.
 | `GEMINI_CHAT_MODEL` / `GEMINI_EMBEDDING_MODEL` | `gemini-3.5-flash` / `gemini-embedding-001` | Model names |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` for offline demos and tests |
 | `WEATHER_SOURCE` | `openmeteo` | `openmeteo` (live) or `stored` (2015–2025 series, for reproducible research replays) |
+| `REDIS_URL` | – | Optional Redis cache for weather, satellite and speech answers (`redis://redis:6379/0` in Docker). Without it, or when Redis is down, the API works the same, only slower |
 | `CHROMA_PATH` | `var/chroma` | Knowledge-base location |
 | `CORS_ORIGINS` | `http://localhost:3000,…` | Browser origins allowed to call the API |
 | `POSTGRES_PASSWORD` | `agri` | Database password (compose) |

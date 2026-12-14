@@ -1,14 +1,17 @@
 """Reads a chat answer aloud with a Gemini voice, so it sounds the same on every device."""
 from __future__ import annotations
 
+import hashlib
 import io
 import re
 import wave
 from functools import lru_cache
 
+from agri import cache
 from agri.config import get_settings
 
 VOICE = "Kore"
+SPEECH_TTL_S = 24 * 3600
 SAMPLE_RATE = 24_000  # what Gemini returns when it sends bare samples
 
 
@@ -33,6 +36,17 @@ def as_wav(audio: bytes) -> bytes:
 
 @lru_cache(maxsize=32)  # replaying an answer costs no quota
 def synthesize(text: str) -> bytes:
+    settings = get_settings()
+    key = "tts:" + hashlib.sha256(f"{settings.gemini_tts_model}|{VOICE}|{text}".encode()).hexdigest()
+    shared = cache.get(key)
+    if shared is not None:
+        return shared
+    audio = _synthesize(text)
+    cache.put(key, audio, SPEECH_TTL_S)
+    return audio
+
+
+def _synthesize(text: str) -> bytes:
     from google import genai
     from google.genai import types
 

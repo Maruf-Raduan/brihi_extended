@@ -27,6 +27,8 @@ services:
       DATABASE_URL: postgresql://agri:${POSTGRES_PASSWORD:-agri}@db:5432/agri
       CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
       SEED_DEMO: ${SEED_DEMO:-1}
+      # only a cache of weather, satellite and speech answers: the api works the same without it, just slower
+      REDIS_URL: redis://redis:6379/0
     expose:
       - "8000"
     depends_on:
@@ -34,6 +36,14 @@ services:
         condition: service_healthy
     volumes:
       - chroma:/app/var/chroma
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # a cache only: no disk writes, at most 64 MB, the least used entries make room
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    expose:
+      - "6379"
     restart: unless-stopped
 
   web:
