@@ -15,7 +15,7 @@
 
 **Live:** https://extended.brihi.tech · **Demo login:** `+8801700000000` / `demo-pass-123`
 
-📘 **[Live docs](https://extended.brihi.tech/docs)** — server status and the API reference read from the running server · **[Functional documentation](docs/FUNCTIONAL.md)** — every screen, its inputs, outputs and rules · **[MCP server](mcp_server/)** — Brihi's advice as tools for AI assistants.
+📘 **[Live docs](https://extended.brihi.tech/docs)** — server status and the API reference read from the running server · **[Functional documentation](docs/FUNCTIONAL.md)** — every screen, its inputs, outputs and rules · **[MCP server](mcp_server/)** — Brihi's advice as tools for AI assistants ([connect it to Claude](MCP_START.md)).
 
 </div>
 

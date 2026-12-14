@@ -32,6 +32,9 @@ The demo account is `+8801700000000` / `demo-pass-123`.
 
 ## Use it
 
+Step by step, with checks and examples: [`MCP_START.md`](../MCP_START.md).
+
+
 Claude Code, from the repository root:
 
 ```bash
