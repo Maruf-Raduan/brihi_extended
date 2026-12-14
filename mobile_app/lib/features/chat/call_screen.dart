@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,9 @@ enum _Phase { connecting, listening, thinking, speaking, ended }
 
 const _micRate = 16000; // what the Live API takes
 const _voiceRate = 24000; // what it sends back
+// mic loudness (RMS of 16-bit samples) needed to talk over brihi; a voice close to the phone is well above it,
+// echo after cancellation and a fan or distant talk mostly below
+const _bargeInLevel = 1200.0;
 
 /// A live two-way voice call with brihi: the farmer can speak at any time, also over the answer.
 class CallScreen extends StatefulWidget {
@@ -123,10 +127,34 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
       numChannels: 1,
       echoCancel: true,
       noiseSuppress: true,
+      // Android only cancels the phone's own echo well in call mode: with the default source the answer coming out of
+      // the speaker reached the model as the farmer talking, and it kept stopping to listen
+      androidConfig: AndroidRecordConfig(
+        audioSource: AndroidAudioSource.voiceCommunication,
+        audioManagerMode: AudioManagerMode.modeInCommunication,
+        speakerphone: true,
+      ),
     ));
     _micSub = stream.listen((chunk) {
-      if (!_over) _socket?.sink.add(chunk);
+      if (_over) return;
+      // while brihi talks, only clear speech gets through so leftover echo and light noise do not cut the answer off;
+      // silence is sent in its place to keep the stream steady
+      if (_phase == _Phase.speaking && _loudness(chunk) < _bargeInLevel) chunk = Uint8List(chunk.length);
+      _socket?.sink.add(chunk);
     });
+  }
+
+  /// Root mean square of 16-bit little-endian PCM, 0 to 32768.
+  static double _loudness(Uint8List chunk) {
+    final samples = chunk.buffer.asByteData(chunk.offsetInBytes, chunk.lengthInBytes);
+    final n = chunk.lengthInBytes ~/ 2;
+    if (n == 0) return 0;
+    var sum = 0.0;
+    for (var i = 0; i < n; i++) {
+      final s = samples.getInt16(i * 2, Endian.little);
+      sum += s * s;
+    }
+    return math.sqrt(sum / n);
   }
 
   /// Stops what is playing at once, when the farmer talks over brihi.
