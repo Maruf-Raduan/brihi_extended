@@ -20,6 +20,10 @@ const _voiceRate = 24000; // what it sends back
 // mic loudness (RMS of 16-bit samples) needed to talk over brihi; a voice close to the phone is well above it,
 // echo after cancellation and a fan or distant talk mostly below
 const _bargeInLevel = 1200.0;
+// answer audio arrives in small bursts; playing each at once leaves gaps on a slow network, so a short head start is
+// collected first (bytes of 16-bit mono: 0.4 s), and flushed after a short wait if the answer is shorter than that
+const _headStartBytes = _voiceRate * 2 * 4 ~/ 10;
+const _headStartWait = Duration(milliseconds: 300);
 
 /// A live two-way voice call with brihi: the farmer can speak at any time, also over the answer.
 class CallScreen extends StatefulWidget {
@@ -49,6 +53,9 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
   String _said = '';
   String? _problem;
   bool _over = false;
+  final _head = BytesBuilder(copy: false);
+  bool _primed = false;
+  Timer? _headTimer;
   late String? _session = widget.sessionId;
 
   @override
@@ -76,7 +83,10 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
       await FlutterPcmSound.setup(sampleRate: _voiceRate, channelCount: 1);
       await FlutterPcmSound.setFeedThreshold(_voiceRate ~/ 10);
       FlutterPcmSound.setFeedCallback((remaining) {
-        if (remaining == 0 && _phase == _Phase.speaking) _set(_Phase.listening);
+        if (remaining == 0 && _phase == _Phase.speaking) {
+          _primed = false;
+          _set(_Phase.listening);
+        }
       });
       final socket = WebSocketChannel.connect(api.liveUri);
       _socket = socket;
@@ -92,7 +102,10 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
     if (_over) return;
     if (data is List<int>) {
       _set(_Phase.speaking);
-      await FlutterPcmSound.feed(PcmArrayInt16(bytes: Uint8List.fromList(data).buffer.asByteData()));
+      if (_primed) return _play(Uint8List.fromList(data));
+      _head.add(data);
+      if (_head.length >= _headStartBytes) return _flushHead();
+      _headTimer ??= Timer(_headStartWait, _flushHead);
       return;
     }
     final m = jsonDecode(data as String) as Map<String, dynamic>;
@@ -118,6 +131,16 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
       case 'error':
         _fail('${m['code'] ?? 'failed'}');
     }
+  }
+
+  Future<void> _play(Uint8List bytes) => FlutterPcmSound.feed(PcmArrayInt16(bytes: bytes.buffer.asByteData()));
+
+  Future<void> _flushHead() async {
+    _headTimer?.cancel();
+    _headTimer = null;
+    if (_over || _head.isEmpty) return;
+    _primed = true;
+    await _play(_head.takeBytes());
   }
 
   Future<void> _startMic() async {
@@ -159,6 +182,10 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
 
   /// Stops what is playing at once, when the farmer talks over brihi.
   Future<void> _hush() async {
+    _headTimer?.cancel();
+    _headTimer = null;
+    _head.clear();
+    _primed = false;
     await FlutterPcmSound.release();
     await FlutterPcmSound.setup(sampleRate: _voiceRate, channelCount: 1);
   }
@@ -172,6 +199,7 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
   void _hangUp({bool ended = false}) {
     if (_over) return;
     _over = true;
+    _headTimer?.cancel();
     unawaited(_micSub?.cancel());
     unawaited(_mic.stop().catchError((_) => null));
     unawaited(_socket?.sink.close());
