@@ -89,7 +89,10 @@ export function CallView({ landId, sessionId, onSession, onEnd }: { landId: stri
       setPhase("connecting");
       setProblem(null);
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+        stream = await navigator.mediaDevices.getUserMedia({
+          // auto gain turned the volume up during silence, so background noise reached the model as speech
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 },
+        });
       } catch {
         fail("mic");
         return;

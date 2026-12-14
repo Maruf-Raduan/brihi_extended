@@ -25,6 +25,7 @@ from agri.agent.tools import ALL_TOOLS, land_context
 from agri.config import get_settings
 from agri.db.pool import connection
 from agri.security import decode_token
+from agri.services.speech import VOICE
 from agri.weather.factory import make_provider
 
 log = logging.getLogger(__name__)
@@ -35,6 +36,18 @@ HISTORY = 10
 VOICE_RULES = """
 You are on a voice call with the farmer. Answer in one to three short spoken sentences, with no lists, symbols or
 markdown. Ask one question at a time."""
+
+# Without a named voice the model picks one itself, and the voice changed during a call. Same voice as chat playback.
+SPEECH = types.SpeechConfig(voice_config=types.VoiceConfig(
+    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICE)))
+# With the default (high) sensitivity, light background noise counted as the farmer speaking: the model stopped
+# talking and listened. Low sensitivity and a longer run of speech before it counts ignore short noises; a longer
+# silence before the turn ends lets the farmer pause without being cut off.
+LISTENING = types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(
+    start_of_speech_sensitivity=types.StartSensitivity.START_SENSITIVITY_LOW,
+    end_of_speech_sensitivity=types.EndSensitivity.END_SENSITIVITY_LOW,
+    prefix_padding_ms=300,
+    silence_duration_ms=800))
 
 HOST = "generativelanguage.googleapis.com"
 _sdk_connect = genai_live.ws_connect
@@ -195,7 +208,8 @@ async def live_call(ws: WebSocket):
         client = genai.Client(api_key=settings.google_api_key)
         config = types.LiveConnectConfig(response_modalities=["AUDIO"], system_instruction=call["system"],
                                          tools=declarations(), input_audio_transcription={},
-                                         output_audio_transcription={})
+                                         output_audio_transcription={}, speech_config=SPEECH,
+                                         realtime_input_config=LISTENING)
         async with client.aio.live.connect(model=settings.gemini_live_model, config=config) as live:
             await ws.send_json({"type": "ready"})
             await relay(ws, live, call)
