@@ -4,7 +4,7 @@
 
 **Smart rice advice for Bangladeshi farmers — irrigation, fertilizer and variety recommendations grounded in cited sources.**
 
-[![CI](https://github.com/Maruf-Raduan/agri/actions/workflows/ci.yml/badge.svg)](https://github.com/Maruf-Raduan/agri/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Maruf-Raduan/brihi_extended/actions/workflows/deploy.yml/badge.svg)](https://github.com/Maruf-Raduan/brihi_extended/actions/workflows/deploy.yml)
 ![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
@@ -12,6 +12,10 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+**Live:** https://extended.brihi.tech · **Demo login:** `+8801700000000` / `demo-pass-123`
+
+📘 **[Functional documentation](docs/FUNCTIONAL.md)** — every screen, its inputs, outputs and rules.
 
 </div>
 
@@ -64,22 +68,22 @@ The same backend serves a web app and an Android app.
 | **Satellite view** | A year of Sentinel-2 plant density (NDVI) and water (NDWI) for each land, from the public Planetary Computer, with a plain-language timeline and flags for possible flood, long waterlogging and unusual decline. Uses a square of the land's area around its point. |
 | **Field check** | The farmer walks to five places marked on a field picture and taps how each looks; spread and better/worse are counted from that. When something is wrong, one leaf photo is read by our own EfficientNet-B0 model (82.8% on 424 held-out dataset images; field photos will likely score lower) and by Gemini. If they disagree it says it cannot tell. It asks for a follow-up photo after 7 days. For a named disease it shows field, water and fertilizer steps from BRRI's fact sheets with the page number. It names no pesticide or dose; the farmer is sent to the agriculture office for those. |
 | **Chat assistant** | Bangla/English assistant with tools scoped to the signed-in farmer and a page-referenced FRG-2024 knowledge base (Chroma). Speak a question (browser or phone speech recognition) and listen to the answer in a Gemini voice. |
-| **Farm money** (web) | Costs, harvest and sales per season, typed or read from a memo, receipt, PDF or voice note into rows the farmer checks before saving. Season-by-season comparison and a next-season cost range from LightGBM models trained on **synthetic** data only (`ml/train_cost_model.py`). |
-| **Sell or keep** (web) | From today's paddy price the farmer enters: gain or loss against recorded costs, the price needed to make storing pay, and how far prices tend to move (LightGBM on WFP retail coarse rice data, not paddy). The model did not beat "price stays the same" in backtests, so it gives a range, not a direction. |
-| **Home weather** (web) | Today and the next six days at a land: temperature, rain, wind and gusts from Open-Meteo, with warnings from our own thresholds (thunderstorm, heavy rain, strong wind, heat, cold). Not an official warning service. |
-| **Voice call** (web) | A live two-way call with the same assistant and tools over the Gemini Live API (`GEMINI_LIVE_MODEL`). Unlike chat replies, spoken numbers cannot be checked before they are heard. |
+| **Farm money** | Costs, harvest and sales per season, typed or read from a memo, receipt, PDF or voice note into rows the farmer checks before saving. Season-by-season comparison and a next-season cost range from LightGBM models trained on **synthetic** data only (`ml/train_cost_model.py`). |
+| **Sell or keep** | From today's paddy price the farmer enters: gain or loss against recorded costs, the price needed to make storing pay, and how far prices tend to move (LightGBM on WFP retail coarse rice data, not paddy). The model did not beat "price stays the same" in backtests, so it gives a range, not a direction. |
+| **Home weather** | Today and the next six days at a land: temperature, rain, wind and gusts from Open-Meteo, with warnings from our own thresholds (thunderstorm, heavy rain, strong wind, heat, cold). Not an official warning service. |
+| **Voice call** | A live two-way call with the same assistant and tools over the Gemini Live API (`GEMINI_LIVE_MODEL`). Unlike chat replies, spoken numbers cannot be checked before they are heard. |
 | **Agro-ecological zone lookup** | The BARC AEZ is found from the land's coordinates using official zone polygons, with boundary warnings. |
-| **Web and Android clients** | Same API and the same Bangla/English strings; light and dark themes. |
+| **Web and Android clients** | Same API, the same features and the same Bangla/English strings; light and dark themes. |
 
 ## System architecture
 
 - **Presentation** – Next.js web client and Flutter Android client talk to the same REST API.
-- **Gateway** – Caddy terminates HTTPS, sends `/api/*` to the API (stripping the prefix) and everything else to the web container.
+- **Gateway** – Caddy terminates HTTPS (automatic Let's Encrypt certificate for `extended.brihi.tech`, plain HTTP on any other host), sends `/api/*` to the API (stripping the prefix) and everything else to the web container.
 - **Application** – FastAPI routers and JWT auth call advice services, which call pure-function domain engines. The
   LangGraph agent reaches the same services through user-scoped tools.
 - **Data and knowledge** – PostgreSQL 16 (raw SQL, no ORM) holds reference data and farmer data; Chroma holds the
   FRG-2024 text chunks; weather comes from a stored 2015–2025 series or the live Open-Meteo API.
-- **External** – Gemini (chat and embeddings) and Open-Meteo.
+- **External** – Gemini (chat, embeddings, speech, Live API), Open-Meteo, and Microsoft Planetary Computer (Sentinel-2).
 
 ## The three advice engines
 
@@ -98,7 +102,7 @@ Details and equations: [`backend/docs/irrigation_equations.md`](backend/docs/irr
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.12+, FastAPI, psycopg 3 (raw SQL), PostgreSQL 16, `uv` |
-| AI | LangGraph agent, Google Gemini (chat and embeddings), Chroma vector store |
+| AI / ML | LangGraph agent, Google Gemini (chat, embeddings, speech, Live), Chroma vector store, EfficientNet-B0 (ONNX) leaf model, LightGBM cost and price models |
 | Web | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui |
 | Android | Flutter, Provider, go_router, fl_chart, secure storage |
 | Infrastructure | Docker Compose, Caddy 2, GitHub Actions, Docker Hub |
@@ -109,11 +113,13 @@ Details and equations: [`backend/docs/irrigation_equations.md`](backend/docs/irr
 .
 ├── backend/          FastAPI service, domain engines, agent, migrations, reference data
 │   ├── src/agri/     api · services · domain · agent · rag · db · weather
-│   ├── migrations/   raw SQL migrations (0001 … 0007)
+│   ├── migrations/   raw SQL migrations (0001 … 0012)
 │   ├── data/         verified reference CSVs (FRG, BRRI, soils, AEZ polygons) and 2015–2025 weather
 │   └── tests/        unit and integration tests
 ├── web_frontend/     Next.js web app (Bangla default, English toggle)
 ├── mobile_app/       Flutter Android app (same screens and API as the web app)
+├── ml/               training scripts for the leaf, cost and price models (+ exported leaf model)
+├── docs/             functional documentation, satellite notes, field-walk prototype
 ├── Caddyfile         reverse-proxy routes
 ├── docker-compose.yml        production-like stack: db, api, web, caddy
 └── .github/workflows/        CI, deploy, Android release
@@ -126,8 +132,8 @@ Details and equations: [`backend/docs/irrigation_equations.md`](backend/docs/irr
 Requirements: Docker with the Compose plugin.
 
 ```bash
-git clone https://github.com/Maruf-Raduan/agri.git
-cd agri
+git clone https://github.com/Maruf-Raduan/brihi_extended.git
+cd brihi_extended
 
 cp .env.example .env                       # database password for Compose
 cp backend/.env.example backend/.env       # API settings: set JWT_SECRET and GOOGLE_API_KEY (chat)
@@ -135,7 +141,7 @@ cp backend/.env.example backend/.env       # API settings: set JWT_SECRET and GO
 docker compose up --build
 ```
 
-Open **http://localhost**. Caddy serves the web app and forwards `/api/*` to the API
+Open **http://localhost** and sign in with the demo button. Caddy serves the web app and forwards `/api/*` to the API
 (for example `http://localhost/api/health`). On first start the API container runs the migrations, seeds the
 reference data and builds the knowledge base.
 
@@ -215,7 +221,11 @@ Interactive documentation is served at `/docs` when the API runs on its own (`ht
 | Advice | `POST /lands/{id}/advice/irrigation` · `/fertilizer` · `/variety` · `GET /lands/{id}/advice` |
 | Reference | `GET /reference/aez` · `/varieties` · `/soil-types` · `/percolation-evidence` |
 | Disease | `POST /lands/{id}/disease` · `GET /lands/{id}/disease` · `GET /disease/follow-ups` |
-| Chat | `GET /lands/{id}/satellite` · `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` |
+| Satellite | `GET /lands/{id}/satellite` |
+| Chat | `POST /chat` · `POST /chat/speech` · `GET /chat/sessions` · `GET /chat/sessions/{id}/messages` · `WS /chat/live` (voice call) |
+| Farm money | `GET /lands/{id}/farm` · `POST /lands/{id}/farm/entries` · `DELETE …/farm/entries/{eid}` · `POST /lands/{id}/farm/extract` · `GET /lands/{id}/farm/forecast` |
+| Market | `GET /market/rice` · `GET /lands/{id}/farm/sell` |
+| Weather | `GET /lands/{id}/weather` |
 | Health | `GET /health` |
 
 Example – irrigation advice for today:
@@ -252,7 +262,7 @@ GitHub Actions workflows in [`.github/workflows/`](.github/workflows/). The pipe
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `deploy.yml` | push to `main` (or manual) | **1.** Calls `ci.yml`: backend tests (Postgres 16), web lint and build, Flutter analyze and test, and a Docker smoke test of the full stack. **2.** Publishes `agri-api` and `agri-web` to Docker Hub. **3.** Copies the compose files to the server over SSH, pulls and restarts, health-checks, and **rolls back automatically** if the new version is unhealthy. |
+| `deploy.yml` | push to `main` (or manual) | **1.** Calls `ci.yml`: backend tests (Postgres 16), web lint and build, Flutter analyze and test, and a Docker smoke test of the full stack. **2.** Publishes `brihi-exp-api` and `brihi-exp-web` to Docker Hub. **3.** Copies the compose files to the server over SSH, pulls and restarts, health-checks, and **rolls back automatically** if the new version is unhealthy. |
 | `ci.yml` | called by `deploy.yml`; manual | The checks above. |
 | `mobile-release.yml` | manual only | Builds the release APK and keeps it as a downloadable artifact. |
 
@@ -263,7 +273,7 @@ Required setup:
 | Repository secrets | `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (access token with read/write) |
 | Environment secrets (`production` environment) | `SSH_HOST` (bare IP or hostname), `SSH_USER`, `SSH_KEY` (full private key including the `BEGIN`/`END` lines) |
 | Repository variables (optional) | `DEPLOY_PATH` (default `~/agri`), `API_BASE_URL` (for the APK) |
-| On each server | Docker with Compose, `~/agri/backend/.env` with `JWT_SECRET` and `GOOGLE_API_KEY`, at least 5 GB free disk |
+| On each server | Docker with Compose, `~/agri/backend/.env` with `JWT_SECRET` and `GOOGLE_API_KEY`, at least 5 GB free disk, ports 80 and 443 open, and a DNS record for `extended.brihi.tech` pointing at the server (Caddy fetches the certificate itself) |
 
 Add required reviewers to the `production` environment to gate every deploy on a manual approval.
 
@@ -287,6 +297,9 @@ Brihi is decision support, not a substitute for local extension advice.
 - BRRI Rice Knowledge Bank variety profiles and the BRRI AWD factsheet
 - FAO Irrigation and Drainage Paper 56 (Penman–Monteith ET₀, crop coefficients)
 - Open-Meteo weather data
+- Sentinel-2 L2A imagery via Microsoft Planetary Computer
+- BRRI disease fact sheets; public rice-leaf image datasets (leaf model)
+- WFP Bangladesh retail coarse-rice prices (price ranges)
 - BARC agro-ecological zone polygons
 
 ## Contributing
